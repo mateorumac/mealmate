@@ -1,11 +1,17 @@
 import { CalendarDays, Compass, ShoppingCart, User, Utensils } from 'lucide-react';
+import { useLayoutEffect, useRef } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useTranslation } from '../../hooks/useTranslation';
 
 export function DesktopLayout() {
   const { t } = useTranslation();
   const location = useLocation();
+  const mainRef = useRef<HTMLElement>(null);
   const isFixedScreen = location.pathname === '/app/plan' || location.pathname === '/app/discover';
+
+  useLayoutEffect(() => {
+    mainRef.current?.scrollTo({ top: 0, left: 0 });
+  }, [location.pathname]);
 
   const tabs = [
     { to: '/app/plan', label: t.nav.plan, Icon: CalendarDays },
@@ -42,7 +48,10 @@ export function DesktopLayout() {
           ))}
         </nav>
       </aside>
-      <main className={`min-h-0 flex-1 ${isFixedScreen ? 'overflow-hidden' : 'overflow-y-auto'}`}>
+      <main
+        ref={mainRef}
+        className={`min-h-0 flex-1 ${isFixedScreen ? 'overflow-hidden' : 'overflow-y-auto'}`}
+      >
         <Outlet />
       </main>
     </div>

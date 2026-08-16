@@ -1,4 +1,5 @@
 import { ChevronDown, Share2 } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../components/ui/Button';
@@ -134,41 +135,52 @@ export function GroceryPage() {
                   />
                 </button>
 
-                {!isCollapsed && (
-                  <div className="flex flex-col gap-0.5 px-2 pb-2">
-                    {items.map((item) => {
-                      const itemKey = keyFor(item);
-                      const checked = Boolean(checkedItems[itemKey]);
-                      return (
-                        <label
-                          key={item.key}
-                          className="flex min-h-11 items-center gap-3 rounded-xl px-2 py-2 hover:bg-surface-secondary"
-                        >
-                          <input
-                            type="checkbox"
-                            checked={checked}
-                            onChange={() => toggleItem(itemKey)}
-                            className="h-5 w-5 shrink-0 accent-brand-primary"
-                          />
-                          <span
-                            className={`flex-1 text-sm ${
-                              checked ? 'text-text-tertiary line-through' : 'text-text-primary'
-                            }`}
-                          >
-                            {item.name[locale]}
-                          </span>
-                          <span
-                            className={`shrink-0 text-xs ${
-                              checked ? 'text-text-tertiary line-through' : 'text-text-secondary'
-                            }`}
-                          >
-                            {formatMeasurements(item.measurements)}
-                          </span>
-                        </label>
-                      );
-                    })}
-                  </div>
-                )}
+                <AnimatePresence initial={false}>
+                  {!isCollapsed && (
+                    <motion.div
+                      key="items"
+                      initial={{ height: 0, opacity: 0, scale: 0.95, y: -4 }}
+                      animate={{ height: 'auto', opacity: 1, scale: 1, y: 0 }}
+                      exit={{ height: 0, opacity: 0, scale: 0.95, y: -4 }}
+                      transition={{ duration: 0.15, ease: [0.32, 0.72, 0, 1] }}
+                      className="origin-top overflow-hidden"
+                    >
+                      <div className="flex flex-col gap-0.5 px-2 pb-2">
+                        {items.map((item) => {
+                          const itemKey = keyFor(item);
+                          const checked = Boolean(checkedItems[itemKey]);
+                          return (
+                            <label
+                              key={item.key}
+                              className="flex min-h-11 items-center gap-3 rounded-xl px-2 py-2 hover:bg-surface-secondary"
+                            >
+                              <input
+                                type="checkbox"
+                                checked={checked}
+                                onChange={() => toggleItem(itemKey)}
+                                className="h-5 w-5 shrink-0 accent-brand-primary"
+                              />
+                              <span
+                                className={`flex-1 text-sm ${
+                                  checked ? 'text-text-tertiary line-through' : 'text-text-primary'
+                                }`}
+                              >
+                                {item.name[locale]}
+                              </span>
+                              <span
+                                className={`shrink-0 text-xs ${
+                                  checked ? 'text-text-tertiary line-through' : 'text-text-secondary'
+                                }`}
+                              >
+                                {formatMeasurements(item.measurements)}
+                              </span>
+                            </label>
+                          );
+                        })}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             );
           })
