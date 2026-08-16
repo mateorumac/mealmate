@@ -1,0 +1,225 @@
+import { format } from 'date-fns';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ChevronDown } from 'lucide-react';
+import { useMemo, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { DaySelector } from '../components/plan/DaySelector';
+import { MealCard } from '../components/plan/MealCard';
+import { NutritionSummary } from '../components/plan/NutritionSummary';
+import { SwapSheet } from '../components/plan/SwapSheet';
+import { WeeklyPlanDesktop } from '../components/plan/WeeklyPlanDesktop';
+import { Button } from '../components/ui/Button';
+import { Modal } from '../components/ui/Modal';
+import { allRecipes, recipesById } from '../data/allRecipes';
+import { generateWeeklyPlan } from '../engine/planGenerator';
+import { useMediaQuery } from '../hooks/useMediaQuery';
+import { useTranslation } from '../hooks/useTranslation';
+import { useAccountStore } from '../stores/useAccountStore';
+import { useHistoryStore } from '../stores/useHistoryStore';
+import { usePlanStore } from '../stores/usePlanStore';
+import type { MealPlan, PlannedMeal } from '../types/plan';
+
+/** Rebuilds a fresh plan for the same week but keeps every meal the user had locked. */
+function applyLockedMeals(previous: MealPlan, fresh: MealPlan): MealPlan {
+  return {
+    ...fresh,
+    id: previous.id,
+    days: fresh.days.map((day) => {
+      const previousDay = previous.days.find((d) => d.date === day.date);
+      if (!previousDay) return day;
+      return {
+        ...day,
+        meals: day.meals.map((meal) => {
+          const lockedMeal = previousDay.meals.find((m) => m.mealType === meal.mealType && m.locked);
+          return lockedMeal ? { ...lockedMeal } : meal;
+        }),
+      };
+    }),
+  };
+}
+
+export function PlanPage() {
+  const { t } = useTranslation();
+  const navigate = useNavigate();
+  const isDesktop = useMediaQuery('(min-width: 1024px)');
+
+  const account = useAccountStore((state) => state.getActiveAccount());
+  const activeProfile = useAccountStore((state) => state.getActiveProfile());
+  const setActiveProfile = useAccountStore((state) => state.setActiveProfile);
+  const plan = usePlanStore((state) => state.getActivePlan());
+  const lockMeal = usePlanStore((state) => state.lockMeal);
+  const unlockMeal = usePlanStore((state) => state.unlockMeal);
+
+  const [selectedDate, setSelectedDate] = useState<string | null>(null);
+  const [swapTarget, setSwapTarget] = useState<{ meal: PlannedMeal; dayDate: string } | null>(null);
+  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+  const [regenerateOpen, setRegenerateOpen] = useState(false);
+
+  const today = format(new Date(), 'yyyy-MM-dd');
+  const activeDate = selectedDate ?? (plan?.days.some((d) => d.date === today) ? today : plan?.days[0]?.date ?? null);
+  const selectedDay = useMemo(
+    () => plan?.days.find((day) => day.date === activeDate) ?? null,
+    [plan, activeDate],
+  );
+
+  const handleToggleLock = (meal: PlannedMeal) => {
+    if (!plan) return;
+    if (meal.locked) unlockMeal(plan.id, meal.id);
+    else lockMeal(plan.id, meal.id);
+  };
+
+  const handleRegenerate = () => {
+    if (!account || !plan) return;
+    const profiles = useAccountStore.getState().getAllActiveProfiles();
+    const recentRecipeIds = useHistoryStore.getState().getRecentRecipeIds(14);
+    const fresh = generateWeeklyPlan(account, profiles, allRecipes, recentRecipeIds);
+    usePlanStore.getState().setPlan(applyLockedMeals(plan, fresh));
+    setRegenerateOpen(false);
+  };
+
+  if (!account || !activeProfile) return null;
+
+  if (!plan) {
+    return (
+      <div className="flex min-h-svh flex-col items-center justify-center gap-4 px-6 text-center">
+        <span className="text-4xl">🍽️</span>
+        <p className="text-text-secondary">{t.common.noResults}</p>
+        <Button onClick={() => navigate('/swipe-intro')}>{t.swipe.generatePlan}</Button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex min-h-svh flex-col">
+      <header className="sticky top-0 z-10 rounded-b-[28px] bg-surface/85 pb-2 shadow-[0_16px_32px_-20px_rgba(15,23,42,0.35)] backdrop-blur-xl">
+        <div className="flex items-center justify-between px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
+          <h1 className="text-xl font-bold tracking-tight text-text-primary">{t.plan.weeklyPlan}</h1>
+
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setProfileMenuOpen((open) => !open)}
+              className="flex items-center gap-2 rounded-full bg-surface py-1 pl-1 pr-3 shadow-sm ring-1 ring-border/70 transition-shadow hover:shadow-md"
+            >
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-primary-light text-base leading-none">
+                {activeProfile.avatar}
+              </span>
+              <span className="max-w-24 truncate text-sm font-semibold text-text-primary">
+                {activeProfile.name}
+              </span>
+              <ChevronDown
+                size={14}
+                className={`text-text-tertiary transition-transform duration-200 ${profileMenuOpen ? 'rotate-180' : ''}`}
+              />
+            </button>
+
+            <AnimatePresence>
+              {profileMenuOpen && (
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95, y: -4 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.95, y: -4 }}
+                  transition={{ duration: 0.15, ease: [0.32, 0.72, 0, 1] }}
+                  className="absolute right-0 top-full z-20 mt-2 w-max max-w-56 origin-top-right rounded-2xl border border-border bg-surface p-1.5 shadow-xl"
+                >
+                  {account.profiles.map((profile) => (
+                    <button
+                      key={profile.id}
+                      type="button"
+                      onClick={() => {
+                        setActiveProfile(profile.id);
+                        setProfileMenuOpen(false);
+                      }}
+                      className={`flex w-full items-center gap-2 whitespace-nowrap rounded-full py-1 pl-1 pr-3 text-sm font-semibold ${
+                        profile.id === account.activeProfileId
+                          ? 'bg-brand-primary-light text-brand-primary'
+                          : 'text-text-primary hover:bg-surface-secondary'
+                      }`}
+                    >
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-surface-secondary text-base leading-none">
+                        {profile.avatar}
+                      </span>
+                      <span className="truncate">{profile.name || '—'}</span>
+                    </button>
+                  ))}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        </div>
+
+        {!isDesktop && (
+          <DaySelector
+            dates={plan.days.map((day) => day.date)}
+            selected={activeDate ?? ''}
+            onSelect={setSelectedDate}
+          />
+        )}
+      </header>
+
+      {isDesktop ? (
+        <WeeklyPlanDesktop
+          plan={plan}
+          recipesById={recipesById}
+          onSwap={(meal, dayDate) => setSwapTarget({ meal, dayDate })}
+          onToggleLock={handleToggleLock}
+        />
+      ) : (
+        <>
+          <div className="flex flex-col gap-3 px-4 pt-4">
+            {selectedDay?.meals.map((meal) => (
+              <MealCard
+                key={meal.id}
+                meal={meal}
+                recipe={recipesById.get(meal.recipeId)}
+                onSwap={() => setSwapTarget({ meal, dayDate: selectedDay.date })}
+                onToggleLock={() => handleToggleLock(meal)}
+              />
+            ))}
+          </div>
+
+          {selectedDay && (
+            <div className="px-4 pt-4">
+              <NutritionSummary meals={selectedDay.meals} recipes={allRecipes} />
+            </div>
+          )}
+        </>
+      )}
+
+      <div className="px-4 pt-6">
+        <Button
+          variant="secondary"
+          fullWidth
+          className="bg-surface! shadow-sm"
+          onClick={() => setRegenerateOpen(true)}
+        >
+          {t.plan.regenerate}
+        </Button>
+      </div>
+
+      <SwapSheet
+        isOpen={swapTarget !== null}
+        onClose={() => setSwapTarget(null)}
+        plan={plan}
+        meal={swapTarget?.meal ?? null}
+        dayDate={swapTarget?.dayDate ?? null}
+      />
+
+      <Modal
+        isOpen={regenerateOpen}
+        onClose={() => setRegenerateOpen(false)}
+        title={t.plan.regenerateConfirm}
+        actions={
+          <>
+            <Button variant="secondary" onClick={() => setRegenerateOpen(false)}>
+              {t.plan.cancel}
+            </Button>
+            <Button onClick={handleRegenerate}>{t.plan.confirm}</Button>
+          </>
+        }
+      >
+        {t.plan.regenerateWarning}
+      </Modal>
+    </div>
+  );
+}

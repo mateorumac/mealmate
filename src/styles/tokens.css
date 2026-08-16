@@ -1,0 +1,24 @@
+/* Design tokens — MealMate brand palette, spacing and radii. */
+:root {
+  --brand-primary: #2d9f6f;
+  --brand-primary-light: #e8f5ee;
+  --brand-secondary: #f59e42;
+  --brand-secondary-light: #fff3e0;
+
+  --surface: #ffffff;
+  --surface-secondary: #f7f8fa;
+
+  --text-primary: #1a1d23;
+  --text-secondary: #6b7280;
+  --text-tertiary: #9ca3af;
+
+  --danger: #ef4444;
+  --border: #e5e7eb;
+
+  --font-sans:
+    system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif,
+    'Apple Color Emoji', 'Segoe UI Emoji';
+
+  /* 4px base spacing unit; use Tailwind's default scale (built on 4px) for spacing utilities. */
+  --spacing-unit: 4px;
+}

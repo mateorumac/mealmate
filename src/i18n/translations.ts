@@ -1,0 +1,780 @@
+export interface Translations {
+  app: {
+    name: string;
+    tagline: string;
+  };
+  nav: {
+    plan: string;
+    discover: string;
+    grocery: string;
+    profile: string;
+  };
+  meals: {
+    breakfast: string;
+    lunch: string;
+    dinner: string;
+    snack: string;
+  };
+  welcome: {
+    enterEmail: string;
+    getStarted: string;
+    emailPlaceholder: string;
+  };
+  onboarding: {
+    nameQuestion: string;
+    avatarLabel: string;
+    colorLabel: string;
+    dietQuestion: string;
+    allergiesQuestion: string;
+    noAllergies: string;
+    healthQuestion: string;
+    noConditions: string;
+    hashimotoPhase: string;
+    elimination: string;
+    maintenance: string;
+    hashimotoDisclaimer: string;
+    reintroduce: string;
+    pickinessQuestion: string;
+    notPicky: string;
+    littlePicky: string;
+    veryPicky: string;
+    dislikedIngredientsQuestion: string;
+    dislikedIngredientsHint: string;
+    goalQuestion: string;
+    biometricsQuestion: string;
+    biometricsHint: string;
+    sexLabel: string;
+    sexOptions: {
+      male: string;
+      female: string;
+      other: string;
+    };
+    ageLabel: string;
+    heightLabel: string;
+    weightLabel: string;
+    activityLevelQuestion: string;
+    activityLevels: {
+      sedentary: { label: string; hint: string };
+      light: { label: string; hint: string };
+      moderate: { label: string; hint: string };
+      active: { label: string; hint: string };
+    };
+    estimatedCalories: string;
+    calorieOverrideHint: string;
+    householdQuestion: string;
+    mealsPerDayQuestion: string;
+    next: string;
+    back: string;
+    finish: string;
+  };
+  dietOptions: {
+    omnivore: string;
+    vegetarian: string;
+    vegan: string;
+    pescatarian: string;
+    keto: string;
+    paleo: string;
+  };
+  allergenLabels: {
+    gluten: string;
+    dairy: string;
+    nuts: string;
+    treeNuts: string;
+    eggs: string;
+    soy: string;
+    shellfish: string;
+    fish: string;
+    sesame: string;
+  };
+  conditionLabels: {
+    hashimoto: string;
+    diabetes: string;
+    hypertension: string;
+    highCholesterol: string;
+    celiac: string;
+    ibs: string;
+    gout: string;
+    kidneyDisease: string;
+  };
+  goalLabels: {
+    loseWeight: string;
+    maintain: string;
+    gainMuscle: string;
+    eatHealthier: string;
+    saveTime: string;
+  };
+  swipe: {
+    greeting: string;
+    prompt: string;
+    of: string;
+    generatePlan: string;
+    keepSwiping: string;
+    yum: string;
+    nope: string;
+    superLike: string;
+    discoveredStats: string;
+    favorites: string;
+    allDiscovered: string;
+    noFavorites: string;
+    liked: string;
+    skipped: string;
+    allSwiped: string;
+    preparingPlan: string;
+  };
+  plan: {
+    weeklyPlan: string;
+    swap: string;
+    lock: string;
+    unlock: string;
+    regenerate: string;
+    regenerateConfirm: string;
+    regenerateWarning: string;
+    cancel: string;
+    confirm: string;
+    dailyTotal: string;
+    protein: string;
+    carbs: string;
+    fat: string;
+    calories: string;
+    minutes: string;
+    prepTime: string;
+    cookTime: string;
+    noSwapOptions: string;
+    swapTitle: string;
+  };
+  recipe: {
+    ingredients: string;
+    steps: string;
+    servings: string;
+    aipBadge: string;
+    seleniumBadge: string;
+    omega3Badge: string;
+    addFavorite: string;
+    removeFavorite: string;
+    substituteIngredient: string;
+    difficulty: {
+      easy: string;
+      medium: string;
+      hard: string;
+    };
+  };
+  grocery: {
+    title: string;
+    weekOf: string;
+    share: string;
+    shareSuccess: string;
+    bought: string;
+    items: string;
+    noPlan: string;
+    noPlanCta: string;
+    categories: {
+      produce: string;
+      dairy: string;
+      meat: string;
+      seafood: string;
+      pantry: string;
+      frozen: string;
+      bakery: string;
+      spices: string;
+      oils: string;
+      beverages: string;
+    };
+  };
+  profile: {
+    addProfile: string;
+    editProfile: string;
+    deleteProfile: string;
+    deleteConfirm: string;
+    redoSwipe: string;
+    redoSwipeConfirm: string;
+    mealHistory: string;
+    noHistory: string;
+    exportData: string;
+    clearData: string;
+    clearConfirm: string;
+    numberOfPeople: string;
+    mealsPerDay: string;
+    startDay: string;
+    monday: string;
+    sunday: string;
+    language: string;
+    languageLabel: string;
+    edit: string;
+    allergiesCount: string;
+    noProfileName: string;
+  };
+  common: {
+    save: string;
+    cancel: string;
+    delete: string;
+    confirm: string;
+    close: string;
+    loading: string;
+    noResults: string;
+    error: string;
+  };
+  days: {
+    short: {
+      mon: string;
+      tue: string;
+      wed: string;
+      thu: string;
+      fri: string;
+      sat: string;
+      sun: string;
+    };
+    full: {
+      monday: string;
+      tuesday: string;
+      wednesday: string;
+      thursday: string;
+      friday: string;
+      saturday: string;
+      sunday: string;
+    };
+  };
+  months: {
+    january: string;
+    february: string;
+    march: string;
+    april: string;
+    may: string;
+    june: string;
+    july: string;
+    august: string;
+    september: string;
+    october: string;
+    november: string;
+    december: string;
+  };
+  pickyCategories: {
+    vegetables: string;
+    fruits: string;
+    proteins: string;
+    textures: string;
+    spices: string;
+  };
+}
+
+export const translations: Record<'hr' | 'en', Translations> = {
+  hr: {
+    app: {
+      name: 'MealMate',
+      tagline: 'Prestani razmišljati što jesti.',
+    },
+    nav: {
+      plan: 'Plan',
+      discover: 'Otkrij',
+      grocery: 'Kupovina',
+      profile: 'Profil',
+    },
+    meals: {
+      breakfast: 'Doručak',
+      lunch: 'Ručak',
+      dinner: 'Večera',
+      snack: 'Užina',
+    },
+    welcome: {
+      enterEmail: 'Unesi svoj email',
+      getStarted: 'Započni',
+      emailPlaceholder: 'tvoj@email.com',
+    },
+    onboarding: {
+      nameQuestion: 'Kako se zoveš?',
+      avatarLabel: 'Odaberi avatar',
+      colorLabel: 'Odaberi boju',
+      dietQuestion: 'Kakva je tvoja prehrana?',
+      allergiesQuestion: 'Imaš li alergija?',
+      noAllergies: 'Nemam alergija',
+      healthQuestion: 'Imaš li zdravstvenih stanja?',
+      noConditions: 'Nemam zdravstvenih stanja',
+      hashimotoPhase: 'Faza Hashimoto protokola',
+      elimination: 'Eliminacija',
+      maintenance: 'Održavanje',
+      hashimotoDisclaimer:
+        'Ovo nije medicinski savjet. Konzultiraj se s liječnikom ili nutricionistom prije promjene prehrane.',
+      reintroduce: 'Ponovno uvedene namirnice',
+      pickinessQuestion: 'Koliko si probirljiv/a s hranom?',
+      notPicky: 'Nisam probirljiv/a',
+      littlePicky: 'Malo sam probirljiv/a',
+      veryPicky: 'Vrlo sam probirljiv/a',
+      dislikedIngredientsQuestion: 'Koje namirnice ne voliš?',
+      dislikedIngredientsHint:
+        'Odaberi namirnice koje ne voliš ili ih želiš izbjegavati. Preskočit ćemo obroke koji ih sadrže.',
+      goalQuestion: 'Koji je tvoj cilj?',
+      biometricsQuestion: 'Malo o tebi',
+      biometricsHint: 'Ovo nam pomaže izračunati stvarno prilagođen cilj kalorija.',
+      sexLabel: 'Spol',
+      sexOptions: {
+        male: 'Muško',
+        female: 'Žensko',
+        other: 'Ostalo',
+      },
+      ageLabel: 'Dob',
+      heightLabel: 'Visina (cm)',
+      weightLabel: 'Težina (kg)',
+      activityLevelQuestion: 'Razina aktivnosti',
+      activityLevels: {
+        sedentary: { label: 'Sjedilački način života', hint: 'Malo ili nimalo vježbe' },
+        light: { label: 'Lagano aktivan/na', hint: 'Vježba 1-3 puta tjedno' },
+        moderate: { label: 'Umjereno aktivan/na', hint: 'Vježba 3-5 puta tjedno' },
+        active: { label: 'Vrlo aktivan/na', hint: 'Vježba 6-7 puta tjedno' },
+      },
+      estimatedCalories: 'Procijenjeni dnevni cilj kalorija',
+      calorieOverrideHint: 'Ovo je procjena na temelju tvojih podataka. Slobodno je prilagodi.',
+      householdQuestion: 'Za koliko osoba kuhaš?',
+      mealsPerDayQuestion: 'Koliko obroka dnevno želiš planirati?',
+      next: 'Dalje',
+      back: 'Natrag',
+      finish: 'Završi',
+    },
+    dietOptions: {
+      omnivore: 'Svejed',
+      vegetarian: 'Vegetarijanac',
+      vegan: 'Vegan',
+      pescatarian: 'Peskatarijanac',
+      keto: 'Keto',
+      paleo: 'Paleo',
+    },
+    allergenLabels: {
+      gluten: 'Gluten',
+      dairy: 'Mliječni proizvodi',
+      nuts: 'Orašasti plodovi',
+      treeNuts: 'Lupinasto voće',
+      eggs: 'Jaja',
+      soy: 'Soja',
+      shellfish: 'Školjke',
+      fish: 'Riba',
+      sesame: 'Sezam',
+    },
+    conditionLabels: {
+      hashimoto: 'Hashimoto',
+      diabetes: 'Dijabetes',
+      hypertension: 'Hipertenzija',
+      highCholesterol: 'Povišen kolesterol',
+      celiac: 'Celijakija',
+      ibs: 'Sindrom iritabilnog crijeva',
+      gout: 'Giht',
+      kidneyDisease: 'Bolest bubrega',
+    },
+    goalLabels: {
+      loseWeight: 'Smršaviti',
+      maintain: 'Održati težinu',
+      gainMuscle: 'Izgraditi mišiće',
+      eatHealthier: 'Jesti zdravije',
+      saveTime: 'Uštedjeti vrijeme',
+    },
+    swipe: {
+      greeting: 'Bok,',
+      prompt: 'Sviđa li ti se ovaj obrok?',
+      of: 'od',
+      generatePlan: 'Generiraj plan',
+      keepSwiping: 'Nastavi swipeati',
+      yum: 'Njam!',
+      nope: 'Ne',
+      superLike: 'Super sviđa mi se',
+      discoveredStats: 'Otkriveno recepata',
+      favorites: 'Favoriti',
+      allDiscovered: 'Sva jela su otkrivena!',
+      noFavorites: 'Još nemaš favorita. Swipeaj udesno na jela koja voliš.',
+      liked: 'sviđa se',
+      skipped: 'preskočeno',
+      allSwiped: 'To je bilo zadnje jelo!',
+      preparingPlan: 'Pripremamo tvoj tjedni plan...',
+    },
+    plan: {
+      weeklyPlan: 'Tjedni plan',
+      swap: 'Zamijeni',
+      lock: 'Zaključaj',
+      unlock: 'Otključaj',
+      regenerate: 'Regeneriraj',
+      regenerateConfirm: 'Regeneriraj plan?',
+      regenerateWarning:
+        'Ovo će zamijeniti sve nezaključane obroke novim prijedlozima.',
+      cancel: 'Odustani',
+      confirm: 'Potvrdi',
+      dailyTotal: 'Dnevni ukupno',
+      protein: 'Proteini',
+      carbs: 'Ugljikohidrati',
+      fat: 'Masti',
+      calories: 'Kalorije',
+      minutes: 'min',
+      prepTime: 'Priprema',
+      cookTime: 'Kuhanje',
+      noSwapOptions: 'Nema dostupnih zamjena',
+      swapTitle: 'Zamijeni obrok',
+    },
+    recipe: {
+      ingredients: 'Sastojci',
+      steps: 'Koraci',
+      servings: 'Porcije',
+      aipBadge: 'AIP prikladno (autoimuni protokol)',
+      seleniumBadge: 'Bogato selenom',
+      omega3Badge: 'Bogato omega-3',
+      addFavorite: 'Dodaj u favorite',
+      removeFavorite: 'Ukloni iz favorita',
+      substituteIngredient: 'Zamijeni sastojak',
+      difficulty: {
+        easy: 'Lako',
+        medium: 'Srednje',
+        hard: 'Teško',
+      },
+    },
+    grocery: {
+      title: 'Popis za kupovinu',
+      weekOf: 'Tjedan od',
+      share: 'Podijeli',
+      shareSuccess: 'Popis kopiran',
+      bought: 'Kupljeno',
+      items: 'stavki',
+      noPlan: 'Prvo generiraj tjedni plan da bismo napravili popis za kupovinu.',
+      noPlanCta: 'Generiraj plan',
+      categories: {
+        produce: 'Voće i povrće',
+        dairy: 'Mliječni proizvodi',
+        meat: 'Meso',
+        seafood: 'Riba i plodovi mora',
+        pantry: 'Špajza',
+        frozen: 'Smrznuto',
+        bakery: 'Pekarski proizvodi',
+        spices: 'Začini',
+        oils: 'Ulja',
+        beverages: 'Pića',
+      },
+    },
+    profile: {
+      addProfile: 'Dodaj profil',
+      editProfile: 'Uredi profil',
+      deleteProfile: 'Izbriši profil',
+      deleteConfirm: 'Jesi li siguran/na da želiš izbrisati ovaj profil?',
+      redoSwipe: 'Ponovi swipe upitnik',
+      redoSwipeConfirm: 'Ovo će obrisati tvoju povijest swipeanja i favorite te te odvesti natrag na swipe upitnik.',
+      mealHistory: 'Povijest obroka',
+      noHistory: 'Nema nedavnih obroka',
+      exportData: 'Izvezi podatke',
+      clearData: 'Obriši podatke',
+      clearConfirm: 'Jesi li siguran/na da želiš obrisati sve podatke?',
+      numberOfPeople: 'Broj osoba',
+      mealsPerDay: 'Obroka dnevno',
+      startDay: 'Početak tjedna',
+      monday: 'Ponedjeljak',
+      sunday: 'Nedjelja',
+      language: 'Jezik',
+      languageLabel: 'Jezik aplikacije',
+      edit: 'Uredi',
+      allergiesCount: 'alergija',
+      noProfileName: 'Bez imena',
+    },
+    common: {
+      save: 'Spremi',
+      cancel: 'Odustani',
+      delete: 'Izbriši',
+      confirm: 'Potvrdi',
+      close: 'Zatvori',
+      loading: 'Učitavanje...',
+      noResults: 'Nema rezultata',
+      error: 'Došlo je do pogreške',
+    },
+    days: {
+      short: {
+        mon: 'Pon',
+        tue: 'Uto',
+        wed: 'Sri',
+        thu: 'Čet',
+        fri: 'Pet',
+        sat: 'Sub',
+        sun: 'Ned',
+      },
+      full: {
+        monday: 'Ponedjeljak',
+        tuesday: 'Utorak',
+        wednesday: 'Srijeda',
+        thursday: 'Četvrtak',
+        friday: 'Petak',
+        saturday: 'Subota',
+        sunday: 'Nedjelja',
+      },
+    },
+    months: {
+      january: 'Siječanj',
+      february: 'Veljača',
+      march: 'Ožujak',
+      april: 'Travanj',
+      may: 'Svibanj',
+      june: 'Lipanj',
+      july: 'Srpanj',
+      august: 'Kolovoz',
+      september: 'Rujan',
+      october: 'Listopad',
+      november: 'Studeni',
+      december: 'Prosinac',
+    },
+    pickyCategories: {
+      vegetables: 'Povrće',
+      fruits: 'Voće',
+      proteins: 'Proteini',
+      textures: 'Teksture',
+      spices: 'Začini',
+    },
+  },
+  en: {
+    app: {
+      name: 'MealMate',
+      tagline: 'Stop thinking about what to eat.',
+    },
+    nav: {
+      plan: 'Plan',
+      discover: 'Discover',
+      grocery: 'Grocery',
+      profile: 'Profile',
+    },
+    meals: {
+      breakfast: 'Breakfast',
+      lunch: 'Lunch',
+      dinner: 'Dinner',
+      snack: 'Snack',
+    },
+    welcome: {
+      enterEmail: 'Enter your email',
+      getStarted: 'Get Started',
+      emailPlaceholder: 'you@email.com',
+    },
+    onboarding: {
+      nameQuestion: "What's your name?",
+      avatarLabel: 'Choose an avatar',
+      colorLabel: 'Choose a color',
+      dietQuestion: "What's your diet?",
+      allergiesQuestion: 'Do you have any allergies?',
+      noAllergies: 'No allergies',
+      healthQuestion: 'Do you have any health conditions?',
+      noConditions: 'No health conditions',
+      hashimotoPhase: 'Hashimoto protocol phase',
+      elimination: 'Elimination',
+      maintenance: 'Maintenance',
+      hashimotoDisclaimer:
+        'This is not medical advice. Consult a doctor or nutritionist before changing your diet.',
+      reintroduce: 'Reintroduced foods',
+      pickinessQuestion: 'How picky an eater are you?',
+      notPicky: 'Not picky',
+      littlePicky: 'A little picky',
+      veryPicky: 'Very picky',
+      dislikedIngredientsQuestion: 'Which foods do you dislike?',
+      dislikedIngredientsHint:
+        "Select the foods you dislike or want to avoid. We'll skip meals that contain them.",
+      goalQuestion: "What's your goal?",
+      biometricsQuestion: 'A bit about you',
+      biometricsHint: 'This helps us calculate a calorie target that actually fits you.',
+      sexLabel: 'Sex',
+      sexOptions: {
+        male: 'Male',
+        female: 'Female',
+        other: 'Other',
+      },
+      ageLabel: 'Age',
+      heightLabel: 'Height (cm)',
+      weightLabel: 'Weight (kg)',
+      activityLevelQuestion: 'Activity level',
+      activityLevels: {
+        sedentary: { label: 'Sedentary', hint: 'Little or no exercise' },
+        light: { label: 'Lightly active', hint: 'Exercise 1-3 times a week' },
+        moderate: { label: 'Moderately active', hint: 'Exercise 3-5 times a week' },
+        active: { label: 'Very active', hint: 'Exercise 6-7 times a week' },
+      },
+      estimatedCalories: 'Estimated daily calorie target',
+      calorieOverrideHint: "This is an estimate based on your info. Feel free to adjust it.",
+      householdQuestion: 'How many people are you cooking for?',
+      mealsPerDayQuestion: 'How many meals a day do you want to plan?',
+      next: 'Next',
+      back: 'Back',
+      finish: 'Finish',
+    },
+    dietOptions: {
+      omnivore: 'Omnivore',
+      vegetarian: 'Vegetarian',
+      vegan: 'Vegan',
+      pescatarian: 'Pescatarian',
+      keto: 'Keto',
+      paleo: 'Paleo',
+    },
+    allergenLabels: {
+      gluten: 'Gluten',
+      dairy: 'Dairy',
+      nuts: 'Nuts',
+      treeNuts: 'Tree Nuts',
+      eggs: 'Eggs',
+      soy: 'Soy',
+      shellfish: 'Shellfish',
+      fish: 'Fish',
+      sesame: 'Sesame',
+    },
+    conditionLabels: {
+      hashimoto: 'Hashimoto',
+      diabetes: 'Diabetes',
+      hypertension: 'Hypertension',
+      highCholesterol: 'High Cholesterol',
+      celiac: 'Celiac Disease',
+      ibs: 'IBS',
+      gout: 'Gout',
+      kidneyDisease: 'Kidney Disease',
+    },
+    goalLabels: {
+      loseWeight: 'Lose Weight',
+      maintain: 'Maintain',
+      gainMuscle: 'Build Muscle',
+      eatHealthier: 'Eat Healthier',
+      saveTime: 'Save Time',
+    },
+    swipe: {
+      greeting: 'Hi,',
+      prompt: 'Do you like this meal?',
+      of: 'of',
+      generatePlan: 'Generate Plan',
+      keepSwiping: 'Keep Swiping',
+      yum: 'Yum!',
+      nope: 'Nope',
+      superLike: 'Super Like',
+      discoveredStats: 'Recipes Discovered',
+      favorites: 'Favorites',
+      allDiscovered: 'All dishes discovered!',
+      noFavorites: "No favorites yet. Swipe right on dishes you love.",
+      liked: 'liked',
+      skipped: 'skipped',
+      allSwiped: 'That was the last one!',
+      preparingPlan: 'Preparing your weekly plan...',
+    },
+    plan: {
+      weeklyPlan: 'Weekly Plan',
+      swap: 'Swap',
+      lock: 'Lock',
+      unlock: 'Unlock',
+      regenerate: 'Regenerate',
+      regenerateConfirm: 'Regenerate plan?',
+      regenerateWarning:
+        'This will replace all unlocked meals with new suggestions.',
+      cancel: 'Cancel',
+      confirm: 'Confirm',
+      dailyTotal: 'Daily Total',
+      protein: 'Protein',
+      carbs: 'Carbs',
+      fat: 'Fat',
+      calories: 'Calories',
+      minutes: 'min',
+      prepTime: 'Prep Time',
+      cookTime: 'Cook Time',
+      noSwapOptions: 'No swap options available',
+      swapTitle: 'Swap Meal',
+    },
+    recipe: {
+      ingredients: 'Ingredients',
+      steps: 'Steps',
+      servings: 'Servings',
+      aipBadge: 'AIP Friendly (Autoimmune Protocol)',
+      seleniumBadge: 'Selenium Rich',
+      omega3Badge: 'Omega-3 Rich',
+      addFavorite: 'Add to Favorites',
+      removeFavorite: 'Remove from Favorites',
+      substituteIngredient: 'Substitute Ingredient',
+      difficulty: {
+        easy: 'Easy',
+        medium: 'Medium',
+        hard: 'Hard',
+      },
+    },
+    grocery: {
+      title: 'Grocery List',
+      weekOf: 'Week of',
+      share: 'Share',
+      shareSuccess: 'List copied',
+      bought: 'Bought',
+      items: 'items',
+      noPlan: 'Generate a weekly plan first so we can build your grocery list.',
+      noPlanCta: 'Generate Plan',
+      categories: {
+        produce: 'Produce',
+        dairy: 'Dairy',
+        meat: 'Meat',
+        seafood: 'Seafood',
+        pantry: 'Pantry',
+        frozen: 'Frozen',
+        bakery: 'Bakery',
+        spices: 'Spices',
+        oils: 'Oils',
+        beverages: 'Beverages',
+      },
+    },
+    profile: {
+      addProfile: 'Add Profile',
+      editProfile: 'Edit Profile',
+      deleteProfile: 'Delete Profile',
+      deleteConfirm: 'Are you sure you want to delete this profile?',
+      redoSwipe: 'Redo Swipe Quiz',
+      redoSwipeConfirm: 'This will clear your swipe history and favorites, and take you back to the swipe quiz.',
+      mealHistory: 'Meal History',
+      noHistory: 'No recent meals',
+      exportData: 'Export Data',
+      clearData: 'Clear Data',
+      clearConfirm: 'Are you sure you want to clear all data?',
+      numberOfPeople: 'Number of People',
+      mealsPerDay: 'Meals per Day',
+      startDay: 'Week Start Day',
+      monday: 'Monday',
+      sunday: 'Sunday',
+      language: 'Language',
+      languageLabel: 'App Language',
+      edit: 'Edit',
+      allergiesCount: 'allergies',
+      noProfileName: 'Unnamed',
+    },
+    common: {
+      save: 'Save',
+      cancel: 'Cancel',
+      delete: 'Delete',
+      confirm: 'Confirm',
+      close: 'Close',
+      loading: 'Loading...',
+      noResults: 'No results',
+      error: 'Something went wrong',
+    },
+    days: {
+      short: {
+        mon: 'Mon',
+        tue: 'Tue',
+        wed: 'Wed',
+        thu: 'Thu',
+        fri: 'Fri',
+        sat: 'Sat',
+        sun: 'Sun',
+      },
+      full: {
+        monday: 'Monday',
+        tuesday: 'Tuesday',
+        wednesday: 'Wednesday',
+        thursday: 'Thursday',
+        friday: 'Friday',
+        saturday: 'Saturday',
+        sunday: 'Sunday',
+      },
+    },
+    months: {
+      january: 'January',
+      february: 'February',
+      march: 'March',
+      april: 'April',
+      may: 'May',
+      june: 'June',
+      july: 'July',
+      august: 'August',
+      september: 'September',
+      october: 'October',
+      november: 'November',
+      december: 'December',
+    },
+    pickyCategories: {
+      vegetables: 'Vegetables',
+      fruits: 'Fruits',
+      proteins: 'Proteins',
+      textures: 'Textures',
+      spices: 'Spices',
+    },
+  },
+};
