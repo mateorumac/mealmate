@@ -17,6 +17,7 @@ const GOAL_CALORIE_ADJUSTMENT: Record<Goal, number> = {
   'gain-muscle': 300,
   'eat-healthier': 0,
   'save-time': 0,
+  unsure: 0,
 };
 
 const MIN_CALORIE_TARGET = 1200;

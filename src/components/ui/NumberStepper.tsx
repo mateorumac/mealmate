@@ -7,6 +7,10 @@ interface NumberStepperProps {
   max?: number;
   step?: number;
   label?: string;
+  /** Overrides the +/- buttons' border/background — the default `border-border` (a near-white
+   * gray) all but disappears when this sits on a tinted card instead of the plain white
+   * surface it's normally used on. */
+  buttonClassName?: string;
 }
 
 export function NumberStepper({
@@ -16,6 +20,7 @@ export function NumberStepper({
   max = 20,
   step = 1,
   label,
+  buttonClassName = 'border-border',
 }: NumberStepperProps) {
   const decrement = () => onChange(Math.max(min, value - step));
   const increment = () => onChange(Math.min(max, value + step));
@@ -29,7 +34,7 @@ export function NumberStepper({
           onClick={decrement}
           disabled={value <= min}
           aria-label="decrement"
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-text-primary transition-colors hover:bg-surface-secondary disabled:cursor-not-allowed disabled:opacity-40"
+          className={`flex h-10 w-10 items-center justify-center rounded-full border text-text-primary transition-colors hover:bg-surface-secondary disabled:cursor-not-allowed disabled:opacity-40 ${buttonClassName}`}
         >
           <Minus size={18} />
         </button>
@@ -41,7 +46,7 @@ export function NumberStepper({
           onClick={increment}
           disabled={value >= max}
           aria-label="increment"
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-border text-text-primary transition-colors hover:bg-surface-secondary disabled:cursor-not-allowed disabled:opacity-40"
+          className={`flex h-10 w-10 items-center justify-center rounded-full border text-text-primary transition-colors hover:bg-surface-secondary disabled:cursor-not-allowed disabled:opacity-40 ${buttonClassName}`}
         >
           <Plus size={18} />
         </button>

@@ -7,6 +7,18 @@ interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
 }
 
+let deferredInstallPrompt: BeforeInstallPromptEvent | null = null;
+const promptSubscribers = new Set<(event: BeforeInstallPromptEvent) => void>();
+
+// Capture the event at module load so it cannot fire before a component's useEffect subscribes.
+if (typeof window !== 'undefined') {
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event as BeforeInstallPromptEvent;
+    promptSubscribers.forEach((subscriber) => subscriber(deferredInstallPrompt!));
+  });
+}
+
 function isStandalone() {
   if (typeof window === 'undefined') return false;
   const isIosStandalone = (window.navigator as { standalone?: boolean }).standalone === true;
@@ -27,7 +39,9 @@ function isIos() {
  * Safari never fires it, so callers fall back to `platform === 'ios'` to show manual steps.
  */
 export function usePwaInstall() {
-  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(
+    () => deferredInstallPrompt,
+  );
   const [isInstalled, setIsInstalled] = useState(
     () => isStandalone() || localStorage.getItem(INSTALLED_STORAGE_KEY) === '1',
   );
@@ -35,20 +49,20 @@ export function usePwaInstall() {
   useEffect(() => {
     if (isInstalled) return;
 
-    const handleBeforeInstallPrompt = (event: Event) => {
-      event.preventDefault();
-      setDeferredPrompt(event as BeforeInstallPromptEvent);
+    const handleBeforeInstallPrompt = (event: BeforeInstallPromptEvent) => {
+      setDeferredPrompt(event);
     };
     const handleAppInstalled = () => {
       localStorage.setItem(INSTALLED_STORAGE_KEY, '1');
+      deferredInstallPrompt = null;
       setDeferredPrompt(null);
       setIsInstalled(true);
     };
 
-    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+    promptSubscribers.add(handleBeforeInstallPrompt);
     window.addEventListener('appinstalled', handleAppInstalled);
     return () => {
-      window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+      promptSubscribers.delete(handleBeforeInstallPrompt);
       window.removeEventListener('appinstalled', handleAppInstalled);
     };
   }, [isInstalled]);
@@ -57,6 +71,7 @@ export function usePwaInstall() {
     if (!deferredPrompt) return 'unavailable' as const;
     await deferredPrompt.prompt();
     const { outcome } = await deferredPrompt.userChoice;
+    deferredInstallPrompt = null;
     setDeferredPrompt(null);
     if (outcome === 'accepted') {
       localStorage.setItem(INSTALLED_STORAGE_KEY, '1');

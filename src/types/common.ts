@@ -50,7 +50,8 @@ export type Goal =
   | 'maintain'
   | 'gain-muscle'
   | 'eat-healthier'
-  | 'save-time';
+  | 'save-time'
+  | 'unsure';
 
 export type FlavorProfile =
   | 'savory'

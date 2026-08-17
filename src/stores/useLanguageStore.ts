@@ -11,7 +11,7 @@ interface LanguageState {
 export const useLanguageStore = create<LanguageState>()(
   persist(
     (set, get) => ({
-      locale: 'hr',
+      locale: 'en',
       setLocale: (locale) => set({ locale }),
       toggleLocale: () =>
         set({ locale: get().locale === 'hr' ? 'en' : 'hr' }),

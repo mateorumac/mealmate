@@ -125,12 +125,16 @@ export function OnboardingPage() {
   const StepComponent = STEP_COMPONENTS[step];
 
   return (
-    <div className="relative flex min-h-svh flex-col px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(1.25rem,env(safe-area-inset-top))]">
+    // `h-dvh`, not `min-h-svh`: the page itself must never grow past the viewport, so that a
+    // dense step (biometrics) scrolls inside its own sheet instead of scrolling the whole page
+    // and carrying the nav buttons off-screen with it — they stay anchored in the same place on
+    // every step, the way they are on the steps short enough to never need to scroll at all.
+    <div className="relative flex h-dvh flex-col px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(1.25rem,env(safe-area-inset-top))]">
       {/* The inner container carries its own side padding (rather than relying solely on
           the outer container's) so ring/scale overflow on interactive controls (avatar,
           color swatches) has room to render before hitting the step-transition's
           overflow-hidden edge. */}
-      <div className="mx-auto flex w-full max-w-md flex-1 flex-col">
+      <div className="mx-auto flex w-full min-h-0 max-w-md flex-1 flex-col">
         <motion.div
           className="mb-5 flex flex-col gap-3"
           initial={{ opacity: 0, y: -8 }}
@@ -161,7 +165,7 @@ export function OnboardingPage() {
             read against — same glass language as the welcome screen's language pill, scaled
             up to hold a form. */}
         <motion.div
-          className="relative flex-1 overflow-hidden rounded-[28px] border border-white/70 bg-surface/92 p-6 shadow-[0_20px_50px_-20px_rgba(15,23,42,0.3)] backdrop-blur-xl"
+          className="relative min-h-0 flex-1 overflow-y-auto overflow-x-hidden overscroll-contain rounded-[28px] border border-white/70 bg-surface/92 p-6 shadow-[0_20px_50px_-20px_rgba(15,23,42,0.3)] backdrop-blur-xl"
           initial={{ opacity: 0, y: 20, scale: 0.98 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.55, ease: EASE_OUT, delay: 0.1 }}

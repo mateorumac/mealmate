@@ -1,21 +1,31 @@
 import { motion } from 'framer-motion';
 import { Check } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
+import iconBackInTime from '../../assets/icons/back-in-time.png';
 import iconClam from '../../assets/icons/clam.png';
 import iconEggs from '../../assets/icons/eggs.png';
 import iconFish from '../../assets/icons/fish.png';
 import iconFishAllergy from '../../assets/icons/fish-allergy.png';
 import iconGlutenFree from '../../assets/icons/gluten-free.png';
+import iconIdk from '../../assets/icons/idk.png';
 import iconKeto from '../../assets/icons/keto.png';
+import iconLightActivity from '../../assets/icons/light-activity.png';
 import iconLupin from '../../assets/icons/lupin.png';
 import iconMilkBox from '../../assets/icons/milk-box.png';
+import iconModerateActivity from '../../assets/icons/moderate-activity.png';
+import iconMuscle from '../../assets/icons/muscle.png';
 import iconNuts from '../../assets/icons/nuts.png';
 import iconOmnivore from '../../assets/icons/omnivore.png';
 import iconPaleo from '../../assets/icons/paleo-diet.png';
+import iconSalad from '../../assets/icons/salad.png';
+import iconScales from '../../assets/icons/scales.png';
 import iconSesame from '../../assets/icons/sesame.png';
+import iconSitting from '../../assets/icons/sitting.png';
 import iconSoyBean from '../../assets/icons/soy-bean.png';
 import iconVegan from '../../assets/icons/vegan.png';
 import iconVegetarian from '../../assets/icons/vegetarian.png';
+import iconVeryActive from '../../assets/icons/very-active.png';
+import iconWeighScale from '../../assets/icons/weigh-scale.png';
 import { allergens } from '../../data/allergens';
 import { pickyIngredients, type PickyCategory } from '../../data/pickyIngredients';
 import { calculateCalorieTarget } from '../../engine/nutritionCalculator';
@@ -33,17 +43,18 @@ import type {
   Sex,
 } from '../../types/common';
 import { fadeRiseItem, staggerContainer } from '../../utils/motion';
-import { Card } from '../ui/Card';
 import { Chip } from '../ui/Chip';
 import { Input } from '../ui/Input';
 import { NumberStepper } from '../ui/NumberStepper';
 
 /** Every step's content enters with the same staggered fade/rise as the welcome screen, so the
- * wizard reads as part of the same design family rather than a bare, unanimated form. */
-function StepStage({ children }: { children: ReactNode }) {
+ * wizard reads as part of the same design family rather than a bare, unanimated form. `gap`
+ * defaults to the wizard's usual section spacing; the denser biometrics step (5 sections
+ * instead of the usual 1-3) tightens it to keep the step fitting the sheet without scrolling. */
+function StepStage({ children, gap = 'gap-6' }: { children: ReactNode; gap?: string }) {
   return (
     <motion.div
-      className="flex flex-col gap-6"
+      className={`flex flex-col ${gap}`}
       variants={staggerContainer}
       initial="hidden"
       animate="show"
@@ -822,12 +833,63 @@ export function StepDislikedIngredients({ data, update }: StepProps) {
 
 // --- Step 6: Goal -------------------------------------------------------------
 
-const GOAL_OPTIONS: { value: Goal; labelKey: keyof Translations['goalLabels']; emoji: string }[] = [
-  { value: 'lose-weight', labelKey: 'loseWeight', emoji: '⚖️' },
-  { value: 'maintain', labelKey: 'maintain', emoji: '🎯' },
-  { value: 'gain-muscle', labelKey: 'gainMuscle', emoji: '💪' },
-  { value: 'eat-healthier', labelKey: 'eatHealthier', emoji: '🥗' },
-  { value: 'save-time', labelKey: 'saveTime', emoji: '⏱️' },
+/** Same per-option gradient + outline-icon language as the diet step, in the same 155deg
+ * palette family as the rest of the wizard. Icon sizing (h-7) and the button's own padding
+ * (p-4) intentionally match the plain <Card> row this replaces exactly, so the step doesn't
+ * grow past what already fit in the sheet without scrolling. */
+const GOAL_OPTIONS: {
+  value: Goal;
+  labelKey: keyof Translations['goalLabels'];
+  icon: string;
+  gradient: string;
+  border: string;
+}[] = [
+  {
+    value: 'lose-weight',
+    labelKey: 'loseWeight',
+    icon: iconWeighScale,
+    gradient: 'linear-gradient(155deg, #dcedff, #a3cdfb)',
+    border: 'rgba(37, 99, 235, 0.28)',
+  },
+  {
+    value: 'maintain',
+    labelKey: 'maintain',
+    icon: iconScales,
+    gradient: 'linear-gradient(155deg, #ece2fb, #c6a3f2)',
+    border: 'rgba(147, 51, 234, 0.28)',
+  },
+  {
+    value: 'gain-muscle',
+    labelKey: 'gainMuscle',
+    icon: iconMuscle,
+    gradient: 'linear-gradient(155deg, #ffe9cf, #ffcb8f)',
+    border: 'rgba(234, 88, 12, 0.28)',
+  },
+  {
+    value: 'eat-healthier',
+    labelKey: 'eatHealthier',
+    icon: iconSalad,
+    gradient: 'linear-gradient(155deg, #dff6e2, #a8e3af)',
+    border: 'rgba(22, 130, 82, 0.28)',
+  },
+  {
+    value: 'save-time',
+    labelKey: 'saveTime',
+    icon: iconBackInTime,
+    gradient: 'linear-gradient(155deg, #fbe3ef, #f3b8d6)',
+    border: 'rgba(219, 39, 119, 0.28)',
+  },
+  {
+    // Fills the 3x2 grid's sixth cell and doubles as the option for anyone who genuinely isn't
+    // sure yet — deliberately colorless (gray, not one of the five saturated goal hues) since
+    // it isn't a real preference, and it doesn't touch the calorie target at all
+    // (GOAL_CALORIE_ADJUSTMENT.unsure is 0, same as maintain/eat-healthier/save-time).
+    value: 'unsure',
+    labelKey: 'unsure',
+    icon: iconIdk,
+    gradient: 'linear-gradient(155deg, #eef0f2, #cfd6dd)',
+    border: 'rgba(100, 116, 139, 0.3)',
+  },
 ];
 
 export function StepGoal({ data, update }: StepProps) {
@@ -838,21 +900,43 @@ export function StepGoal({ data, update }: StepProps) {
       <motion.h2 variants={fadeRiseItem} className="text-2xl font-bold text-text-primary">
         {t.onboarding.goalQuestion}
       </motion.h2>
-      <motion.div variants={fadeRiseItem} className="flex flex-col gap-2">
-        {GOAL_OPTIONS.map((option) => (
-          <Card
-            key={option.value}
-            onClick={() => update({ goal: option.value })}
-            selected={data.goal === option.value}
-          >
-            <div className="flex items-center gap-3">
-              <span className="text-2xl">{option.emoji}</span>
-              <span className="text-sm font-semibold text-text-primary">
+      {/* Same 3x2 cell grid as the diet step, at the same card size — five real goals fill
+          five cells and the sixth is simply left empty (not stretched or spanned into), so the
+          grid reads as the identical shape as step 2 rather than an oddly-sized five-item one. */}
+      <motion.div variants={fadeRiseItem} className="grid grid-cols-2 gap-3">
+        {GOAL_OPTIONS.map((option) => {
+          const selected = data.goal === option.value;
+          return (
+            <button
+              key={option.value}
+              type="button"
+              onClick={() => update({ goal: option.value })}
+              aria-pressed={selected}
+              className={`relative flex flex-col items-center gap-2.5 rounded-2xl border-[2.5px] p-4 py-5 text-center transition-all duration-200 ${
+                selected ? 'shadow-[0_10px_24px_-10px_rgba(2,90,57,0.5)]' : 'shadow-sm hover:shadow-md'
+              }`}
+              style={{
+                backgroundImage: option.gradient,
+                borderColor: selected ? 'var(--brand-forest)' : option.border,
+              }}
+            >
+              {selected && (
+                <span className="absolute right-2.5 top-2.5 flex h-5 w-5 items-center justify-center rounded-full bg-brand-forest text-white shadow-sm">
+                  <Check size={12} strokeWidth={3} />
+                </span>
+              )}
+              <img
+                src={option.icon}
+                alt=""
+                className="h-14 w-14 select-none object-contain"
+                draggable={false}
+              />
+              <span className="whitespace-nowrap text-[15px] font-bold tracking-tight text-text-primary">
                 {t.goalLabels[option.labelKey]}
               </span>
-            </div>
-          </Card>
-        ))}
+            </button>
+          );
+        })}
       </motion.div>
     </StepStage>
   );
@@ -862,7 +946,40 @@ export function StepGoal({ data, update }: StepProps) {
 
 const SEX_OPTIONS: Sex[] = ['male', 'female', 'other'];
 
-const ACTIVITY_LEVEL_OPTIONS: ActivityLevel[] = ['sedentary', 'light', 'moderate', 'active'];
+/** Same per-option gradient + outline-icon language as the diet/goal steps — an intensity
+ * escalation (calm blue through to energetic red) rather than an arbitrary palette, since
+ * these four levels are genuinely ordered low-to-high. */
+const ACTIVITY_LEVEL_META: {
+  value: ActivityLevel;
+  icon: string;
+  gradient: string;
+  border: string;
+}[] = [
+  {
+    value: 'sedentary',
+    icon: iconSitting,
+    gradient: 'linear-gradient(155deg, #dcedff, #a3cdfb)',
+    border: 'rgba(37, 99, 235, 0.28)',
+  },
+  {
+    value: 'light',
+    icon: iconLightActivity,
+    gradient: 'linear-gradient(155deg, #dff6e2, #a8e3af)',
+    border: 'rgba(22, 130, 82, 0.28)',
+  },
+  {
+    value: 'moderate',
+    icon: iconModerateActivity,
+    gradient: 'linear-gradient(155deg, #fef3d9, #fbd88f)',
+    border: 'rgba(217, 150, 42, 0.3)',
+  },
+  {
+    value: 'active',
+    icon: iconVeryActive,
+    gradient: 'linear-gradient(155deg, #fde1de, #f7aca5)',
+    border: 'rgba(220, 90, 70, 0.3)',
+  },
+];
 
 export function StepBiometrics({ data, update }: StepProps) {
   const { t } = useTranslation();
@@ -897,7 +1014,7 @@ export function StepBiometrics({ data, update }: StepProps) {
         <p className="mb-2 text-sm font-medium text-text-secondary">{t.onboarding.sexLabel}</p>
         <div className="flex gap-2">
           {SEX_OPTIONS.map((sex) => (
-            <Chip
+            <ConditionPill
               key={sex}
               label={t.onboarding.sexOptions[sex]}
               selected={data.sex === sex}
@@ -938,28 +1055,53 @@ export function StepBiometrics({ data, update }: StepProps) {
         <p className="mb-2 text-sm font-medium text-text-secondary">
           {t.onboarding.activityLevelQuestion}
         </p>
-        <div className="flex flex-col gap-2">
-          {ACTIVITY_LEVEL_OPTIONS.map((level) => (
-            <Card
-              key={level}
-              onClick={() => update({ activityLevel: level })}
-              selected={data.activityLevel === level}
-            >
-              <div className="flex flex-col gap-0.5">
-                <span className="text-sm font-semibold text-text-primary">
-                  {t.onboarding.activityLevels[level].label}
-                </span>
-                <span className="text-xs text-text-secondary">
-                  {t.onboarding.activityLevels[level].hint}
-                </span>
-              </div>
-            </Card>
-          ))}
+        {/* A 2x2 grid at the exact same card size as the diet step's tiles (p-4 py-5, h-14
+            icon) — now that the sheet scrolls instead of hard-capping height, these no longer
+            need to be shrunk down to fit; they match the rest of the wizard's grids instead of
+            being the one visibly smaller set of cards. The frequency hint (e.g. "3-5 times a
+            week") stays dropped — the icon plus label already carries the distinction. */}
+        <div className="grid grid-cols-2 gap-3">
+          {ACTIVITY_LEVEL_META.map((option) => {
+            const selected = data.activityLevel === option.value;
+            return (
+              <button
+                key={option.value}
+                type="button"
+                onClick={() => update({ activityLevel: option.value })}
+                aria-pressed={selected}
+                className={`relative flex flex-col items-center gap-2.5 rounded-2xl border-[2.5px] p-4 py-5 text-center transition-all duration-200 ${
+                  selected ? 'shadow-[0_10px_24px_-10px_rgba(2,90,57,0.5)]' : 'shadow-sm hover:shadow-md'
+                }`}
+                style={{
+                  backgroundImage: option.gradient,
+                  borderColor: selected ? 'var(--brand-forest)' : option.border,
+                }}
+              >
+                {selected && (
+                  <span className="absolute right-2.5 top-2.5 flex h-5 w-5 items-center justify-center rounded-full bg-brand-forest text-white shadow-sm">
+                    <Check size={12} strokeWidth={3} />
+                  </span>
+                )}
+                <img
+                  src={option.icon}
+                  alt=""
+                  className="h-14 w-14 select-none object-contain"
+                  draggable={false}
+                />
+                <p className="line-clamp-2 text-[15px] font-bold leading-tight tracking-tight text-text-primary">
+                  {t.onboarding.activityLevels[option.value].label}
+                </p>
+              </button>
+            );
+          })}
         </div>
       </motion.div>
 
-      <motion.div variants={fadeRiseItem} className="rounded-2xl bg-brand-primary-light p-4">
-        <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-brand-primary">
+      <motion.div
+        variants={fadeRiseItem}
+        className="rounded-2xl border-2 border-brand-forest/25 bg-brand-forest/[0.06] p-3.5 shadow-sm"
+      >
+        <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-brand-forest">
           {t.onboarding.estimatedCalories}
         </p>
         <Input
@@ -981,40 +1123,71 @@ export function StepBiometrics({ data, update }: StepProps) {
 
 // --- Step 7: Household ---------------------------------------------------------
 
+// One accent shared by both controls in this step (rather than a per-option hue for each meal
+// count, which would read as a categorical difference between 2/3/4 meals when it's really just
+// an ordinal quantity). Sage/forest, not the warm amber tried earlier — amber reads as a caution
+// color on a "how many" question, where the wizard's own closing accent (the Finish button,
+// every selection ring) reads as calm and intentional instead.
+const HOUSEHOLD_GRADIENT = 'linear-gradient(155deg, #e6f4ea, #bfe0cb)';
+const HOUSEHOLD_BORDER = 'rgba(2, 90, 57, 0.22)';
+
+const MEAL_COUNTS = [2, 3, 4];
+
 export function StepHousehold({ data, update }: StepProps) {
   const { t } = useTranslation();
-  const mealCounts = [2, 3, 4];
 
   return (
     <StepStage>
-      <motion.h2 variants={fadeRiseItem} className="text-2xl font-bold text-text-primary">
-        {t.onboarding.householdQuestion}
-      </motion.h2>
       <motion.div variants={fadeRiseItem}>
-        <Card>
-          <NumberStepper
-            label={t.profile.numberOfPeople}
-            value={data.numberOfPeople}
-            onChange={(numberOfPeople) => update({ numberOfPeople })}
-            min={1}
-            max={12}
-          />
-        </Card>
+        <h2 className="text-2xl font-bold text-text-primary">{t.onboarding.householdQuestion}</h2>
+        <p className="mt-2 text-sm text-text-secondary">{t.onboarding.householdHint}</p>
+      </motion.div>
+
+      <motion.div
+        variants={fadeRiseItem}
+        className="rounded-2xl border-2 px-4 py-7 shadow-sm"
+        style={{ backgroundImage: HOUSEHOLD_GRADIENT, borderColor: HOUSEHOLD_BORDER }}
+      >
+        <NumberStepper
+          label={t.profile.numberOfPeople}
+          value={data.numberOfPeople}
+          onChange={(numberOfPeople) => update({ numberOfPeople })}
+          min={1}
+          max={12}
+          buttonClassName="border-brand-forest/35 bg-white/50"
+        />
       </motion.div>
 
       <motion.div variants={fadeRiseItem}>
         <p className="mb-2 text-sm font-medium text-text-secondary">
           {t.onboarding.mealsPerDayQuestion}
         </p>
-        <div className="flex gap-2">
-          {mealCounts.map((count) => (
-            <Chip
-              key={count}
-              label={String(count)}
-              selected={data.mealsPerDay === count}
-              onClick={() => update({ mealsPerDay: count })}
-            />
-          ))}
+        <div className="grid grid-cols-3 gap-2.5">
+          {MEAL_COUNTS.map((count) => {
+            const selected = data.mealsPerDay === count;
+            return (
+              <button
+                key={count}
+                type="button"
+                onClick={() => update({ mealsPerDay: count })}
+                aria-pressed={selected}
+                className={`relative flex items-center justify-center rounded-2xl border-2 py-9 transition-[border-color,box-shadow] duration-200 ${
+                  selected ? 'shadow-[0_8px_18px_-8px_rgba(2,90,57,0.45)]' : 'shadow-sm hover:shadow-md'
+                }`}
+                style={{
+                  backgroundImage: HOUSEHOLD_GRADIENT,
+                  borderColor: selected ? 'var(--brand-forest)' : HOUSEHOLD_BORDER,
+                }}
+              >
+                {selected && (
+                  <span className="absolute right-2.5 top-2.5 flex h-5 w-5 items-center justify-center rounded-full bg-brand-forest text-white shadow-sm">
+                    <Check size={11} strokeWidth={3} />
+                  </span>
+                )}
+                <span className="text-3xl font-extrabold text-text-primary">{count}</span>
+              </button>
+            );
+          })}
         </div>
       </motion.div>
     </StepStage>

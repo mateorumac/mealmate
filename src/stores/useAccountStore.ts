@@ -8,7 +8,7 @@ const DEFAULT_SETTINGS: AccountSettings = {
   numberOfPeople: 2,
   mealsPerDay: 3,
   planStartDay: 0,
-  locale: 'hr',
+  locale: 'en',
 };
 
 const DEFAULT_BIOMETRICS = {

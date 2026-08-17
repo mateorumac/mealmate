@@ -71,6 +71,7 @@ export interface Translations {
     estimatedCalories: string;
     calorieOverrideHint: string;
     householdQuestion: string;
+    householdHint: string;
     mealsPerDayQuestion: string;
     next: string;
     back: string;
@@ -111,6 +112,7 @@ export interface Translations {
     gainMuscle: string;
     eatHealthier: string;
     saveTime: string;
+    unsure: string;
   };
   swipe: {
     greeting: string;
@@ -321,7 +323,7 @@ export const translations: Record<'hr' | 'en', Translations> = {
         'Odaberi namirnice koje ne voliš ili ih želiš izbjegavati. Preskočit ćemo obroke koji ih sadrže.',
       goalQuestion: 'Koji je tvoj cilj?',
       biometricsQuestion: 'Malo o tebi',
-      biometricsHint: 'Ovo nam pomaže izračunati stvarno prilagođen cilj kalorija.',
+      biometricsHint: 'Za precizan cilj kalorija.',
       sexLabel: 'Spol',
       sexOptions: {
         male: 'Muško',
@@ -339,8 +341,9 @@ export const translations: Record<'hr' | 'en', Translations> = {
         active: { label: 'Vrlo aktivan/na', hint: 'Vježba 6-7 puta tjedno' },
       },
       estimatedCalories: 'Procijenjeni dnevni cilj kalorija',
-      calorieOverrideHint: 'Ovo je procjena na temelju tvojih podataka. Slobodno je prilagodi.',
+      calorieOverrideHint: 'Procjena — slobodno je prilagodi.',
       householdQuestion: 'Za koliko osoba kuhaš?',
+      householdHint: 'Ovo određuje količine sastojaka na tvom popisu za kupovinu.',
       mealsPerDayQuestion: 'Koliko obroka dnevno želiš planirati?',
       next: 'Dalje',
       back: 'Natrag',
@@ -378,9 +381,13 @@ export const translations: Record<'hr' | 'en', Translations> = {
     goalLabels: {
       loseWeight: 'Smršaviti',
       maintain: 'Održati težinu',
-      gainMuscle: 'Izgraditi mišiće',
+      // Shortened from 'Izgraditi mišiće' / 'Uštedjeti vrijeme': in the goal step's 2-column
+      // card grid each label gets roughly half the width it had in the old single-column list,
+      // and both original phrases wrapped to two lines there while every other label fit one.
+      gainMuscle: 'Ojačati mišiće',
       eatHealthier: 'Jesti zdravije',
-      saveTime: 'Uštedjeti vrijeme',
+      saveTime: 'Uštedi vrijeme',
+      unsure: 'Ne znam još',
     },
     swipe: {
       greeting: 'Bok,',
@@ -590,7 +597,7 @@ export const translations: Record<'hr' | 'en', Translations> = {
         "Select the foods you dislike or want to avoid. We'll skip meals that contain them.",
       goalQuestion: "What's your goal?",
       biometricsQuestion: 'A bit about you',
-      biometricsHint: 'This helps us calculate a calorie target that actually fits you.',
+      biometricsHint: 'For an accurate calorie target.',
       sexLabel: 'Sex',
       sexOptions: {
         male: 'Male',
@@ -608,8 +615,9 @@ export const translations: Record<'hr' | 'en', Translations> = {
         active: { label: 'Very active', hint: 'Exercise 6-7 times a week' },
       },
       estimatedCalories: 'Estimated daily calorie target',
-      calorieOverrideHint: "This is an estimate based on your info. Feel free to adjust it.",
+      calorieOverrideHint: 'An estimate — feel free to adjust it.',
       householdQuestion: 'How many people are you cooking for?',
+      householdHint: "This sets the ingredient amounts on your shopping list.",
       mealsPerDayQuestion: 'How many meals a day do you want to plan?',
       next: 'Next',
       back: 'Back',
@@ -650,6 +658,7 @@ export const translations: Record<'hr' | 'en', Translations> = {
       gainMuscle: 'Build Muscle',
       eatHealthier: 'Eat Healthier',
       saveTime: 'Save Time',
+      unsure: 'Not Sure Yet',
     },
     swipe: {
       greeting: 'Hi,',
