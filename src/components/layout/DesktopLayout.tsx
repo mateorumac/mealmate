@@ -7,7 +7,6 @@ export function DesktopLayout() {
   const { t } = useTranslation();
   const location = useLocation();
   const mainRef = useRef<HTMLElement>(null);
-  const isFixedScreen = location.pathname === '/app/plan' || location.pathname === '/app/discover';
 
   useLayoutEffect(() => {
     mainRef.current?.scrollTo({ top: 0, left: 0 });
@@ -50,7 +49,7 @@ export function DesktopLayout() {
       </aside>
       <main
         ref={mainRef}
-        className={`min-h-0 flex-1 ${isFixedScreen ? 'overflow-hidden' : 'overflow-y-auto'}`}
+        className="min-h-0 flex-1 overflow-y-auto"
       >
         <Outlet />
       </main>

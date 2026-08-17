@@ -186,7 +186,7 @@ export function PlanPage() {
         </>
       )}
 
-      <div className="px-4 pt-6">
+      <div className="mt-auto px-4 pb-6 pt-6">
         <Button
           variant="secondary"
           fullWidth

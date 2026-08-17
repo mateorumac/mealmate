@@ -12,9 +12,9 @@ export function SwipeProgress({ current, total }: SwipeProgressProps) {
   return (
     <div className="flex items-center gap-3">
       <ProgressBar percent={(Math.min(current, total) / total) * 100} className="flex-1" />
-      <p className="shrink-0 text-xs font-semibold tabular-nums text-text-secondary">
+      <span className="shrink-0 rounded-full border-2 border-brand-forest/70 bg-white/95 px-2.5 py-1 text-xs font-bold tabular-nums text-brand-forest shadow-sm">
         {Math.min(current, total)} {t.swipe.of} {total}
-      </p>
+      </span>
     </div>
   );
 }

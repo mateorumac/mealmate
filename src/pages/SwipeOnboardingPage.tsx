@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { Heart, PartyPopper, X } from 'lucide-react';
 import { nanoid } from 'nanoid';
 import { useEffect, useMemo, useRef, useState } from 'react';
@@ -16,6 +16,7 @@ import { useHistoryStore } from '../stores/useHistoryStore';
 import { usePlanStore } from '../stores/usePlanStore';
 import type { Profile } from '../types/account';
 import type { Recipe } from '../types/recipe';
+import { EASE_OUT } from '../utils/motion';
 
 const MIN_SWIPES = 20;
 const MAX_SWIPES = 40;
@@ -173,17 +174,62 @@ export function SwipeOnboardingPage() {
 
   return (
     <div className="flex h-dvh flex-col">
-      <header className="shrink-0 px-6 pt-[max(1.5rem,env(safe-area-inset-top))]">
+      <header className="shrink-0 px-6 pt-[max(1.25rem,env(safe-area-inset-top))]">
         <div className="mx-auto w-full max-w-sm">
+          {/* Sits directly on the leaf-illustrated background, so the counter carries its own
+              green outline + white fill to stay legible rather than relying on a panel. */}
           <SwipeProgress current={swipeCount} total={total} />
-          {greeting && <p className="mt-5 text-sm font-medium text-text-secondary">{greeting}</p>}
-          <h1 className="mt-1 text-[1.75rem] font-bold leading-[1.15] text-text-primary">
-            {t.swipe.prompt}
-          </h1>
+
+          {/* Frosted panel, same glass language as the onboarding wizard's sheet — the greeting
+              and prompt need an elevated surface to read against, not just dark text color. Once
+              the generate-plan button is available, it collapses toward a compact "nav bar" state
+              (greeting hidden, title shrunk) — the same large-title-to-compact-title move iOS
+              makes room with — so the card stack below gains back the space the button needs. */}
+          <motion.div
+            className="mt-4 overflow-hidden rounded-[24px] border border-white/70 bg-surface/85 px-5 shadow-[0_16px_36px_-22px_rgba(15,23,42,0.35)] backdrop-blur-xl"
+            initial={{ opacity: 0, y: -10, paddingTop: 16, paddingBottom: 16 }}
+            animate={{
+              opacity: 1,
+              y: 0,
+              paddingTop: canGenerate ? 10 : 16,
+              paddingBottom: canGenerate ? 10 : 16,
+            }}
+            transition={{ duration: 0.45, ease: EASE_OUT }}
+          >
+            <AnimatePresence initial={false}>
+              {greeting && !canGenerate && (
+                <motion.p
+                  key="greeting"
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: 'auto' }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.35, ease: EASE_OUT }}
+                  className="text-sm font-semibold text-text-secondary"
+                >
+                  {greeting}
+                </motion.p>
+              )}
+            </AnimatePresence>
+            <motion.h1
+              animate={{ fontSize: canGenerate ? '1.15rem' : '1.6rem', marginTop: canGenerate ? 0 : 4 }}
+              transition={{ duration: 0.45, ease: EASE_OUT }}
+              className="font-extrabold leading-[1.2] text-text-primary"
+            >
+              {t.swipe.prompt}
+            </motion.h1>
+          </motion.div>
         </div>
       </header>
 
-      <div className="min-h-0 flex-1 px-6 py-5">
+      {/* Top padding stays fixed — the header's own collapse already reclaims enough room for the
+          card to breathe once the button appears. Bottom padding only grows a touch in that state
+          — the button row's own marginBottom (below, in the footer) is what makes room for the
+          CTA, so this doesn't need to give up much more or the card reads too short. */}
+      <motion.div
+        className="min-h-0 flex-1 px-6 pt-5"
+        animate={{ paddingBottom: canGenerate ? 24 : 20 }}
+        transition={{ duration: 0.45, ease: EASE_OUT }}
+      >
         <div className="mx-auto h-full w-full max-w-sm">
           <SwipeStack
             recipes={queue}
@@ -203,11 +249,18 @@ export function SwipeOnboardingPage() {
             }
           />
         </div>
-      </div>
+      </motion.div>
 
       <footer className="shrink-0 px-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-2">
-        <div className="mx-auto flex w-full max-w-sm flex-col items-center gap-5">
-          <div className="flex items-center gap-7">
+        <div className="mx-auto flex w-full max-w-sm flex-col items-center">
+          {/* Margin, not a flex `gap`, so the spring reliably drives the button row's own
+              position — this is the one lever that actually lifts it off the CTA below rather
+              than just widening a gap that turned out not to move anything visually. */}
+          <motion.div
+            className="flex items-center gap-7"
+            animate={{ marginBottom: canGenerate ? 40 : 20 }}
+            transition={{ duration: 0.45, ease: EASE_OUT }}
+          >
             <button
               type="button"
               onClick={() => requestSwipe('dislike')}
@@ -226,7 +279,7 @@ export function SwipeOnboardingPage() {
             >
               <Heart size={26} strokeWidth={2} fill="currentColor" />
             </button>
-          </div>
+          </motion.div>
 
           <motion.div
             initial={false}

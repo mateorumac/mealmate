@@ -125,7 +125,7 @@ export function DiscoverPage() {
       </header>
 
       {tab === 'discover' ? (
-        <div className="mx-auto flex w-full max-w-md flex-1 flex-col items-center gap-6 px-6 py-8">
+        <div className="mx-auto mt-auto flex w-full max-w-md flex-col items-center gap-6 px-6 pb-6 pt-8">
           {queue.length === 0 ? (
             <div className="flex flex-col items-center gap-3 py-16 text-center">
               <span className="text-4xl">🎉</span>
@@ -141,7 +141,7 @@ export function DiscoverPage() {
           </p>
         </div>
       ) : (
-        <div className="px-4 py-6">
+        <div className="mt-auto px-4 pb-6 pt-6">
           {favoriteRecipes.length === 0 ? (
             <div className="flex flex-col items-center gap-3 py-16 text-center">
               <span className="text-4xl">💔</span>

@@ -26,6 +26,12 @@ html,
 body {
   margin: 0;
   padding: 0;
+  /* Guards against any absolutely-positioned element animating past the viewport edge (e.g.
+     the swipe card's exit throw) from expanding the document's scrollable width. Without this,
+     a rightward throw pushes scrollWidth past the viewport and the fixed, cover-sized background
+     below visibly "zooms" as the layout viewport is forced wider; a leftward throw doesn't
+     trigger it because browsers clip negative overflow instead of extending scrollWidth for it. */
+  overflow-x: hidden;
 }
 
 body {
@@ -49,6 +55,11 @@ body {
 
 * {
   box-sizing: border-box;
+  /* Kills the default blue/gray flash Android Chrome paints on any element that receives touch
+     input — most noticeable on the swipe card the instant it's promoted to the top of the stack
+     and becomes draggable. We show our own like/nope feedback (stamps, border, shadow), so the
+     browser's built-in one is just visual noise. */
+  -webkit-tap-highlight-color: transparent;
 }
 
 button {

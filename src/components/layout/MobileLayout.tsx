@@ -7,7 +7,6 @@ export function MobileLayout() {
   const { t } = useTranslation();
   const location = useLocation();
   const mainRef = useRef<HTMLElement>(null);
-  const isFixedScreen = location.pathname === '/app/plan' || location.pathname === '/app/discover';
   const isGroceryScreen = location.pathname === '/app/grocery';
 
   useLayoutEffect(() => {
@@ -29,7 +28,7 @@ export function MobileLayout() {
           isGroceryScreen
             ? 'pb-[calc(6.25rem+env(safe-area-inset-bottom))]'
             : 'pb-[calc(4.75rem+env(safe-area-inset-bottom))]'
-        } ${isFixedScreen ? 'overflow-hidden' : 'overflow-y-auto'}`}
+        } overflow-y-auto`}
       >
         <Outlet />
       </main>

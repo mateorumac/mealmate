@@ -76,7 +76,7 @@ export function SwipeCard({
 
   return (
     <motion.div
-      className="absolute inset-0 select-none overflow-hidden rounded-[28px] bg-surface shadow-[0_24px_50px_-20px_rgba(15,23,42,0.4)]"
+      className="absolute inset-0 select-none overflow-hidden rounded-[28px] border border-black/5 bg-surface shadow-[0_28px_60px_-22px_rgba(15,23,42,0.45)] outline-none"
       style={{
         x: isTop ? x : 0,
         rotate: isTop ? rotate : 0,
@@ -91,21 +91,33 @@ export function SwipeCard({
       transition={{ type: 'spring', stiffness: 300, damping: 30 }}
     >
       <div
-        className="relative flex h-[64%] items-center justify-center overflow-hidden"
+        className="relative flex h-[60%] items-center justify-center overflow-hidden"
         style={{ background: cuisineGradient(recipe.cuisine) }}
       >
         {showPhoto ? (
-          <img
-            src={recipe.imageUrl}
-            alt=""
-            draggable={false}
-            onError={() => setImageFailed(true)}
-            className="h-full w-full object-cover"
-          />
+          <>
+            <img
+              src={recipe.imageUrl}
+              alt=""
+              draggable={false}
+              onError={() => setImageFailed(true)}
+              className="h-full w-full object-cover"
+            />
+            {/* Grounds the cuisine chip and gives the photo-to-details seam a soft transition
+                instead of a hard cut, regardless of how bright the photo is. */}
+            <div
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/25 to-transparent"
+              aria-hidden="true"
+            />
+          </>
         ) : (
           <>
             <div
               className="absolute h-[75%] w-[75%] rounded-full bg-white/30 blur-3xl"
+              aria-hidden="true"
+            />
+            <div
+              className="absolute h-[40%] w-[40%] rounded-full bg-white/40 blur-2xl"
               aria-hidden="true"
             />
             <span
@@ -122,17 +134,17 @@ export function SwipeCard({
         </span>
       </div>
 
-      <div className="flex h-[36%] flex-col justify-center gap-2 px-6 py-4">
-        <h3 className="line-clamp-2 text-xl font-bold leading-tight text-text-primary">
+      <div className="flex h-[40%] flex-col justify-center gap-2.5 border-t border-border/60 px-6 py-4">
+        <h3 className="line-clamp-2 text-xl font-bold leading-snug text-text-primary">
           {loc(recipe.name)}
         </h3>
-        <div className="flex items-center gap-4 text-sm font-medium text-text-secondary">
-          <span className="inline-flex items-center gap-1.5">
-            <Clock size={17} strokeWidth={2.25} aria-hidden="true" />
+        <div className="flex items-center gap-2 text-sm font-medium text-text-secondary">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-secondary px-2.5 py-1">
+            <Clock size={16} strokeWidth={2.25} aria-hidden="true" />
             {totalTime} {t.plan.minutes}
           </span>
-          <span className="inline-flex items-center gap-1.5">
-            <Flame size={17} strokeWidth={2.25} aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-secondary px-2.5 py-1">
+            <Flame size={16} strokeWidth={2.25} aria-hidden="true" />
             {Math.round(recipe.nutrition.calories)} {t.plan.calories}
           </span>
         </div>
