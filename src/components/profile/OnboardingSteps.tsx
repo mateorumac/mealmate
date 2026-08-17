@@ -1,4 +1,21 @@
-import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
+import { Check } from 'lucide-react';
+import { useEffect, useState, type ReactNode } from 'react';
+import iconClam from '../../assets/icons/clam.png';
+import iconEggs from '../../assets/icons/eggs.png';
+import iconFish from '../../assets/icons/fish.png';
+import iconFishAllergy from '../../assets/icons/fish-allergy.png';
+import iconGlutenFree from '../../assets/icons/gluten-free.png';
+import iconKeto from '../../assets/icons/keto.png';
+import iconLupin from '../../assets/icons/lupin.png';
+import iconMilkBox from '../../assets/icons/milk-box.png';
+import iconNuts from '../../assets/icons/nuts.png';
+import iconOmnivore from '../../assets/icons/omnivore.png';
+import iconPaleo from '../../assets/icons/paleo-diet.png';
+import iconSesame from '../../assets/icons/sesame.png';
+import iconSoyBean from '../../assets/icons/soy-bean.png';
+import iconVegan from '../../assets/icons/vegan.png';
+import iconVegetarian from '../../assets/icons/vegetarian.png';
 import { allergens } from '../../data/allergens';
 import { pickyIngredients, type PickyCategory } from '../../data/pickyIngredients';
 import { calculateCalorieTarget } from '../../engine/nutritionCalculator';
@@ -15,10 +32,26 @@ import type {
   Pickiness,
   Sex,
 } from '../../types/common';
+import { fadeRiseItem, staggerContainer } from '../../utils/motion';
 import { Card } from '../ui/Card';
 import { Chip } from '../ui/Chip';
 import { Input } from '../ui/Input';
 import { NumberStepper } from '../ui/NumberStepper';
+
+/** Every step's content enters with the same staggered fade/rise as the welcome screen, so the
+ * wizard reads as part of the same design family rather than a bare, unanimated form. */
+function StepStage({ children }: { children: ReactNode }) {
+  return (
+    <motion.div
+      className="flex flex-col gap-6"
+      variants={staggerContainer}
+      initial="hidden"
+      animate="show"
+    >
+      {children}
+    </motion.div>
+  );
+}
 
 const DEFAULT_SEX: Sex = 'other';
 const DEFAULT_AGE = 30;
@@ -93,18 +126,23 @@ const AVATAR_OPTIONS = [
   '🙂', '😄', '😎', '🤓', '🥳', '🧑‍🍳', '👩‍🍳', '👨‍🍳', '🐱', '🐶', '🦊', '🐼',
 ];
 
-const COLOR_OPTIONS = ['#2d9f6f', '#f59e42', '#3b82f6', '#ef4444', '#a855f7', '#eab308'];
+const COLOR_OPTIONS = [
+  '#2d9f6f', '#f59e42', '#3b82f6', '#ef4444', '#a855f7', '#eab308',
+  '#14b8a6', '#ec4899', '#6366f1', '#b45309', '#06b6d4', '#65a30d',
+];
 
 export function StepName({ data, update }: StepProps) {
   const { t } = useTranslation();
 
   return (
-    <div className="flex flex-col gap-6">
-      <h2 className="text-2xl font-bold text-text-primary">{t.onboarding.nameQuestion}</h2>
+    <StepStage>
+      <motion.h2 variants={fadeRiseItem} className="text-2xl font-bold text-text-primary">
+        {t.onboarding.nameQuestion}
+      </motion.h2>
 
-      <div className="flex flex-col items-center gap-3">
+      <motion.div variants={fadeRiseItem} className="flex flex-col items-center gap-3">
         <div
-          className="flex h-20 w-20 items-center justify-center rounded-full text-4xl"
+          className="flex h-20 w-20 items-center justify-center rounded-full text-4xl shadow-sm"
           style={{ backgroundColor: `${data.avatarColor}22` }}
         >
           {data.avatar}
@@ -115,9 +153,9 @@ export function StepName({ data, update }: StepProps) {
           placeholder={t.onboarding.nameQuestion}
           autoFocus
         />
-      </div>
+      </motion.div>
 
-      <div>
+      <motion.div variants={fadeRiseItem}>
         <p className="mb-2 text-sm font-medium text-text-secondary">{t.onboarding.avatarLabel}</p>
         {/* Selection uses a real border (inside the box model), not a ring/box-shadow — a
             box-shadow overflow can bleed outside the element and get clipped by the wizard's
@@ -139,11 +177,14 @@ export function StepName({ data, update }: StepProps) {
             </button>
           ))}
         </div>
-      </div>
+      </motion.div>
 
-      <div>
+      <motion.div variants={fadeRiseItem}>
         <p className="mb-2 text-sm font-medium text-text-secondary">{t.onboarding.colorLabel}</p>
-        <div className="flex gap-3">
+        {/* Same grid rhythm as the avatar picker above, and the same real-border (not
+            ring/box-shadow) selection style — `aspect-square` backs up the fixed h/w so the
+            selection border always renders as a true circle, never squashed by its grid cell. */}
+        <div className="grid grid-cols-6 gap-2">
           {COLOR_OPTIONS.map((color) => (
             <button
               key={color}
@@ -151,28 +192,50 @@ export function StepName({ data, update }: StepProps) {
               onClick={() => update({ avatarColor: color })}
               aria-pressed={data.avatarColor === color}
               aria-label={color}
-              className={`flex h-10 w-10 items-center justify-center rounded-full border-2 transition-colors ${
-                data.avatarColor === color ? 'border-text-primary' : 'border-transparent'
+              className={`flex aspect-square h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 transition-colors ${
+                data.avatarColor === color ? 'border-brand-forest' : 'border-transparent'
               }`}
             >
-              <span className="h-7 w-7 rounded-full" style={{ backgroundColor: color }} />
+              <span className="h-8 w-8 rounded-full shadow-sm" style={{ backgroundColor: color }} />
             </button>
           ))}
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </StepStage>
   );
 }
 
 // --- Step 2: Dietary Preference ---------------------------------------------
 
-const DIET_EMOJI: Record<DietaryPreference, string> = {
-  omnivore: '🍽️',
-  vegetarian: '🥦',
-  vegan: '🌱',
-  pescatarian: '🐟',
-  keto: '🥑',
-  paleo: '🍖',
+const DIET_ICON: Record<DietaryPreference, string> = {
+  omnivore: iconOmnivore,
+  vegetarian: iconVegetarian,
+  vegan: iconVegan,
+  pescatarian: iconFish,
+  keto: iconKeto,
+  paleo: iconPaleo,
+};
+
+/** Each diet gets its own gradient and a matching border tint — six clearly different hues
+ * (not six shades of green) so the grid reads as distinct categories at a glance. Selection
+ * still overrides the border to the wizard's one forest-green accent, so "which one is picked"
+ * never has to compete with "what color is this category". */
+const DIET_GRADIENT: Record<DietaryPreference, string> = {
+  omnivore: 'linear-gradient(155deg, #ffe9cf, #ffcb8f)',
+  vegetarian: 'linear-gradient(155deg, #dff6e2, #a8e3af)',
+  vegan: 'linear-gradient(155deg, #d3f5ee, #93ded0)',
+  pescatarian: 'linear-gradient(155deg, #dcedff, #a3cdfb)',
+  keto: 'linear-gradient(155deg, #ece2fb, #c6a3f2)',
+  paleo: 'linear-gradient(155deg, #ffe1db, #ffaa9a)',
+};
+
+const DIET_BORDER: Record<DietaryPreference, string> = {
+  omnivore: 'rgba(217, 119, 6, 0.3)',
+  vegetarian: 'rgba(22, 130, 82, 0.28)',
+  vegan: 'rgba(13, 148, 136, 0.3)',
+  pescatarian: 'rgba(37, 99, 235, 0.28)',
+  keto: 'rgba(147, 51, 234, 0.28)',
+  paleo: 'rgba(220, 38, 38, 0.28)',
 };
 
 export function StepDiet({ data, update }: StepProps) {
@@ -180,23 +243,51 @@ export function StepDiet({ data, update }: StepProps) {
   const diets: DietaryPreference[] = ['omnivore', 'vegetarian', 'vegan', 'pescatarian', 'keto', 'paleo'];
 
   return (
-    <div className="flex flex-col gap-6">
-      <h2 className="text-2xl font-bold text-text-primary">{t.onboarding.dietQuestion}</h2>
-      <div className="grid grid-cols-2 gap-3">
-        {diets.map((diet) => (
-          <Card
-            key={diet}
-            onClick={() => update({ dietaryPreference: diet })}
-            selected={data.dietaryPreference === diet}
-          >
-            <div className="flex flex-col items-center gap-2 py-2 text-center">
-              <span className="text-3xl">{DIET_EMOJI[diet]}</span>
-              <span className="text-sm font-semibold text-text-primary">{t.dietOptions[diet]}</span>
-            </div>
-          </Card>
-        ))}
-      </div>
-    </div>
+    <StepStage>
+      <motion.h2 variants={fadeRiseItem} className="text-2xl font-bold text-text-primary">
+        {t.onboarding.dietQuestion}
+      </motion.h2>
+      <motion.div variants={fadeRiseItem} className="grid grid-cols-2 gap-3">
+        {diets.map((diet) => {
+          const selected = data.dietaryPreference === diet;
+          return (
+            // A one-off button rather than the shared <Card>: each option carries its own
+            // gradient and border tint, which Card's fixed surface/tint background can't
+            // express. Card's own shape language (rounded-2xl, p-4, shadow-sm) is kept.
+            <button
+              key={diet}
+              type="button"
+              onClick={() => update({ dietaryPreference: diet })}
+              aria-pressed={selected}
+              className={`relative flex flex-col items-center gap-2.5 rounded-2xl border-[2.5px] p-4 py-5 text-center transition-all duration-200 ${
+                selected
+                  ? 'shadow-[0_10px_24px_-10px_rgba(2,90,57,0.5)]'
+                  : 'shadow-sm hover:shadow-md'
+              }`}
+              style={{
+                backgroundImage: DIET_GRADIENT[diet],
+                borderColor: selected ? 'var(--brand-forest)' : DIET_BORDER[diet],
+              }}
+            >
+              {selected && (
+                <span className="absolute right-2.5 top-2.5 flex h-5 w-5 items-center justify-center rounded-full bg-brand-forest text-white shadow-sm">
+                  <Check size={12} strokeWidth={3} />
+                </span>
+              )}
+              <img
+                src={DIET_ICON[diet]}
+                alt=""
+                className="h-14 w-14 select-none object-contain"
+                draggable={false}
+              />
+              <span className="text-[15px] font-bold tracking-tight text-text-primary">
+                {t.dietOptions[diet]}
+              </span>
+            </button>
+          );
+        })}
+      </motion.div>
+    </StepStage>
   );
 }
 
@@ -214,30 +305,122 @@ const ALLERGEN_LABEL_KEY: Record<Allergen, keyof Translations['allergenLabels']>
   sesame: 'sesame',
 };
 
+/** Same outline-icon set as the diet step, not `allergens.ts`'s emoji — no dedicated tree-nuts
+ * icon was provided, so `lupin` (a nut/seed-pod shape) stands in for it. */
+const ALLERGEN_ICON: Record<Allergen, string> = {
+  gluten: iconGlutenFree,
+  dairy: iconMilkBox,
+  nuts: iconNuts,
+  'tree-nuts': iconLupin,
+  eggs: iconEggs,
+  soy: iconSoyBean,
+  shellfish: iconClam,
+  fish: iconFishAllergy,
+  sesame: iconSesame,
+};
+
+/** `#rrggbb` + alpha -> `rgba(...)`, for the selection border tint below — derived from each
+ * allergen's own `allergens.ts` color rather than a hand-maintained second table. */
+function hexToRgba(hex: string, alpha: number): string {
+  const r = parseInt(hex.slice(1, 3), 16);
+  const g = parseInt(hex.slice(3, 5), 16);
+  const b = parseInt(hex.slice(5, 7), 16);
+  return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+}
+
+/** A two-stop gradient per allergen, same 155deg direction and pastel-to-mid weight as the diet
+ * step's `DIET_GRADIENT` — the two grids are meant to read as one family, so this mirrors that
+ * step's look exactly rather than inventing a second gradient style. Hand-tuned (not derived
+ * from `allergens.color` by formula) so visually close base colors — nuts/tree-nuts, dairy/fish,
+ * gluten/eggs — still land as distinguishable tiles. */
+const ALLERGEN_GRADIENT: Record<Allergen, string> = {
+  gluten: 'linear-gradient(155deg, #fdecd2, #f8cf8f)',
+  dairy: 'linear-gradient(155deg, #dbeafe, #a8cdfb)',
+  nuts: 'linear-gradient(155deg, #f2e2cf, #d9b98c)',
+  'tree-nuts': 'linear-gradient(155deg, #f7ded7, #e0af9d)',
+  eggs: 'linear-gradient(155deg, #fef3d0, #fbdd8f)',
+  soy: 'linear-gradient(155deg, #eaf4d2, #cbe39a)',
+  shellfish: 'linear-gradient(155deg, #fde1de, #f7aca5)',
+  fish: 'linear-gradient(155deg, #d7f2fb, #9bdcf0)',
+  sesame: 'linear-gradient(155deg, #f3e8cf, #dcc48f)',
+};
+
 export function StepAllergies({ data, update }: StepProps) {
   const { t } = useTranslation();
   const allAllergens = Object.keys(allergens) as Allergen[];
+  const noAllergies = data.allergies.length === 0;
 
   return (
-    <div className="flex flex-col gap-6">
-      <h2 className="text-2xl font-bold text-text-primary">{t.onboarding.allergiesQuestion}</h2>
-      <Chip
-        label={t.onboarding.noAllergies}
-        selected={data.allergies.length === 0}
+    <StepStage>
+      <motion.h2 variants={fadeRiseItem} className="text-2xl font-bold text-text-primary">
+        {t.onboarding.allergiesQuestion}
+      </motion.h2>
+
+      <motion.button
+        variants={fadeRiseItem}
+        type="button"
         onClick={() => update({ allergies: [] })}
-      />
-      <div className="flex flex-wrap gap-2">
-        {allAllergens.map((allergen) => (
-          <Chip
-            key={allergen}
-            emoji={allergens[allergen].emoji}
-            label={t.allergenLabels[ALLERGEN_LABEL_KEY[allergen]]}
-            selected={data.allergies.includes(allergen)}
-            onClick={() => update({ allergies: toggleInArray(data.allergies, allergen) })}
-          />
-        ))}
-      </div>
-    </div>
+        aria-pressed={noAllergies}
+        // Scoped to background/border/shadow only, not `transition-all`: this element is also
+        // animated by Framer Motion's own entrance (opacity/transform, set as inline styles),
+        // and a CSS `transition-all` would re-ease those same properties on every frame Framer
+        // updates them — the fight between the two engines is what made the button look like it
+        // "settled late" after the rest of the step had already animated in.
+        className={`flex items-center justify-center gap-2 rounded-2xl border-[2.5px] px-4 py-3.5 text-[15px] font-bold transition-[background-color,border-color,box-shadow] duration-200 ${
+          noAllergies
+            ? 'border-brand-forest bg-brand-forest text-white shadow-[0_10px_24px_-10px_rgba(2,90,57,0.5)]'
+            : 'border-border bg-surface text-text-secondary hover:border-brand-forest/40'
+        }`}
+      >
+        {/* Opacity-only, not conditionally rendered: the icon keeps its layout space in both
+            states so the label never shifts when the selection toggles. */}
+        <Check size={18} strokeWidth={3} className={noAllergies ? 'opacity-100' : 'opacity-0'} />
+        <span>{t.onboarding.noAllergies}</span>
+      </motion.button>
+
+      <motion.div variants={fadeRiseItem} className="grid grid-cols-3 gap-2.5">
+        {allAllergens.map((allergen) => {
+          const meta = allergens[allergen];
+          const selected = data.allergies.includes(allergen);
+          return (
+            // A one-off tile rather than the shared <Chip>: each allergen carries its own
+            // gradient (mirroring DIET_GRADIENT above), which Chip's fixed surface/primary
+            // palette can't express. Selection still reads through the wizard's one
+            // forest-green ring + check, matching the diet step's language exactly. A fixed
+            // height plus a 2-line label clamp keeps all nine tiles the same size regardless
+            // of how long each allergen's name is.
+            <button
+              key={allergen}
+              type="button"
+              onClick={() => update({ allergies: toggleInArray(data.allergies, allergen) })}
+              aria-pressed={selected}
+              className={`relative flex h-[104px] flex-col items-center justify-center gap-1.5 rounded-2xl border-[2.5px] p-2 text-center transition-all duration-200 ${
+                selected ? 'shadow-[0_8px_18px_-8px_rgba(2,90,57,0.45)]' : 'shadow-sm hover:shadow-md'
+              }`}
+              style={{
+                backgroundImage: ALLERGEN_GRADIENT[allergen],
+                borderColor: selected ? 'var(--brand-forest)' : hexToRgba(meta.color, 0.3),
+              }}
+            >
+              {selected && (
+                <span className="absolute right-1.5 top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-brand-forest text-white">
+                  <Check size={10} strokeWidth={3} />
+                </span>
+              )}
+              <img
+                src={ALLERGEN_ICON[allergen]}
+                alt=""
+                className="h-8 w-8 select-none object-contain"
+                draggable={false}
+              />
+              <span className="line-clamp-2 text-xs font-bold leading-tight text-text-primary">
+                {t.allergenLabels[ALLERGEN_LABEL_KEY[allergen]]}
+              </span>
+            </button>
+          );
+        })}
+      </motion.div>
+    </StepStage>
   );
 }
 
@@ -263,6 +446,103 @@ const REINTRODUCTION_GROUPS: { key: string; label: { hr: string; en: string } }[
   { key: 'nuts-seeds', label: { hr: 'Orašasti plodovi i sjemenke', en: 'Nuts & Seeds' } },
 ];
 
+/** The plain multi-select pill for the hashimoto sub-panel's secondary choices (protocol phase,
+ * reintroduced foods) — deliberately quieter than `HealthConditionTile` below: it already sits
+ * inside a colored callout box, so a second layer of per-item color there would compete rather
+ * than help. Forest-ring selection language stays consistent with the rest of the wizard. */
+function ConditionPill({
+  label,
+  selected,
+  onClick,
+}: {
+  label: string;
+  selected: boolean;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={selected}
+      className={`rounded-full border-2 px-4 py-2.5 text-sm font-bold transition-[background-color,border-color,box-shadow] duration-200 ${
+        selected
+          ? 'border-brand-forest bg-brand-forest text-white shadow-[0_6px_16px_-6px_rgba(2,90,57,0.45)]'
+          : 'border-border bg-surface text-text-secondary hover:border-brand-forest/40'
+      }`}
+    >
+      {label}
+    </button>
+  );
+}
+
+/** One gradient + border tint per condition — same 155deg pastel-to-mid family as the diet and
+ * allergy steps, so the main condition list carries the same visual weight as those instead of
+ * sitting flat and colorless next to them. */
+const CONDITION_GRADIENT: Record<HealthCondition, string> = {
+  hashimoto: 'linear-gradient(155deg, #d3f5ee, #93ded0)',
+  diabetes: 'linear-gradient(155deg, #ece2fb, #c6a3f2)',
+  hypertension: 'linear-gradient(155deg, #fde1de, #f7aca5)',
+  'high-cholesterol': 'linear-gradient(155deg, #fdecd2, #f8cf8f)',
+  celiac: 'linear-gradient(155deg, #dff6e2, #a8e3af)',
+  ibs: 'linear-gradient(155deg, #ffe9cf, #ffcb8f)',
+  gout: 'linear-gradient(155deg, #fbe3ef, #f3b8d6)',
+  'kidney-disease': 'linear-gradient(155deg, #dcedff, #a3cdfb)',
+};
+
+const CONDITION_BORDER: Record<HealthCondition, string> = {
+  hashimoto: 'rgba(13, 148, 136, 0.3)',
+  diabetes: 'rgba(147, 51, 234, 0.28)',
+  hypertension: 'rgba(220, 38, 38, 0.28)',
+  'high-cholesterol': 'rgba(217, 119, 6, 0.3)',
+  celiac: 'rgba(22, 130, 82, 0.28)',
+  ibs: 'rgba(234, 88, 12, 0.28)',
+  gout: 'rgba(219, 39, 119, 0.28)',
+  'kidney-disease': 'rgba(37, 99, 235, 0.28)',
+};
+
+/** The main condition list's tile — same weight as the diet/allergy steps' colored options
+ * (auto-width pill shape kept, since these labels vary a lot in length and a fixed grid would
+ * force the longest ones, like "Sindrom iritabilnog crijeva", to wrap or truncate awkwardly).
+ * The check is an inline leading glyph with reserved space rather than a corner badge, since a
+ * corner badge can collide with short one-word labels like "Giht" on a narrow auto-width pill. */
+function HealthConditionTile({
+  label,
+  selected,
+  onClick,
+  gradient,
+  border,
+}: {
+  label: string;
+  selected: boolean;
+  onClick: () => void;
+  gradient: string;
+  border: string;
+}) {
+  return (
+    // The checkmark is an absolutely-positioned badge pinned to the left edge, not an inline
+    // leading glyph: an inline icon needs its layout space reserved at all times to avoid
+    // reflow, which left every unselected pill visibly off-center (extra gap before the text,
+    // none after). Absolute positioning gets the same "no reflow on toggle" guarantee without
+    // consuming any of the pill's own flex space.
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={selected}
+      className={`relative rounded-2xl border-2 px-4 py-2.5 text-sm font-bold text-text-primary transition-[border-color,box-shadow] duration-200 ${
+        selected ? 'shadow-[0_8px_18px_-8px_rgba(2,90,57,0.45)]' : 'shadow-sm hover:shadow-md'
+      }`}
+      style={{ backgroundImage: gradient, borderColor: selected ? 'var(--brand-forest)' : border }}
+    >
+      {selected && (
+        <span className="absolute -left-1.5 -top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-brand-forest text-white shadow-sm">
+          <Check size={10} strokeWidth={3} />
+        </span>
+      )}
+      {label}
+    </button>
+  );
+}
+
 export function StepHealth({ data, update }: StepProps) {
   const { t } = useTranslation();
   const loc = useLocalized();
@@ -277,6 +557,7 @@ export function StepHealth({ data, update }: StepProps) {
     'kidney-disease',
   ];
   const hasHashimoto = data.healthConditions.includes('hashimoto');
+  const noConditions = data.healthConditions.length === 0;
 
   const toggleCondition = (condition: HealthCondition) => {
     const next = toggleInArray(data.healthConditions, condition);
@@ -289,37 +570,59 @@ export function StepHealth({ data, update }: StepProps) {
   };
 
   return (
-    <div className="flex flex-col gap-6">
-      <h2 className="text-2xl font-bold text-text-primary">{t.onboarding.healthQuestion}</h2>
-      <Chip
-        label={t.onboarding.noConditions}
-        selected={data.healthConditions.length === 0}
+    <StepStage>
+      <motion.h2 variants={fadeRiseItem} className="text-2xl font-bold text-text-primary">
+        {t.onboarding.healthQuestion}
+      </motion.h2>
+
+      <motion.button
+        variants={fadeRiseItem}
+        type="button"
         onClick={() => update({ healthConditions: [], hashimotoMode: undefined, reintroducedFoods: [] })}
-      />
-      <div className="flex flex-wrap gap-2">
+        aria-pressed={noConditions}
+        className={`flex items-center justify-center gap-2 rounded-2xl border-[2.5px] px-4 py-3.5 text-[15px] font-bold transition-[background-color,border-color,box-shadow] duration-200 ${
+          noConditions
+            ? 'border-brand-forest bg-brand-forest text-white shadow-[0_10px_24px_-10px_rgba(2,90,57,0.5)]'
+            : 'border-border bg-surface text-text-secondary hover:border-brand-forest/40'
+        }`}
+      >
+        {/* Opacity-only, not conditionally rendered: keeps the icon's layout space reserved in
+            both states so the label never shifts when the selection toggles. */}
+        <Check size={18} strokeWidth={3} className={noConditions ? 'opacity-100' : 'opacity-0'} />
+        <span>{t.onboarding.noConditions}</span>
+      </motion.button>
+
+      <motion.div variants={fadeRiseItem} className="flex flex-wrap gap-2.5">
         {allConditions.map((condition) => (
-          <Chip
+          <HealthConditionTile
             key={condition}
             label={t.conditionLabels[CONDITION_LABEL_KEY[condition]]}
             selected={data.healthConditions.includes(condition)}
             onClick={() => toggleCondition(condition)}
+            gradient={CONDITION_GRADIENT[condition]}
+            border={CONDITION_BORDER[condition]}
           />
         ))}
-      </div>
+      </motion.div>
 
       {hasHashimoto && (
-        <div className="flex flex-col gap-4 rounded-2xl bg-brand-secondary-light p-4">
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.4, ease: 'easeOut' }}
+          className="flex flex-col gap-3 rounded-2xl border-2 border-brand-secondary/25 bg-brand-secondary-light/70 p-3.5 shadow-sm"
+        >
           <div>
-            <p className="mb-2 text-sm font-semibold text-text-primary">
+            <p className="mb-2 text-sm font-medium text-text-secondary">
               {t.onboarding.hashimotoPhase}
             </p>
             <div className="flex gap-2">
-              <Chip
+              <ConditionPill
                 label={t.onboarding.elimination}
                 selected={data.hashimotoMode === 'strict'}
                 onClick={() => update({ hashimotoMode: 'strict', reintroducedFoods: [] })}
               />
-              <Chip
+              <ConditionPill
                 label={t.onboarding.maintenance}
                 selected={data.hashimotoMode === 'moderate'}
                 onClick={() => update({ hashimotoMode: 'moderate' })}
@@ -329,10 +632,10 @@ export function StepHealth({ data, update }: StepProps) {
 
           {data.hashimotoMode === 'moderate' && (
             <div>
-              <p className="mb-2 text-sm font-semibold text-text-primary">{t.onboarding.reintroduce}</p>
+              <p className="mb-2 text-sm font-medium text-text-secondary">{t.onboarding.reintroduce}</p>
               <div className="flex flex-wrap gap-2">
                 {REINTRODUCTION_GROUPS.map((group) => (
-                  <Chip
+                  <ConditionPill
                     key={group.key}
                     label={loc(group.label)}
                     selected={data.reintroducedFoods.includes(group.key)}
@@ -346,9 +649,9 @@ export function StepHealth({ data, update }: StepProps) {
           )}
 
           <p className="text-xs text-text-secondary">{t.onboarding.hashimotoDisclaimer}</p>
-        </div>
+        </motion.div>
       )}
-    </div>
+    </StepStage>
   );
 }
 
@@ -356,30 +659,115 @@ export function StepHealth({ data, update }: StepProps) {
 
 const PICKY_CATEGORY_ORDER: PickyCategory[] = ['vegetables', 'fruits', 'proteins', 'textures', 'spices'];
 
+/** Three intensity levels, each with its own color (mirroring the diet/allergy steps' per-option
+ * palette) and a rising-bar meter instead of an icon — a geometric "how picky" signal rather than
+ * an emoji standing in for one, so the step needs no new icon assets. Selection still reads
+ * through the wizard's one forest-green ring + check. */
+const PICKINESS_LEVELS: {
+  value: Pickiness;
+  labelKey: 'notPicky' | 'littlePicky' | 'veryPicky';
+  hintKey: 'normal' | 'picky' | 'veryPicky';
+  level: 1 | 2 | 3;
+  gradient: string;
+  border: string;
+  meter: string;
+  hintColor: string;
+}[] = [
+  {
+    value: 'normal',
+    labelKey: 'notPicky',
+    hintKey: 'normal',
+    level: 1,
+    gradient: 'linear-gradient(155deg, #e1f7e6, #aee8ba)',
+    border: 'rgba(45, 159, 111, 0.35)',
+    meter: '#2d9f6f',
+    // Hint text is tinted from each card's own hue rather than a flat gray — gray reads as
+    // low-contrast on a colored surface even when it technically passes, per the wizard's
+    // established rule of tinting secondary text from the surface color, not graying it out.
+    hintColor: '#1f6a4c',
+  },
+  {
+    value: 'picky',
+    labelKey: 'littlePicky',
+    hintKey: 'picky',
+    level: 2,
+    gradient: 'linear-gradient(155deg, #fef3d9, #fbd88f)',
+    border: 'rgba(217, 150, 42, 0.35)',
+    meter: '#d97706',
+    hintColor: '#8a5a09',
+  },
+  {
+    value: 'very-picky',
+    labelKey: 'veryPicky',
+    hintKey: 'veryPicky',
+    level: 3,
+    gradient: 'linear-gradient(155deg, #fde3df, #f5b3a8)',
+    border: 'rgba(220, 90, 70, 0.35)',
+    meter: '#dc2626',
+    hintColor: '#9c2f22',
+  },
+];
+
 export function StepPickiness({ data, update }: StepProps) {
   const { t } = useTranslation();
 
-  const options: { value: Pickiness; label: string }[] = [
-    { value: 'normal', label: t.onboarding.notPicky },
-    { value: 'picky', label: t.onboarding.littlePicky },
-    { value: 'very-picky', label: t.onboarding.veryPicky },
-  ];
-
   return (
-    <div className="flex flex-col gap-6">
-      <h2 className="text-2xl font-bold text-text-primary">{t.onboarding.pickinessQuestion}</h2>
-      <div className="flex flex-col gap-2">
-        {options.map((option) => (
-          <Card
-            key={option.value}
-            onClick={() => update({ pickiness: option.value })}
-            selected={data.pickiness === option.value}
-          >
-            <span className="text-sm font-semibold text-text-primary">{option.label}</span>
-          </Card>
-        ))}
-      </div>
-    </div>
+    <StepStage>
+      <motion.h2 variants={fadeRiseItem} className="text-2xl font-bold text-text-primary">
+        {t.onboarding.pickinessQuestion}
+      </motion.h2>
+      <motion.div variants={fadeRiseItem} className="flex flex-col gap-4">
+        {PICKINESS_LEVELS.map((option) => {
+          const selected = data.pickiness === option.value;
+          return (
+            <button
+              key={option.value}
+              type="button"
+              onClick={() => update({ pickiness: option.value })}
+              aria-pressed={selected}
+              className={`relative flex min-h-[112px] items-center gap-4 rounded-2xl border-[2.5px] p-5 text-left transition-all duration-200 ${
+                selected ? 'shadow-[0_10px_24px_-10px_rgba(2,90,57,0.5)]' : 'shadow-sm hover:shadow-md'
+              }`}
+              style={{
+                backgroundImage: option.gradient,
+                borderColor: selected ? 'var(--brand-forest)' : option.border,
+              }}
+            >
+              <div className="flex shrink-0 items-end gap-1" aria-hidden="true">
+                {[1, 2, 3].map((bar) => (
+                  <span
+                    key={bar}
+                    className="w-2 rounded-full"
+                    style={{
+                      height: 8 + bar * 5,
+                      backgroundColor: bar <= option.level ? option.meter : 'rgba(255,255,255,0.6)',
+                    }}
+                  />
+                ))}
+              </div>
+              <div className="flex-1">
+                <p className="whitespace-nowrap text-[15px] font-bold text-text-primary">
+                  {t.onboarding[option.labelKey]}
+                </p>
+                <p className="mt-0.5 text-sm font-medium" style={{ color: option.hintColor }}>
+                  {t.onboarding.pickinessHints[option.hintKey]}
+                </p>
+              </div>
+              {/* Opacity-only, not conditionally rendered: the badge keeps its layout space
+                  reserved in both states, so the hint text next to it never re-wraps (and the
+                  card never re-sizes) when the selection toggles. */}
+              <span
+                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-forest text-white shadow-sm transition-opacity duration-200 ${
+                  selected ? 'opacity-100' : 'opacity-0'
+                }`}
+              >
+                <Check size={14} strokeWidth={3} />
+              </span>
+            </button>
+          );
+        })}
+      </motion.div>
+    </StepStage>
   );
 }
 
@@ -395,15 +783,15 @@ export function StepDislikedIngredients({ data, update }: StepProps) {
   const loc = useLocalized();
 
   return (
-    <div className="flex flex-col gap-6">
-      <div>
+    <StepStage>
+      <motion.div variants={fadeRiseItem}>
         <h2 className="text-2xl font-bold text-text-primary">
           {t.onboarding.dislikedIngredientsQuestion}
         </h2>
         <p className="mt-2 text-sm text-text-secondary">{t.onboarding.dislikedIngredientsHint}</p>
-      </div>
+      </motion.div>
 
-      <div className="flex flex-col gap-4">
+      <motion.div variants={fadeRiseItem} className="flex flex-col gap-4">
         {PICKY_CATEGORY_ORDER.map((category) => (
           <div key={category}>
             <p className="mb-2 text-sm font-semibold text-text-secondary">
@@ -427,8 +815,8 @@ export function StepDislikedIngredients({ data, update }: StepProps) {
             </div>
           </div>
         ))}
-      </div>
-    </div>
+      </motion.div>
+    </StepStage>
   );
 }
 
@@ -446,9 +834,11 @@ export function StepGoal({ data, update }: StepProps) {
   const { t } = useTranslation();
 
   return (
-    <div className="flex flex-col gap-6">
-      <h2 className="text-2xl font-bold text-text-primary">{t.onboarding.goalQuestion}</h2>
-      <div className="flex flex-col gap-2">
+    <StepStage>
+      <motion.h2 variants={fadeRiseItem} className="text-2xl font-bold text-text-primary">
+        {t.onboarding.goalQuestion}
+      </motion.h2>
+      <motion.div variants={fadeRiseItem} className="flex flex-col gap-2">
         {GOAL_OPTIONS.map((option) => (
           <Card
             key={option.value}
@@ -463,8 +853,8 @@ export function StepGoal({ data, update }: StepProps) {
             </div>
           </Card>
         ))}
-      </div>
-    </div>
+      </motion.div>
+    </StepStage>
   );
 }
 
@@ -497,13 +887,13 @@ export function StepBiometrics({ data, update }: StepProps) {
   }, [estimate, overridden]);
 
   return (
-    <div className="flex flex-col gap-6">
-      <div>
+    <StepStage>
+      <motion.div variants={fadeRiseItem}>
         <h2 className="text-2xl font-bold text-text-primary">{t.onboarding.biometricsQuestion}</h2>
         <p className="mt-2 text-sm text-text-secondary">{t.onboarding.biometricsHint}</p>
-      </div>
+      </motion.div>
 
-      <div>
+      <motion.div variants={fadeRiseItem}>
         <p className="mb-2 text-sm font-medium text-text-secondary">{t.onboarding.sexLabel}</p>
         <div className="flex gap-2">
           {SEX_OPTIONS.map((sex) => (
@@ -515,9 +905,9 @@ export function StepBiometrics({ data, update }: StepProps) {
             />
           ))}
         </div>
-      </div>
+      </motion.div>
 
-      <div className="grid grid-cols-3 gap-3">
+      <motion.div variants={fadeRiseItem} className="grid grid-cols-3 gap-3">
         <Input
           type="number"
           label={t.onboarding.ageLabel}
@@ -542,9 +932,9 @@ export function StepBiometrics({ data, update }: StepProps) {
           min={30}
           max={300}
         />
-      </div>
+      </motion.div>
 
-      <div>
+      <motion.div variants={fadeRiseItem}>
         <p className="mb-2 text-sm font-medium text-text-secondary">
           {t.onboarding.activityLevelQuestion}
         </p>
@@ -566,9 +956,9 @@ export function StepBiometrics({ data, update }: StepProps) {
             </Card>
           ))}
         </div>
-      </div>
+      </motion.div>
 
-      <div className="rounded-2xl bg-brand-primary-light p-4">
+      <motion.div variants={fadeRiseItem} className="rounded-2xl bg-brand-primary-light p-4">
         <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-brand-primary">
           {t.onboarding.estimatedCalories}
         </p>
@@ -584,8 +974,8 @@ export function StepBiometrics({ data, update }: StepProps) {
           step={50}
         />
         <p className="mt-2 text-xs text-text-secondary">{t.onboarding.calorieOverrideHint}</p>
-      </div>
-    </div>
+      </motion.div>
+    </StepStage>
   );
 }
 
@@ -596,19 +986,23 @@ export function StepHousehold({ data, update }: StepProps) {
   const mealCounts = [2, 3, 4];
 
   return (
-    <div className="flex flex-col gap-6">
-      <h2 className="text-2xl font-bold text-text-primary">{t.onboarding.householdQuestion}</h2>
-      <Card>
-        <NumberStepper
-          label={t.profile.numberOfPeople}
-          value={data.numberOfPeople}
-          onChange={(numberOfPeople) => update({ numberOfPeople })}
-          min={1}
-          max={12}
-        />
-      </Card>
+    <StepStage>
+      <motion.h2 variants={fadeRiseItem} className="text-2xl font-bold text-text-primary">
+        {t.onboarding.householdQuestion}
+      </motion.h2>
+      <motion.div variants={fadeRiseItem}>
+        <Card>
+          <NumberStepper
+            label={t.profile.numberOfPeople}
+            value={data.numberOfPeople}
+            onChange={(numberOfPeople) => update({ numberOfPeople })}
+            min={1}
+            max={12}
+          />
+        </Card>
+      </motion.div>
 
-      <div>
+      <motion.div variants={fadeRiseItem}>
         <p className="mb-2 text-sm font-medium text-text-secondary">
           {t.onboarding.mealsPerDayQuestion}
         </p>
@@ -622,7 +1016,7 @@ export function StepHousehold({ data, update }: StepProps) {
             />
           ))}
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </StepStage>
   );
 }

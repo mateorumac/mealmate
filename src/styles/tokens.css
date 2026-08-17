@@ -4,6 +4,9 @@
   --brand-primary-light: #e8f5ee;
   --brand-secondary: #f59e42;
   --brand-secondary-light: #fff3e0;
+  /* Deep forest green sampled from the logo wordmark; used where the mark itself sets the
+     color bar, e.g. the welcome screen CTA. */
+  --brand-forest: #025a39;
 
   --surface: #ffffff;
   --surface-secondary: #f7f8fa;

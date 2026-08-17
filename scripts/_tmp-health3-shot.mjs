@@ -1,0 +1,24 @@
+import { chromium } from 'playwright';
+const base = process.argv[2] || 'http://localhost:5174';
+const browser = await chromium.launch();
+const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+await page.goto(base + '/', { waitUntil: 'networkidle' });
+await page.waitForTimeout(800);
+await page.getByPlaceholder(/./).first().fill('health3shot@example.com');
+await page.locator('button[type="submit"]').click();
+await page.waitForTimeout(1000);
+await page.locator('input[type="text"], input:not([type])').first().fill('Ana');
+const nextButton = page.getByRole('button').last();
+await nextButton.click(); await page.waitForTimeout(600);
+await nextButton.click(); await page.waitForTimeout(600);
+await nextButton.click(); await page.waitForTimeout(700);
+const scrollHeight = await page.evaluate(() => document.documentElement.scrollHeight);
+console.log('health scrollHeight vs 844:', scrollHeight);
+await page.screenshot({ path: 'scripts/health-fix-1.png' });
+
+await page.getByText('Hashimoto', { exact: true }).click();
+await page.waitForTimeout(500);
+const scrollHeight2 = await page.evaluate(() => document.documentElement.scrollHeight);
+console.log('health+hashimoto scrollHeight vs 844:', scrollHeight2);
+await page.screenshot({ path: 'scripts/health-fix-2.png' });
+await browser.close();

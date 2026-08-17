@@ -9,6 +9,8 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "fetch-recipes": "tsx --env-file=.env scripts/fetch-recipes.ts",
+    "fetch-recipes:primary-new": "tsx --env-file=.env scripts/fetch-recipes.ts --primary-new",
+    "fetch-recipes:secondary": "tsx --env-file=.env scripts/fetch-recipes.ts --secondary",
     "process-recipes": "tsx scripts/process-recipes.ts",
     "translate-recipes": "tsx scripts/translate-recipes.ts",
     "merge-recipes": "tsx scripts/merge-recipes.ts",

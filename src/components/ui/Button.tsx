@@ -1,6 +1,6 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
 
-type ButtonVariant = 'primary' | 'secondary' | 'danger';
+type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'forest';
 type ButtonSize = 'sm' | 'md' | 'lg';
 
 interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'> {
@@ -16,6 +16,9 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   secondary:
     'bg-transparent text-text-primary border border-border hover:bg-surface-secondary',
   danger: 'bg-danger text-white hover:brightness-95 active:brightness-90',
+  // Matches the deep green sampled from the logo wordmark, for surfaces where the mark itself
+  // sets the brand color bar (e.g. the welcome screen).
+  forest: 'bg-brand-forest text-white hover:brightness-110 active:brightness-95',
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {

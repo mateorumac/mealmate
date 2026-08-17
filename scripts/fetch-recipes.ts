@@ -5,6 +5,7 @@
  *
  * Usage: npx tsx scripts/fetch-recipes.ts
  * Requires: SPOONACULAR_API_KEY environment variable.
+ * Secondary mode: npm run fetch-recipes:secondary
  *
  * Run it once a day until "All batches complete" is printed — it picks up
  * where the previous run left off, and stops itself before blowing the
@@ -17,10 +18,15 @@ import type { MealType } from '../src/types/common';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
-const API_KEY = process.env.SPOONACULAR_API_KEY;
+const isSecondaryRun = process.argv.includes('--secondary');
+const isFreshPrimaryRun = process.argv.includes('--primary-new');
+const isOffsetRun = isSecondaryRun || isFreshPrimaryRun;
+const API_KEY = isSecondaryRun
+  ? process.env.SPOONACULAR_API_KEY_2
+  : process.env.SPOONACULAR_API_KEY;
 if (!API_KEY) {
   console.error(
-    'Missing SPOONACULAR_API_KEY environment variable.\n' +
+    `Missing ${isSecondaryRun ? 'SPOONACULAR_API_KEY_2' : 'SPOONACULAR_API_KEY'} environment variable.\n` +
       'Get a free key at https://spoonacular.com/food-api and set it, e.g.:\n' +
       '  SPOONACULAR_API_KEY=xxxx npx tsx scripts/fetch-recipes.ts',
   );
@@ -29,7 +35,8 @@ if (!API_KEY) {
 
 const CACHE_DIR = path.join(__dirname, 'cache');
 const RAW_CACHE_PATH = path.join(CACHE_DIR, 'raw-recipes.json');
-const LOG_PATH = path.join(CACHE_DIR, 'fetch-log.json');
+const LOG_NAME = isSecondaryRun ? 'fetch-log-secondary.json' : isFreshPrimaryRun ? 'fetch-log-primary-new.json' : 'fetch-log.json';
+const LOG_PATH = path.join(CACHE_DIR, LOG_NAME);
 
 const DAILY_POINT_LIMIT = 150;
 const DAILY_POINT_WARNING = 130;
@@ -45,6 +52,7 @@ interface Batch {
   query: string;
   diet?: string;
   excludeIngredients?: string;
+  offset?: number;
   number: number;
 }
 
@@ -98,6 +106,21 @@ const BATCHES: Batch[] = [
   { id: 'snacks-paleo', ourMealType: 'snack', type: 'snack', query: 'paleo snack', diet: 'paleo', number: 12 },
 ];
 
+/**
+ * The secondary key gets later result pages for the same search categories.
+ * Three pages are available per category; the normal point guard still stops
+ * the run before the configured daily budget is exceeded.
+ */
+const RUN_BATCHES: Batch[] = isOffsetRun
+  ? [50, 100, 150].flatMap((offset) =>
+      BATCHES.map((batch) => ({
+        ...batch,
+        id: `${batch.id}-secondary-${offset}`,
+        offset,
+      })),
+    )
+  : BATCHES;
+
 interface RawCachedRecipe {
   // Spoonacular's response shape is large and loosely typed upstream —
   // we store it verbatim and let process-recipes.ts pick fields off it.
@@ -146,6 +169,7 @@ async function fetchBatch(batch: Batch): Promise<{ results: RawCachedRecipe[]; p
   if (batch.cuisine) params.set('cuisine', batch.cuisine);
   if (batch.diet) params.set('diet', batch.diet);
   if (batch.excludeIngredients) params.set('excludeIngredients', batch.excludeIngredients);
+  if (batch.offset !== undefined) params.set('offset', String(batch.offset));
 
   const url = `https://api.spoonacular.com/recipes/complexSearch?${params.toString()}`;
   const response = await fetch(url);
@@ -189,7 +213,7 @@ async function main() {
     console.log(`New day (${log.date}) — daily point budget reset.`);
   }
 
-  const remainingBatches = BATCHES.filter((b) => !log.completedBatchIds.includes(b.id));
+  const remainingBatches = RUN_BATCHES.filter((b) => !log.completedBatchIds.includes(b.id));
 
   if (remainingBatches.length === 0) {
     console.log(`All batches complete. ${rawCache.length} unique recipes cached in ${RAW_CACHE_PATH}.`);
@@ -246,8 +270,8 @@ async function main() {
   }
 
   const finalCache = loadJson<RawCachedRecipe[]>(RAW_CACHE_PATH, []);
-  const stillRemaining = BATCHES.filter((b) => !log.completedBatchIds.includes(b.id));
-  console.log(`\nCached recipes: ${finalCache.length}. Batches remaining: ${stillRemaining.length}/${BATCHES.length}.`);
+  const stillRemaining = RUN_BATCHES.filter((b) => !log.completedBatchIds.includes(b.id));
+  console.log(`\nCached recipes: ${finalCache.length}. Batches remaining: ${stillRemaining.length}/${RUN_BATCHES.length}.`);
   if (stillRemaining.length > 0) {
     console.log('Run this script again (today or tomorrow) to continue fetching.');
   } else {

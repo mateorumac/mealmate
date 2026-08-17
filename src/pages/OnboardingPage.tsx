@@ -19,6 +19,7 @@ import {
 import { Button } from '../components/ui/Button';
 import { useTranslation } from '../hooks/useTranslation';
 import { useAccountStore } from '../stores/useAccountStore';
+import { EASE_OUT } from '../utils/motion';
 
 const STEP_COMPONENTS = [
   StepName,
@@ -124,15 +125,20 @@ export function OnboardingPage() {
   const StepComponent = STEP_COMPONENTS[step];
 
   return (
-    <div className="flex min-h-svh flex-col px-3 py-6">
+    <div className="relative flex min-h-svh flex-col px-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-[max(1.25rem,env(safe-area-inset-top))]">
       {/* The inner container carries its own side padding (rather than relying solely on
           the outer container's) so ring/scale overflow on interactive controls (avatar,
           color swatches) has room to render before hitting the step-transition's
           overflow-hidden edge. */}
-      <div className="mx-auto flex w-full max-w-md flex-1 flex-col px-5">
-        <div className="mb-8 flex flex-col gap-3">
+      <div className="mx-auto flex w-full max-w-md flex-1 flex-col">
+        <motion.div
+          className="mb-5 flex flex-col gap-3"
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: EASE_OUT }}
+        >
           <div className="flex items-center justify-end">
-            <span className="rounded-full bg-brand-primary-light px-2.5 py-1 text-xs font-bold tabular-nums text-brand-primary">
+            <span className="rounded-full bg-brand-forest/10 px-2.5 py-1 text-xs font-bold tabular-nums text-brand-forest">
               {step + 1} / {TOTAL_STEPS}
             </span>
           </div>
@@ -140,39 +146,66 @@ export function OnboardingPage() {
             {Array.from({ length: TOTAL_STEPS }, (_, i) => (
               <span
                 key={i}
-                className={`h-1.5 flex-1 rounded-full transition-colors duration-300 ${
-                  i <= step ? 'bg-brand-primary' : 'bg-surface-secondary'
+                className={`h-2 flex-1 rounded-full transition-colors duration-300 ${
+                  i <= step
+                    ? 'bg-brand-forest'
+                    : 'border border-brand-forest/40 bg-white/40'
                 }`}
               />
             ))}
           </div>
-        </div>
+        </motion.div>
 
-        <div className="relative flex-1 overflow-hidden">
+        {/* The frosted sheet is the fix for the wizard sitting directly on the busy
+            illustrated background: it gives every step one elevated, near-opaque surface to
+            read against — same glass language as the welcome screen's language pill, scaled
+            up to hold a form. */}
+        <motion.div
+          className="relative flex-1 overflow-hidden rounded-[28px] border border-white/70 bg-surface/92 p-6 shadow-[0_20px_50px_-20px_rgba(15,23,42,0.3)] backdrop-blur-xl"
+          initial={{ opacity: 0, y: 20, scale: 0.98 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          transition={{ duration: 0.55, ease: EASE_OUT, delay: 0.1 }}
+        >
           <AnimatePresence mode="wait" custom={direction} initial={false}>
             <motion.div
               key={step}
               custom={direction}
-              initial={{ x: direction > 0 ? 60 : -60, opacity: 0 }}
+              initial={{ x: direction > 0 ? 48 : -48, opacity: 0 }}
               animate={{ x: 0, opacity: 1 }}
-              exit={{ x: direction > 0 ? -60 : 60, opacity: 0 }}
-              transition={{ duration: 0.25, ease: 'easeInOut' }}
+              exit={{ x: direction > 0 ? -48 : 48, opacity: 0 }}
+              transition={{ duration: 0.28, ease: EASE_OUT }}
             >
               <StepComponent data={data} update={update} />
             </motion.div>
           </AnimatePresence>
-        </div>
+        </motion.div>
 
-        <div className="mt-8 flex gap-3">
+        <motion.div
+          className="mt-6 flex gap-3"
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: EASE_OUT, delay: 0.2 }}
+        >
           {step > 0 && (
-            <Button variant="secondary" size="lg" onClick={goBack} className="flex-1">
+            <Button
+              variant="secondary"
+              size="lg"
+              onClick={goBack}
+              className="flex-1 border-white/70 bg-surface/85 shadow-sm backdrop-blur-sm hover:bg-surface"
+            >
               {t.onboarding.back}
             </Button>
           )}
-          <Button size="lg" onClick={goNext} disabled={isNameStepInvalid} className="flex-1">
+          <Button
+            variant="forest"
+            size="lg"
+            onClick={goNext}
+            disabled={isNameStepInvalid}
+            className="flex-1"
+          >
             {step === TOTAL_STEPS - 1 ? t.onboarding.finish : t.onboarding.next}
           </Button>
-        </div>
+        </motion.div>
       </div>
     </div>
   );

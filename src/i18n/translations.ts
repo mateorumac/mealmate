@@ -19,6 +19,10 @@ export interface Translations {
     enterEmail: string;
     getStarted: string;
     emailPlaceholder: string;
+    installApp: string;
+    installInstructionsTitle: string;
+    installInstructionsIos: string;
+    installInstructionsGeneric: string;
   };
   onboarding: {
     nameQuestion: string;
@@ -38,6 +42,11 @@ export interface Translations {
     notPicky: string;
     littlePicky: string;
     veryPicky: string;
+    pickinessHints: {
+      normal: string;
+      picky: string;
+      veryPicky: string;
+    };
     dislikedIngredientsQuestion: string;
     dislikedIngredientsHint: string;
     goalQuestion: string;
@@ -278,6 +287,10 @@ export const translations: Record<'hr' | 'en', Translations> = {
       enterEmail: 'Unesi svoj email',
       getStarted: 'Započni',
       emailPlaceholder: 'tvoj@email.com',
+      installApp: 'Instaliraj aplikaciju',
+      installInstructionsTitle: 'Dodaj MealMate na početni zaslon',
+      installInstructionsIos: 'Dodirni Podijeli — ikonu s kvadratom i strelicom u traci Safarija — zatim odaberi "Dodaj na Home Screen" i potvrdi s "Dodaj".',
+      installInstructionsGeneric: 'Otvori izbornik svog preglednika (obično ⋮ ili ⋯) i odaberi "Instaliraj aplikaciju" ili "Dodaj na početni zaslon".',
     },
     onboarding: {
       nameQuestion: 'Kako se zoveš?',
@@ -298,6 +311,11 @@ export const translations: Record<'hr' | 'en', Translations> = {
       notPicky: 'Nisam probirljiv/a',
       littlePicky: 'Malo sam probirljiv/a',
       veryPicky: 'Vrlo sam probirljiv/a',
+      pickinessHints: {
+        normal: 'Jedem gotovo sve, bez posebnih ograničenja',
+        picky: 'Nekoliko namirnica radije preskačem',
+        veryPicky: 'Držim se poznatih, provjerenih namirnica',
+      },
       dislikedIngredientsQuestion: 'Koje namirnice ne voliš?',
       dislikedIngredientsHint:
         'Odaberi namirnice koje ne voliš ili ih želiš izbjegavati. Preskočit ćemo obroke koji ih sadrže.',
@@ -538,6 +556,10 @@ export const translations: Record<'hr' | 'en', Translations> = {
       enterEmail: 'Enter your email',
       getStarted: 'Get Started',
       emailPlaceholder: 'you@email.com',
+      installApp: 'Install app',
+      installInstructionsTitle: 'Add MealMate to your home screen',
+      installInstructionsIos: 'Tap Share — the square-and-arrow icon in Safari\'s toolbar — then choose "Add to Home Screen" and confirm with "Add".',
+      installInstructionsGeneric: 'Open your browser menu (usually ⋮ or ⋯) and choose "Install app" or "Add to home screen".',
     },
     onboarding: {
       nameQuestion: "What's your name?",
@@ -558,6 +580,11 @@ export const translations: Record<'hr' | 'en', Translations> = {
       notPicky: 'Not picky',
       littlePicky: 'A little picky',
       veryPicky: 'Very picky',
+      pickinessHints: {
+        normal: 'I eat pretty much anything, no real limits',
+        picky: "There's a handful of things I'd rather skip",
+        veryPicky: 'I stick to foods I already know I like',
+      },
       dislikedIngredientsQuestion: 'Which foods do you dislike?',
       dislikedIngredientsHint:
         "Select the foods you dislike or want to avoid. We'll skip meals that contain them.",
