@@ -92,14 +92,16 @@ function translateWord(word: string): string {
 /**
  * Title translation via structural patterns first ("X with Y" -> "X s Y"),
  * falling back to word-by-word substitution.
+ *
+ * DISABLED FOR NOW: the word-by-word fallback below (translatePhrase) mixes
+ * partial Croatian with leftover English and reads as broken ("Bosiljak
+ * Marinated na gradele piletina"). Until every recipe has a hand-translated
+ * title in title-translations.hr.json, untranslated titles/descriptions are
+ * left in English rather than passed through the fallback. Re-enable by
+ * restoring the `return translatePhrase(title)` path below.
  */
 function translateTitle(title: string): string {
-  const withMatch = title.match(/^(.+?)\s+with\s+(.+)$/i);
-  if (withMatch) {
-    const [, main, side] = withMatch;
-    return `${translatePhrase(main)} s ${translatePhrase(side)}`;
-  }
-  return translatePhrase(title);
+  return title;
 }
 
 /** Word-by-word substitution, trying multi-word ingredient phrases first. */
@@ -142,22 +144,17 @@ function capitalize(s: string): string {
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
 
-/** Best-effort: replace known words in a step sentence, leaving unknown English words as-is. */
+/**
+ * Best-effort: replace known words in a step sentence, leaving unknown
+ * English words as-is.
+ *
+ * DISABLED FOR NOW: swapping isolated words leaves steps as an unreadable
+ * mix of Croatian and English ("Kuhajte piletina until zlatno smeđe").
+ * Steps are left in English until they can be properly translated. Re-enable
+ * by restoring the word-substitution body below.
+ */
 function translateStep(step: string): string {
-  return step
-    .split(/(\s+)/)
-    .map((token) => {
-      if (/^\s+$/.test(token)) return token;
-      const clean = token.replace(/[^\w-]/g, '').toLowerCase();
-      if (!clean) return token;
-      const translated = COOKING_TERM_DICTIONARY[clean] ?? ingredientDictionary[clean];
-      if (!translated) return token;
-      // Preserve leading capitalization and trailing punctuation from the original token.
-      const leading = token.match(/^[A-Z]/) ? capitalize(translated) : translated;
-      const trailingPunct = token.match(/[.,!?;:]+$/)?.[0] ?? '';
-      return leading + trailingPunct;
-    })
-    .join('');
+  return step;
 }
 
 function translateRecipe(recipe: Recipe): Recipe {
