@@ -135,6 +135,9 @@ export interface Translations {
     startChoiceBody: string;
     startToday: string;
     startOnDay: string;
+    myRecipes: string;
+    addRecipe: string;
+    noCustomRecipes: string;
   };
   plan: {
     weeklyPlan: string;
@@ -176,6 +179,36 @@ export interface Translations {
       medium: string;
       hard: string;
     };
+    recipeName: string;
+    recipeNamePlaceholder: string;
+    iconLabel: string;
+    iconNames: {
+      'chef-hat': string;
+      soup: string;
+      salad: string;
+      sandwich: string;
+      pizza: string;
+      fish: string;
+      beef: string;
+      egg: string;
+      croissant: string;
+      cherry: string;
+      'ice-cream': string;
+      coffee: string;
+    };
+    ingredientName: string;
+    ingredientAmount: string;
+    ingredientUnit: string;
+    addIngredient: string;
+    removeIngredient: string;
+    stepPlaceholder: string;
+    addStep: string;
+    removeStep: string;
+    saveRecipe: string;
+    deleteRecipe: string;
+    deleteRecipeConfirm: string;
+    nameRequired: string;
+    stepRequired: string;
   };
   grocery: {
     title: string;
@@ -423,6 +456,9 @@ export const translations: Record<'hr' | 'en', Translations> = {
       startChoiceBody: 'Tvoj tjedan obično počinje u {day}. Želiš li započeti danas ili pričekati do {day}?',
       startToday: 'Počni danas',
       startOnDay: 'Počni u {day}',
+      myRecipes: 'Moji recepti',
+      addRecipe: 'Dodaj recept',
+      noCustomRecipes: 'Još nemaš vlastitih recepata. Dodirni + da dodaš svoj prvi.',
     },
     plan: {
       weeklyPlan: 'Tjedni plan',
@@ -465,6 +501,36 @@ export const translations: Record<'hr' | 'en', Translations> = {
         medium: 'Srednje',
         hard: 'Teško',
       },
+      recipeName: 'Naziv recepta',
+      recipeNamePlaceholder: 'npr. Bakina juha od povrća',
+      iconLabel: 'Ikona',
+      iconNames: {
+        'chef-hat': 'Kuharska kapa',
+        soup: 'Juha',
+        salad: 'Salata',
+        sandwich: 'Sendvič',
+        pizza: 'Pizza',
+        fish: 'Riba',
+        beef: 'Meso',
+        egg: 'Jaje',
+        croissant: 'Pecivo',
+        cherry: 'Voće',
+        'ice-cream': 'Desert',
+        coffee: 'Piće',
+      },
+      ingredientName: 'Sastojak',
+      ingredientAmount: 'Količina',
+      ingredientUnit: 'Mjera',
+      addIngredient: 'Dodaj sastojak',
+      removeIngredient: 'Ukloni sastojak',
+      stepPlaceholder: 'Opiši ovaj korak...',
+      addStep: 'Dodaj korak',
+      removeStep: 'Ukloni korak',
+      saveRecipe: 'Spremi recept',
+      deleteRecipe: 'Izbriši recept',
+      deleteRecipeConfirm: 'Jesi li siguran/na da želiš izbrisati ovaj recept?',
+      nameRequired: 'Unesi naziv recepta',
+      stepRequired: 'Dodaj barem jedan korak',
     },
     grocery: {
       title: 'Popis za kupovinu',
@@ -707,6 +773,9 @@ export const translations: Record<'hr' | 'en', Translations> = {
       startChoiceBody: 'Your week normally starts on {day}. Start today instead, or wait until {day}?',
       startToday: 'Start today',
       startOnDay: 'Start {day}',
+      myRecipes: 'My Recipes',
+      addRecipe: 'Add Recipe',
+      noCustomRecipes: "You haven't added any recipes yet. Tap + to add your first.",
     },
     plan: {
       weeklyPlan: 'Weekly Plan',
@@ -749,6 +818,36 @@ export const translations: Record<'hr' | 'en', Translations> = {
         medium: 'Medium',
         hard: 'Hard',
       },
+      recipeName: 'Recipe name',
+      recipeNamePlaceholder: "e.g. Grandma's vegetable soup",
+      iconLabel: 'Icon',
+      iconNames: {
+        'chef-hat': 'Chef hat',
+        soup: 'Soup',
+        salad: 'Salad',
+        sandwich: 'Sandwich',
+        pizza: 'Pizza',
+        fish: 'Fish',
+        beef: 'Meat',
+        egg: 'Egg',
+        croissant: 'Baked good',
+        cherry: 'Fruit',
+        'ice-cream': 'Dessert',
+        coffee: 'Drink',
+      },
+      ingredientName: 'Ingredient',
+      ingredientAmount: 'Amount',
+      ingredientUnit: 'Unit',
+      addIngredient: 'Add ingredient',
+      removeIngredient: 'Remove ingredient',
+      stepPlaceholder: 'Describe this step...',
+      addStep: 'Add step',
+      removeStep: 'Remove step',
+      saveRecipe: 'Save Recipe',
+      deleteRecipe: 'Delete Recipe',
+      deleteRecipeConfirm: 'Are you sure you want to delete this recipe?',
+      nameRequired: 'Enter a recipe name',
+      stepRequired: 'Add at least one step',
     },
     grocery: {
       title: 'Grocery List',

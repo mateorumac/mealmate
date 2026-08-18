@@ -1,6 +1,7 @@
-import { Clock, Compass, Heart, PartyPopper, X } from 'lucide-react';
+import { Clock, Compass, Heart, PartyPopper, Plus, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { AddRecipeSheet } from '../components/recipe/AddRecipeSheet';
 import { RecipeThumb } from '../components/recipe/RecipeThumb';
 import { Button } from '../components/ui/Button';
 import { SectionLabel } from '../components/ui/SectionLabel';
@@ -11,6 +12,8 @@ import { filterRecipes } from '../engine/recipeFilter';
 import { useLocalized } from '../hooks/useLocalized';
 import { useTranslation } from '../hooks/useTranslation';
 import { useAccountStore } from '../stores/useAccountStore';
+import { useCustomRecipeStore } from '../stores/useCustomRecipeStore';
+import { CustomRecipeIcon } from '../utils/customRecipeIcons';
 import { cuisineLabel } from '../utils/cuisineTheme';
 import type { Profile } from '../types/account';
 import type { Recipe } from '../types/recipe';
@@ -54,6 +57,13 @@ export function DiscoverPage() {
   const [queue] = useState<Recipe[]>(() => buildDiscoverQueue(profile));
   const [swipedCount, setSwipedCount] = useState(0);
   const [pendingDirection, setPendingDirection] = useState<SwipeDirection | null>(null);
+  const [isAddRecipeOpen, setIsAddRecipeOpen] = useState(false);
+
+  // Selects the raw array (a stable reference across renders unless it actually changes) and
+  // filters in a memo below — calling state.getForProfile() directly inside the selector would
+  // return a new array identity every render and trip React's infinite-loop guard.
+  const allCustomRecipes = useCustomRecipeStore((state) => state.recipes);
+  const addCustomRecipe = useCustomRecipeStore((state) => state.addRecipe);
 
   const hasCards = swipedCount < queue.length;
 
@@ -94,6 +104,11 @@ export function DiscoverPage() {
     });
     setSwipedCount((count) => count + 1);
   };
+
+  const customRecipes = useMemo(() => {
+    if (!profile) return [];
+    return allCustomRecipes.filter((recipe) => recipe.profileId === profile.id);
+  }, [allCustomRecipes, profile]);
 
   const favoriteRecipes = useMemo(() => {
     if (!profile) return [];
@@ -214,8 +229,8 @@ export function DiscoverPage() {
           </div>
         </div>
       ) : (
-        <div className="mx-auto flex w-full max-w-md flex-1 min-h-0 flex-col gap-3 overflow-y-auto px-4 pb-6 pt-6">
-          {favoriteRecipes.length === 0 ? (
+        <div className="relative mx-auto flex w-full max-w-md flex-1 min-h-0 flex-col gap-3 overflow-y-auto px-4 pb-24 pt-6">
+          {customRecipes.length === 0 && favoriteRecipes.length === 0 ? (
             <div className="flex flex-col items-center gap-3 rounded-[28px] border-2 border-dashed border-border px-8 py-16 text-center">
               <span className="text-5xl" aria-hidden="true">
                 💔
@@ -227,56 +242,121 @@ export function DiscoverPage() {
             </div>
           ) : (
             <>
-              <SectionLabel>
-                {t.swipe.favorites} ({favoriteRecipes.length})
-              </SectionLabel>
-              <div className="grid grid-cols-2 gap-3">
-                {favoriteRecipes.map((recipe) => {
-                  const totalTime = recipe.prepTime + recipe.cookTime;
-                  return (
-                    <button
-                      key={recipe.id}
-                      type="button"
-                      onClick={() =>
-                        navigate(`/recipe/${recipe.id}`, { state: { backgroundLocation: location } })
-                      }
-                      className="group flex flex-col gap-2.5 rounded-2xl bg-surface p-3 text-left shadow-sm ring-1 ring-black/[0.03] transition-all hover:-translate-y-0.5 hover:shadow-lg"
-                    >
-                      <div className="relative">
-                        <RecipeThumb
-                          recipe={recipe}
-                          emojiSize="text-3xl"
-                          className="aspect-square w-full rounded-xl transition-transform duration-300 group-hover:scale-[1.03]"
-                        />
-                        {/* Cuisine moves onto the photo (same badge SwipeCard uses) so the text
-                            block below only ever holds one line of meta — that's what keeps every
-                            card in the grid the same height regardless of name or cuisine length. */}
-                        <span className="absolute bottom-2 left-2 max-w-[65%] truncate rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-text-primary shadow-sm backdrop-blur-sm">
-                          {cuisineLabel(recipe.cuisine, locale)}
-                        </span>
-                        <span className="absolute right-2 top-2 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/90 text-brand-primary shadow-sm backdrop-blur-sm">
-                          <Heart size={14} fill="currentColor" aria-hidden="true" />
-                        </span>
-                      </div>
-                      <div className="flex flex-col gap-1.5">
-                        {/* min-h reserves 2 lines up front, so a short one-line title doesn't
-                            leave its card shorter than a neighbor with a two-line title. */}
-                        <span className="line-clamp-2 min-h-[2.5rem] text-sm font-semibold leading-snug text-text-primary">
-                          {loc(recipe.name)}
-                        </span>
-                        <span className="inline-flex w-fit items-center gap-1 rounded-full bg-surface-secondary px-2 py-0.5 text-[11px] font-medium text-text-secondary">
-                          <Clock size={11} aria-hidden="true" />
-                          {totalTime} {t.plan.minutes}
-                        </span>
-                      </div>
-                    </button>
-                  );
-                })}
-              </div>
+              {customRecipes.length > 0 && (
+                <>
+                  <SectionLabel>
+                    {t.swipe.myRecipes} ({customRecipes.length})
+                  </SectionLabel>
+                  <div className="grid grid-cols-2 gap-3">
+                    {customRecipes.map((recipe) => {
+                      const totalTime = recipe.prepTime + recipe.cookTime;
+                      return (
+                        <button
+                          key={recipe.id}
+                          type="button"
+                          onClick={() =>
+                            navigate(`/recipe/${recipe.id}`, {
+                              state: { backgroundLocation: location },
+                            })
+                          }
+                          className="group flex flex-col gap-2.5 rounded-2xl bg-surface p-3 text-left shadow-sm ring-1 ring-black/[0.03] transition-all hover:-translate-y-0.5 hover:shadow-lg"
+                        >
+                          <div className="relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-xl bg-brand-primary-light text-brand-primary transition-transform duration-300 group-hover:scale-[1.03]">
+                            <CustomRecipeIcon icon={recipe.icon} size={32} strokeWidth={1.75} />
+                          </div>
+                          <div className="flex flex-col gap-1.5">
+                            <span className="line-clamp-2 min-h-[2.5rem] text-sm font-semibold leading-snug text-text-primary">
+                              {recipe.name}
+                            </span>
+                            <span className="inline-flex w-fit items-center gap-1 rounded-full bg-surface-secondary px-2 py-0.5 text-[11px] font-medium text-text-secondary">
+                              <Clock size={11} aria-hidden="true" />
+                              {totalTime} {t.plan.minutes}
+                            </span>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </>
+              )}
+
+              {favoriteRecipes.length > 0 && (
+                <>
+                  <SectionLabel>
+                    {t.swipe.favorites} ({favoriteRecipes.length})
+                  </SectionLabel>
+                  <div className="grid grid-cols-2 gap-3">
+                    {favoriteRecipes.map((recipe) => {
+                      const totalTime = recipe.prepTime + recipe.cookTime;
+                      return (
+                        <button
+                          key={recipe.id}
+                          type="button"
+                          onClick={() =>
+                            navigate(`/recipe/${recipe.id}`, {
+                              state: { backgroundLocation: location },
+                            })
+                          }
+                          className="group flex flex-col gap-2.5 rounded-2xl bg-surface p-3 text-left shadow-sm ring-1 ring-black/[0.03] transition-all hover:-translate-y-0.5 hover:shadow-lg"
+                        >
+                          <div className="relative">
+                            <RecipeThumb
+                              recipe={recipe}
+                              emojiSize="text-3xl"
+                              className="aspect-square w-full rounded-xl transition-transform duration-300 group-hover:scale-[1.03]"
+                            />
+                            {/* Cuisine moves onto the photo (same badge SwipeCard uses) so the text
+                                block below only ever holds one line of meta — that's what keeps every
+                                card in the grid the same height regardless of name or cuisine length. */}
+                            <span className="absolute bottom-2 left-2 max-w-[65%] truncate rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-text-primary shadow-sm backdrop-blur-sm">
+                              {cuisineLabel(recipe.cuisine, locale)}
+                            </span>
+                            <span className="absolute right-2 top-2 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/90 text-brand-primary shadow-sm backdrop-blur-sm">
+                              <Heart size={14} fill="currentColor" aria-hidden="true" />
+                            </span>
+                          </div>
+                          <div className="flex flex-col gap-1.5">
+                            {/* min-h reserves 2 lines up front, so a short one-line title doesn't
+                                leave its card shorter than a neighbor with a two-line title. */}
+                            <span className="line-clamp-2 min-h-[2.5rem] text-sm font-semibold leading-snug text-text-primary">
+                              {loc(recipe.name)}
+                            </span>
+                            <span className="inline-flex w-fit items-center gap-1 rounded-full bg-surface-secondary px-2 py-0.5 text-[11px] font-medium text-text-secondary">
+                              <Clock size={11} aria-hidden="true" />
+                              {totalTime} {t.plan.minutes}
+                            </span>
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </>
+              )}
             </>
           )}
+
+          {/* fixed within the tab's scroll container, not the grid, so it stays put while the
+              lists above it scroll — pb-24 on the container reserves room so it never covers
+              the last row of favorites. */}
+          <button
+            type="button"
+            onClick={() => setIsAddRecipeOpen(true)}
+            aria-label={t.swipe.addRecipe}
+            className="fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] right-[max(1.5rem,calc((100vw-28rem)/2+1.5rem))] flex h-14 w-14 items-center justify-center rounded-full bg-brand-primary text-white shadow-[0_14px_28px_-10px_rgba(45,159,111,0.6)] transition-transform hover:scale-105 active:scale-95"
+          >
+            <Plus size={26} strokeWidth={2.25} />
+          </button>
         </div>
       )}
+
+      <AddRecipeSheet
+        isOpen={isAddRecipeOpen}
+        onClose={() => setIsAddRecipeOpen(false)}
+        onSave={(recipe) => {
+          addCustomRecipe(profile.id, recipe);
+          setIsAddRecipeOpen(false);
+        }}
+      />
     </div>
   );
 }

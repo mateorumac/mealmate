@@ -1,4 +1,4 @@
-import { Clock, Heart, X } from 'lucide-react';
+import { Clock, Heart, Trash2, X } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -12,6 +12,8 @@ import { useLocalized } from '../hooks/useLocalized';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useTranslation } from '../hooks/useTranslation';
 import { useAccountStore } from '../stores/useAccountStore';
+import { useCustomRecipeStore } from '../stores/useCustomRecipeStore';
+import { CustomRecipeIcon } from '../utils/customRecipeIcons';
 import { cuisineLabel } from '../utils/cuisineTheme';
 
 interface NutritionRingProps {
@@ -82,20 +84,25 @@ export function RecipeDetailPage() {
   const loc = useLocalized();
 
   const recipe = useMemo(() => (id ? recipesById.get(id) : undefined), [id]);
+  // Falls back to the custom-recipe store when the id isn't in the static catalogue — a
+  // user-authored recipe (see CustomRecipe) reuses this same /recipe/:id route and sheet.
+  const customRecipe = useCustomRecipeStore((state) => (id ? state.getById(id) : undefined));
+  const removeCustomRecipe = useCustomRecipeStore((state) => state.removeRecipe);
   const profile = useAccountStore((state) => state.getActiveProfile());
   const updateProfile = useAccountStore((state) => state.updateProfile);
-  const [servings, setServings] = useState(recipe?.servings ?? 1);
+  const [servings, setServings] = useState(recipe?.servings ?? customRecipe?.servings ?? 1);
   const [isClosing, setIsClosing] = useState(false);
 
   useEffect(() => {
     if (recipe) setServings(recipe.servings);
-  }, [recipe]);
+    else if (customRecipe) setServings(customRecipe.servings);
+  }, [recipe, customRecipe]);
 
   // Framer Motion can't play an exit animation once React Router has already unmounted the
   // route, so closing plays the reverse animation first and navigates away once it finishes.
   const close = () => setIsClosing(true);
 
-  if (!recipe) {
+  if (!recipe && !customRecipe) {
     return (
       <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 bg-surface px-6 text-center">
         <p className="text-text-secondary">{t.common.noResults}</p>
@@ -110,6 +117,125 @@ export function RecipeDetailPage() {
     );
   }
 
+  const closedPosition = isDesktop ? { opacity: 0, scale: 0.95 } : { y: '100%' };
+  const openPosition = isDesktop ? { opacity: 1, scale: 1 } : { y: 0 };
+
+  if (customRecipe && !recipe) {
+    const totalTime = customRecipe.prepTime + customRecipe.cookTime;
+    const scale = servings / customRecipe.servings;
+
+    const handleDelete = () => {
+      removeCustomRecipe(customRecipe.id);
+      close();
+    };
+
+    return (
+      <div
+        className={`fixed inset-0 z-50 flex items-end justify-center bg-surface transition-opacity duration-[450ms] lg:items-center lg:p-6 ${
+          isClosing ? 'opacity-0' : 'opacity-100'
+        }`}
+      >
+        <motion.div
+          initial={closedPosition}
+          animate={isClosing ? closedPosition : openPosition}
+          transition={{ type: 'tween', duration: 0.45, ease: [0.32, 0.72, 0, 1] }}
+          onAnimationComplete={() => {
+            if (isClosing) navigate(-1);
+          }}
+          className="relative flex h-svh w-full max-w-lg flex-col overflow-y-auto rounded-t-3xl bg-surface lg:h-auto lg:max-h-[85vh] lg:rounded-3xl"
+        >
+          <div className="relative flex h-56 shrink-0 items-center justify-center bg-brand-primary-light text-brand-primary">
+            <CustomRecipeIcon icon={customRecipe.icon} size={72} strokeWidth={1.5} />
+            <div className="absolute inset-x-0 top-2 flex justify-center lg:hidden" aria-hidden="true">
+              <span className="h-1.5 w-10 rounded-full bg-black/20" />
+            </div>
+            <button
+              type="button"
+              onClick={close}
+              aria-label={t.common.close}
+              className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-black/25 text-white backdrop-blur-md transition-colors hover:bg-black/35 active:scale-95"
+            >
+              <X size={20} />
+            </button>
+          </div>
+
+          <div className="flex flex-col gap-5 px-5 pb-8 pt-5">
+            <div>
+              <div className="flex items-start justify-between gap-3">
+                <h1 className="text-2xl font-bold text-text-primary">{customRecipe.name}</h1>
+                <button
+                  type="button"
+                  onClick={handleDelete}
+                  aria-label={t.recipe.deleteRecipe}
+                  title={t.recipe.deleteRecipeConfirm}
+                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-border text-text-secondary transition-all hover:border-danger hover:text-danger active:scale-95"
+                >
+                  <Trash2 size={18} />
+                </button>
+              </div>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <span className="inline-flex items-center gap-1 rounded-full bg-surface-secondary px-3 py-1 text-xs font-medium text-text-secondary">
+                  <Clock size={12} aria-hidden="true" />
+                  {totalTime} {t.plan.minutes}
+                </span>
+              </div>
+            </div>
+
+            <NumberStepper
+              label={t.recipe.servings}
+              value={servings}
+              onChange={setServings}
+              min={1}
+              max={20}
+            />
+
+            {customRecipe.ingredients.length > 0 && (
+              <div>
+                <h2 className="mb-2 text-base font-bold text-text-primary">{t.recipe.ingredients}</h2>
+                <ul className="flex flex-col divide-y divide-border">
+                  {customRecipe.ingredients.map((ingredient, index) => {
+                    const scaledAmount = ingredient.amount * scale;
+                    const displayAmount = Number.isInteger(scaledAmount)
+                      ? scaledAmount
+                      : Math.round(scaledAmount * 10) / 10;
+                    return (
+                      <li key={index} className="flex items-center gap-3 py-2.5">
+                        <span className="flex-1 text-sm text-text-primary">{ingredient.name}</span>
+                        {(ingredient.amount > 0 || ingredient.unit) && (
+                          <span className="shrink-0 text-sm font-medium text-text-secondary">
+                            {displayAmount} {ingredient.unit}
+                          </span>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            )}
+
+            <div>
+              <h2 className="mb-2 text-base font-bold text-text-primary">{t.recipe.steps}</h2>
+              <ol className="flex flex-col gap-3">
+                {customRecipe.steps.map((step, index) => (
+                  <li key={index} className="flex gap-3">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand-primary-light text-xs font-bold text-brand-primary">
+                      {index + 1}
+                    </span>
+                    <p className="text-sm leading-relaxed text-text-primary">{step}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    );
+  }
+
+  // Reaching here means recipe is set: the two branches above already returned for "neither
+  // found" and "custom recipe only".
+  if (!recipe) return null;
+
   const isFavorite = profile?.likedRecipeIds.includes(recipe.id) ?? false;
   const toggleFavorite = () => {
     if (!profile) return;
@@ -122,8 +248,6 @@ export function RecipeDetailPage() {
   const scale = servings / recipe.servings;
   const totalTime = recipe.prepTime + recipe.cookTime;
   const nutrition = recipe.nutrition;
-  const closedPosition = isDesktop ? { opacity: 0, scale: 0.95 } : { y: '100%' };
-  const openPosition = isDesktop ? { opacity: 1, scale: 1 } : { y: 0 };
 
   // trackColor is each ring's own color at ~15% strength (Tailwind's 100-shade for that same
   // hue), matching the brand-primary/brand-primary-light pairing already used across the app.
