@@ -25,6 +25,7 @@ const CACHE_DIR = path.join(__dirname, 'cache');
 const PROCESSED_PATH = path.join(CACHE_DIR, 'processed-recipes.json');
 const TRANSLATED_PATH = path.join(CACHE_DIR, 'translated-recipes.json');
 const TITLE_OVERRIDES_PATH = path.join(__dirname, 'title-translations.hr.json');
+const STEP_OVERRIDES_PATH = path.join(__dirname, 'step-translations.hr.json');
 
 /**
  * Hand-translated Croatian titles, keyed by recipe id. The word-by-word
@@ -36,6 +37,19 @@ const TITLE_OVERRIDES_PATH = path.join(__dirname, 'title-translations.hr.json');
  */
 const titleOverrides: Record<string, string> = fs.existsSync(TITLE_OVERRIDES_PATH)
   ? JSON.parse(fs.readFileSync(TITLE_OVERRIDES_PATH, 'utf8'))
+  : {};
+
+/**
+ * Hand-translated Croatian steps, keyed by recipe id, each value an array of
+ * translated steps matching the English step order exactly. Steps have no
+ * automated translator at all (translateStep is disabled — see below), so
+ * only recipes listed here get Croatian instructions; everything else stays
+ * in English until added here. Only add entries whose array length exactly
+ * matches the recipe's English step count — mismatches are skipped with a
+ * warning rather than applied partially.
+ */
+const stepOverrides: Record<string, string[]> = fs.existsSync(STEP_OVERRIDES_PATH)
+  ? JSON.parse(fs.readFileSync(STEP_OVERRIDES_PATH, 'utf8'))
   : {};
 
 // Common cooking verbs/connectors/nouns that show up constantly in recipe
@@ -157,6 +171,20 @@ function translateStep(step: string): string {
   return step;
 }
 
+function translateSteps(recipe: Recipe): Recipe['steps'] {
+  const hrSteps = stepOverrides[recipe.id];
+  if (hrSteps) {
+    if (hrSteps.length === recipe.steps.length) {
+      return recipe.steps.map((step, i) => ({ ...step, hr: hrSteps[i] }));
+    }
+    console.warn(
+      `Warning: step-translations.hr.json entry for "${recipe.id}" has ${hrSteps.length} step(s), ` +
+        `but the recipe has ${recipe.steps.length} — ignoring the override for this recipe.`,
+    );
+  }
+  return recipe.steps.map((step) => ({ ...step, hr: translateStep(step.en) }));
+}
+
 function translateRecipe(recipe: Recipe): Recipe {
   return {
     ...recipe,
@@ -166,7 +194,7 @@ function translateRecipe(recipe: Recipe): Recipe {
       ...ing,
       name: { ...ing.name, hr: translateIngredient(ing.name.en) },
     })),
-    steps: recipe.steps.map((step) => ({ ...step, hr: translateStep(step.en) })),
+    steps: translateSteps(recipe),
   };
 }
 

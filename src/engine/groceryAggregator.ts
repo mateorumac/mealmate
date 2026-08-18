@@ -1,6 +1,7 @@
 import type { GroceryCategory, Locale, LocalizedString } from '../types/common';
 import type { MealPlan } from '../types/plan';
 import type { Recipe } from '../types/recipe';
+import { translateUnit } from '../utils/units';
 
 /** One amount+unit line within a merged grocery item (e.g. "2 small" and "120 g" of the same ingredient). */
 export interface GroceryMeasurement {
@@ -189,14 +190,15 @@ function roundUpToHalf(amount: number): number {
 }
 
 /** "3 g" — rounds up to the nearest 0.5 and omits a blank unit. */
-export function formatMeasurement({ amount, unit }: GroceryMeasurement): string {
+export function formatMeasurement({ amount, unit }: GroceryMeasurement, locale: Locale): string {
   const rounded = roundUpToHalf(amount);
-  return unit.trim() ? `${rounded} ${unit}` : `${rounded}`;
+  const displayUnit = translateUnit(unit, rounded, locale);
+  return displayUnit.trim() ? `${rounded} ${displayUnit}` : `${rounded}`;
 }
 
 /** Joins every measurement line for an item into one display string, e.g. "2 small, 1 medium". */
-export function formatMeasurements(measurements: GroceryMeasurement[]): string {
-  return measurements.map(formatMeasurement).join(', ');
+export function formatMeasurements(measurements: GroceryMeasurement[], locale: Locale): string {
+  return measurements.map((m) => formatMeasurement(m, locale)).join(', ');
 }
 
 /**

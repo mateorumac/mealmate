@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { useLocalized } from '../../hooks/useLocalized';
+import { useLanguageStore } from '../../stores/useLanguageStore';
+import { translateUnit } from '../../utils/units';
 import type { Ingredient } from '../../types/recipe';
 
 interface IngredientListProps {
@@ -11,6 +13,7 @@ interface IngredientListProps {
 /** Renders scaled ingredient amounts with checkboxes for cooking-mode tracking. */
 export function IngredientList({ ingredients, scale }: IngredientListProps) {
   const loc = useLocalized();
+  const locale = useLanguageStore((state) => state.locale);
   const [checked, setChecked] = useState<Record<number, boolean>>({});
 
   const toggle = (index: number) => setChecked((prev) => ({ ...prev, [index]: !prev[index] }));
@@ -41,7 +44,7 @@ export function IngredientList({ ingredients, scale }: IngredientListProps) {
                 {loc(ingredient.name)}
               </span>
               <span className="shrink-0 text-sm font-medium text-text-secondary">
-                {displayAmount} {ingredient.unit}
+                {displayAmount} {translateUnit(ingredient.unit, scaledAmount, locale)}
               </span>
             </label>
           </li>

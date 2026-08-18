@@ -221,7 +221,7 @@ export function GroceryPage() {
                                       checked ? 'text-text-tertiary line-through' : 'text-text-secondary'
                                     }`}
                                   >
-                                    {formatMeasurements(item.measurements)}
+                                    {formatMeasurements(item.measurements, locale)}
                                   </span>
                                 </label>
                               );
@@ -247,7 +247,7 @@ export function GroceryPage() {
                 <div key={item.key} className="flex items-center justify-between gap-3 py-2.5 text-sm">
                   <span className="truncate text-text-tertiary line-through">{item.name[locale]}</span>
                   <span className="shrink-0 text-xs text-text-tertiary line-through">
-                    {formatMeasurements(item.measurements)}
+                    {formatMeasurements(item.measurements, locale)}
                   </span>
                 </div>
               ))}

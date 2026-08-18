@@ -34,7 +34,7 @@ export function generateGroceryText(items: GroceryItem[], locale: Locale): strin
     lines.push(`${t.grocery.categories[category]}:`);
     for (const item of categoryItems) {
       const check = item.bought ? '[x]' : '[ ]';
-      lines.push(`${check} ${item.name[locale]} — ${formatMeasurements(item.measurements)}`);
+      lines.push(`${check} ${item.name[locale]} — ${formatMeasurements(item.measurements, locale)}`);
     }
     lines.push('');
   }
