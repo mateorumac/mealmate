@@ -139,12 +139,17 @@ function warnOnCalorieDrift(days: DayPlan[], profiles: Profile[], recipes: Recip
  * variety, and avoiding recent history and within-week repeats.
  *
  * `profiles[0]` is treated as the plan's owning profile (`MealPlan.profileId`).
+ *
+ * `weekStart` pins the first day of the generated window — callers resolve
+ * the anchor (e.g. today vs. the account's configured start day) via
+ * `resolveWeekStart` before calling in.
  */
 export function generateWeeklyPlan(
   account: Account,
   profiles: Profile[],
   allRecipes: Recipe[],
   recentRecipeIds: Set<string>,
+  weekStart: Date,
 ): MealPlan {
   if (profiles.length === 0) {
     throw new Error('generateWeeklyPlan requires at least one profile');
@@ -162,7 +167,7 @@ export function generateWeeklyPlan(
   }
 
   const recipesById = new Map(candidatePool.map((r) => [r.id, r]));
-  const weekDates = getWeekDates(account.settings.planStartDay);
+  const weekDates = getWeekDates(weekStart);
   const usedRecipeIds = new Set<string>();
   const days: DayPlan[] = [];
 

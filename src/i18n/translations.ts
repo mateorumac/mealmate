@@ -131,6 +131,10 @@ export interface Translations {
     skipped: string;
     allSwiped: string;
     preparingPlan: string;
+    startChoiceTitle: string;
+    startChoiceBody: string;
+    startToday: string;
+    startOnDay: string;
   };
   plan: {
     weeklyPlan: string;
@@ -415,6 +419,10 @@ export const translations: Record<'hr' | 'en', Translations> = {
       skipped: 'preskočeno',
       allSwiped: 'To je bilo zadnje jelo!',
       preparingPlan: 'Pripremamo tvoj tjedni plan...',
+      startChoiceTitle: 'Kada želiš započeti plan?',
+      startChoiceBody: 'Tvoj tjedan obično počinje u {day}. Želiš li započeti danas ili pričekati do {day}?',
+      startToday: 'Počni danas',
+      startOnDay: 'Počni u {day}',
     },
     plan: {
       weeklyPlan: 'Tjedni plan',
@@ -494,7 +502,7 @@ export const translations: Record<'hr' | 'en', Translations> = {
       clearData: 'Obriši podatke',
       clearConfirm: 'Jesi li siguran/na da želiš obrisati sve podatke?',
       numberOfPeople: 'Broj osoba',
-      mealsPerDay: 'Obroka dnevno',
+      mealsPerDay: 'Broj obroka',
       startDay: 'Početak tjedna',
       monday: 'Ponedjeljak',
       sunday: 'Nedjelja',
@@ -695,6 +703,10 @@ export const translations: Record<'hr' | 'en', Translations> = {
       skipped: 'skipped',
       allSwiped: 'That was the last one!',
       preparingPlan: 'Preparing your weekly plan...',
+      startChoiceTitle: 'When should your plan start?',
+      startChoiceBody: 'Your week normally starts on {day}. Start today instead, or wait until {day}?',
+      startToday: 'Start today',
+      startOnDay: 'Start {day}',
     },
     plan: {
       weeklyPlan: 'Weekly Plan',

@@ -1,4 +1,4 @@
-import { format } from 'date-fns';
+import { format, parseISO } from 'date-fns';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown, RefreshCw } from 'lucide-react';
 import { useMemo, useState } from 'react';
@@ -72,7 +72,7 @@ export function PlanPage() {
     if (!account || !plan) return;
     const profiles = useAccountStore.getState().getAllActiveProfiles();
     const recentRecipeIds = useHistoryStore.getState().getRecentRecipeIds(14);
-    const fresh = generateWeeklyPlan(account, profiles, allRecipes, recentRecipeIds);
+    const fresh = generateWeeklyPlan(account, profiles, allRecipes, recentRecipeIds, parseISO(plan.weekStartDate));
     usePlanStore.getState().setPlan(applyLockedMeals(plan, fresh));
     setRegenerateOpen(false);
   };

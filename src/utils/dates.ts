@@ -19,14 +19,24 @@ function toMondayFirstIndex(jsDay: number): number {
 }
 
 /**
- * Returns the 7 dates of the current week, starting from `startDay`
- * (0 = Monday .. 6 = Sunday), as used in AccountSettings.planStartDay.
+ * Resolves the first day of the next 7-day plan window.
+ *
+ * By default, anchors to the *next* occurrence of `startDay` (0 = Monday ..
+ * 6 = Sunday, as used in AccountSettings.planStartDay) — today itself if
+ * today already is the start day. Pass `startFromToday: true` to instead
+ * start the window today regardless of the configured start day.
  */
-export function getWeekDates(startDay: number): Date[] {
+export function resolveWeekStart(startDay: number, options?: { startFromToday?: boolean }): Date {
   const today = startOfDay(new Date());
+  if (options?.startFromToday) return today;
+
   const todayIndex = toMondayFirstIndex(today.getDay());
-  const diffToStart = todayIndex - startDay;
-  const weekStart = addDays(today, -((diffToStart + 7) % 7));
+  const daysUntilStart = (startDay - todayIndex + 7) % 7;
+  return addDays(today, daysUntilStart);
+}
+
+/** Returns the 7 consecutive dates of a plan window starting at `weekStart`. */
+export function getWeekDates(weekStart: Date): Date[] {
   return Array.from({ length: 7 }, (_, i) => addDays(weekStart, i));
 }
 
