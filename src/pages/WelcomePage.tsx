@@ -50,7 +50,7 @@ export function WelcomePage() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5, ease: EASE_OUT, delay: 0.25 }}
       >
-        <LanguageSwitcher />
+        <LanguageSwitcher tone="forest" />
       </motion.div>
 
       <motion.div

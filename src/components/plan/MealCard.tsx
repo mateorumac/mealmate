@@ -1,4 +1,4 @@
-import { Lock, RefreshCw, Unlock } from 'lucide-react';
+import { Clock, Flame, Lock, RefreshCw, Unlock } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { RecipeThumb } from '../recipe/RecipeThumb';
 import { useLocalized } from '../../hooks/useLocalized';
@@ -36,9 +36,16 @@ export function MealCard({ meal, recipe, onSwap, onToggleLock }: MealCardProps) 
             {t.meals[meal.mealType]}
           </span>
           <p className="truncate text-sm font-semibold text-text-primary">{loc(recipe.name)}</p>
-          <p className="text-xs text-text-secondary">
-            ⏱ {totalTime} {t.plan.minutes} · 🔥 {Math.round(recipe.nutrition.calories)}{' '}
-            {t.plan.calories}
+          <p className="mt-0.5 flex items-center gap-1 text-xs text-text-secondary">
+            <Clock size={12} className="shrink-0 text-sky-500" />
+            <span>
+              {totalTime} {t.plan.minutes}
+            </span>
+            <span className="text-text-tertiary">·</span>
+            <Flame size={12} className="shrink-0 text-orange-600" />
+            <span>
+              {Math.round(recipe.nutrition.calories)} {t.plan.calories}
+            </span>
           </p>
         </div>
       </button>

@@ -1,6 +1,6 @@
 import { format } from 'date-fns';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, RefreshCw } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { DaySelector } from '../components/plan/DaySelector';
@@ -90,10 +90,10 @@ export function PlanPage() {
   }
 
   return (
-    <div className="flex min-h-svh flex-col">
+    <div className="flex flex-col">
       <header className="sticky top-0 z-10 rounded-b-[28px] bg-surface/85 pb-2 shadow-[0_16px_32px_-20px_rgba(15,23,42,0.35)] backdrop-blur-xl">
         <div className="flex items-center justify-between px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
-          <h1 className="text-xl font-bold tracking-tight text-text-primary">{t.plan.weeklyPlan}</h1>
+          <h1 className="font-cursive text-3xl text-text-primary">{t.plan.weeklyPlan}</h1>
 
           <div className="relative">
             <button
@@ -180,19 +180,24 @@ export function PlanPage() {
 
           {selectedDay && (
             <div className="px-4 pt-4">
-              <NutritionSummary meals={selectedDay.meals} recipes={allRecipes} />
+              <NutritionSummary
+                meals={selectedDay.meals}
+                recipes={allRecipes}
+                goalCalories={activeProfile.dailyCalorieTarget || undefined}
+              />
             </div>
           )}
         </>
       )}
 
-      <div className="mt-auto px-4 pb-6 pt-6">
+      <div className="px-4 pb-8 pt-6">
         <Button
           variant="secondary"
           fullWidth
           className="bg-surface! shadow-sm"
           onClick={() => setRegenerateOpen(true)}
         >
+          <RefreshCw size={17} strokeWidth={2.25} aria-hidden="true" />
           {t.plan.regenerate}
         </Button>
       </div>

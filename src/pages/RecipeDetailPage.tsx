@@ -1,4 +1,4 @@
-import { Heart, X } from 'lucide-react';
+import { Clock, Heart, X } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
@@ -19,42 +19,49 @@ interface NutritionRingProps {
   value: number;
   unit: string;
   color: string;
+  /** The ring's unfilled track — each macro's own color at ~15% strength (the same
+   * fill/light pairing brand-primary/brand-primary-light already establishes), so the track
+   * reads as "this ring's color, dimmed" instead of one flat neutral gray borrowed for all four. */
+  trackColor: string;
   /** Reference max used only to size the ring's fill — not a hard nutrition target. */
   referenceMax: number;
 }
 
-function NutritionRing({ label, value, unit, color, referenceMax }: NutritionRingProps) {
+function NutritionRing({ label, value, unit, color, trackColor, referenceMax }: NutritionRingProps) {
   const pct = referenceMax > 0 ? Math.min(100, (value / referenceMax) * 100) : 0;
   const data = [{ v: pct }, { v: 100 - pct }];
 
   return (
-    <div className="flex flex-col items-center gap-1">
-      <div className="relative h-16 w-16">
+    <div className="flex flex-col items-center gap-2">
+      <div className="relative h-[4.5rem] w-[4.5rem]">
         <ResponsiveContainer width="100%" height="100%">
           <PieChart>
             <Pie
               data={data}
               dataKey="v"
-              innerRadius={22}
-              outerRadius={30}
+              innerRadius={25}
+              outerRadius={34}
               startAngle={90}
               endAngle={-270}
               stroke="none"
+              cornerRadius={8}
               isAnimationActive={false}
             >
               <Cell fill={color} />
-              <Cell fill="var(--color-surface-secondary)" />
+              <Cell fill={trackColor} />
             </Pie>
           </PieChart>
         </ResponsiveContainer>
         <div className="absolute inset-0 flex items-center justify-center">
-          <span className="text-[11px] font-bold text-text-primary">
+          <span className="text-base font-extrabold text-text-primary">
             {Math.round(value)}
-            {unit}
+            {unit && <span className="ml-0.5 text-xs font-bold text-text-secondary">{unit}</span>}
           </span>
         </div>
       </div>
-      <span className="text-[11px] text-text-secondary">{label}</span>
+      <span className="max-w-[4.5rem] text-center text-xs font-semibold leading-tight text-text-secondary">
+        {label}
+      </span>
     </div>
   );
 }
@@ -118,11 +125,13 @@ export function RecipeDetailPage() {
   const closedPosition = isDesktop ? { opacity: 0, scale: 0.95 } : { y: '100%' };
   const openPosition = isDesktop ? { opacity: 1, scale: 1 } : { y: 0 };
 
+  // trackColor is each ring's own color at ~15% strength (Tailwind's 100-shade for that same
+  // hue), matching the brand-primary/brand-primary-light pairing already used across the app.
   const rings: NutritionRingProps[] = [
-    { label: t.plan.calories, value: nutrition.calories * scale, unit: '', color: '#2d9f6f', referenceMax: 800 },
-    { label: t.plan.protein, value: nutrition.protein * scale, unit: 'g', color: '#0ea5e9', referenceMax: 45 },
-    { label: t.plan.carbs, value: nutrition.carbs * scale, unit: 'g', color: '#f59e0b', referenceMax: 80 },
-    { label: t.plan.fat, value: nutrition.fat * scale, unit: 'g', color: '#ec4899', referenceMax: 35 },
+    { label: t.plan.calories, value: nutrition.calories * scale, unit: '', color: '#2d9f6f', trackColor: '#e8f5ee', referenceMax: 800 },
+    { label: t.plan.protein, value: nutrition.protein * scale, unit: 'g', color: '#0ea5e9', trackColor: '#e0f2fe', referenceMax: 45 },
+    { label: t.plan.carbs, value: nutrition.carbs * scale, unit: 'g', color: '#f59e0b', trackColor: '#fef3c7', referenceMax: 80 },
+    { label: t.plan.fat, value: nutrition.fat * scale, unit: 'g', color: '#ec4899', trackColor: '#fce7f3', referenceMax: 35 },
   ];
 
   return (
@@ -142,11 +151,16 @@ export function RecipeDetailPage() {
       >
         <div className="relative h-56 shrink-0">
           <RecipeThumb recipe={recipe} emojiSize="text-[80px]" className="h-full w-full" />
+          {/* Genre cue for the mobile sheet, matching BottomSheet's handle — desktop renders as a
+              centered dialog instead, so it never needs one. */}
+          <div className="absolute inset-x-0 top-2 flex justify-center lg:hidden" aria-hidden="true">
+            <span className="h-1.5 w-10 rounded-full bg-white/70" />
+          </div>
           <button
             type="button"
             onClick={close}
             aria-label={t.common.close}
-            className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full bg-black/20 text-white backdrop-blur"
+            className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-black/25 text-white backdrop-blur-md transition-colors hover:bg-black/35 active:scale-95"
           >
             <X size={20} />
           </button>
@@ -160,8 +174,10 @@ export function RecipeDetailPage() {
                 type="button"
                 onClick={toggleFavorite}
                 aria-label={isFavorite ? t.recipe.removeFavorite : t.recipe.addFavorite}
-                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-colors ${
-                  isFavorite ? 'border-danger bg-danger/10 text-danger' : 'border-border text-text-secondary'
+                className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all active:scale-95 ${
+                  isFavorite
+                    ? 'border-brand-primary bg-brand-primary-light text-brand-primary'
+                    : 'border-border text-text-secondary hover:border-text-tertiary hover:text-text-primary'
                 }`}
               >
                 <Heart size={18} fill={isFavorite ? 'currentColor' : 'none'} />
@@ -175,8 +191,9 @@ export function RecipeDetailPage() {
               <span className="rounded-full bg-surface-secondary px-3 py-1 text-xs font-medium text-text-secondary">
                 {t.recipe.difficulty[recipe.difficulty]}
               </span>
-              <span className="rounded-full bg-surface-secondary px-3 py-1 text-xs font-medium text-text-secondary">
-                ⏱ {totalTime} {t.plan.minutes}
+              <span className="inline-flex items-center gap-1 rounded-full bg-surface-secondary px-3 py-1 text-xs font-medium text-text-secondary">
+                <Clock size={12} aria-hidden="true" />
+                {totalTime} {t.plan.minutes}
               </span>
             </div>
           </div>
@@ -189,7 +206,7 @@ export function RecipeDetailPage() {
             </div>
           )}
 
-          <div className="grid grid-cols-4 gap-2">
+          <div className="grid grid-cols-4 gap-3">
             {rings.map((ring) => (
               <NutritionRing key={ring.label} {...ring} />
             ))}

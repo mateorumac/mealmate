@@ -1,4 +1,4 @@
-import { Lock, RefreshCw, Unlock } from 'lucide-react';
+import { Flame, Lock, RefreshCw, Unlock } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { RecipeThumb } from '../recipe/RecipeThumb';
 import { useLocalized } from '../../hooks/useLocalized';
@@ -48,8 +48,9 @@ export function WeeklyPlanDesktop({ plan, recipesById, onSwap, onToggleLock }: W
                     <span className="line-clamp-2 text-xs font-medium text-text-primary">
                       {loc(recipe.name)}
                     </span>
-                    <span className="text-[11px] text-text-secondary">
-                      🔥 {Math.round(recipe.nutrition.calories)}
+                    <span className="flex items-center gap-0.5 text-[11px] text-text-secondary">
+                      <Flame size={11} className="shrink-0 text-orange-600" />
+                      {Math.round(recipe.nutrition.calories)}
                     </span>
                   </button>
 

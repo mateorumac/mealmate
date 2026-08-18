@@ -9,7 +9,19 @@ const OPTIONS: { locale: Locale; code: string; label: string }[] = [
   { locale: 'en', code: 'EN', label: 'English' },
 ];
 
-export function LanguageSwitcher() {
+interface LanguageSwitcherProps {
+  /** 'primary' (default) matches the brand green used for every other selected control in the
+   * app — chips, active nav, steppers. 'forest' opts into the deeper logo green reserved for
+   * surfaces where the wordmark itself sets the color bar, e.g. the welcome screen. */
+  tone?: 'primary' | 'forest';
+}
+
+const TONE_CLASSES: Record<NonNullable<LanguageSwitcherProps['tone']>, string> = {
+  primary: 'bg-brand-primary text-white',
+  forest: 'bg-brand-forest text-white',
+};
+
+export function LanguageSwitcher({ tone = 'primary' }: LanguageSwitcherProps) {
   const locale = useLanguageStore((state) => state.locale);
   const setLocale = useLanguageStore((state) => state.setLocale);
 
@@ -24,7 +36,7 @@ export function LanguageSwitcher() {
           aria-pressed={locale === option.locale}
           className={`flex h-7 items-center justify-center rounded-full px-3 text-xs font-bold tracking-wide transition-colors ${
             locale === option.locale
-              ? 'bg-brand-forest text-white'
+              ? TONE_CLASSES[tone]
               : 'text-text-secondary hover:text-text-primary'
           }`}
         >

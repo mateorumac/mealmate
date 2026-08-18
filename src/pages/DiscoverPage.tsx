@@ -1,6 +1,9 @@
+import { Clock, Compass, Heart, PartyPopper, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { RecipeThumb } from '../components/recipe/RecipeThumb';
+import { Button } from '../components/ui/Button';
+import { SectionLabel } from '../components/ui/SectionLabel';
 import { SwipeStack } from '../components/swipe/SwipeStack';
 import type { SwipeDirection } from '../components/swipe/SwipeCard';
 import { allRecipes } from '../data/allRecipes';
@@ -49,6 +52,15 @@ export function DiscoverPage() {
 
   const [tab, setTab] = useState<Tab>('discover');
   const [queue] = useState<Recipe[]>(() => buildDiscoverQueue(profile));
+  const [swipedCount, setSwipedCount] = useState(0);
+  const [pendingDirection, setPendingDirection] = useState<SwipeDirection | null>(null);
+
+  const hasCards = swipedCount < queue.length;
+
+  const requestSwipe = (direction: SwipeDirection) => {
+    if (pendingDirection || !hasCards) return;
+    setPendingDirection(direction);
+  };
 
   const handleDecision = (recipe: Recipe, direction: SwipeDirection) => {
     const liked = direction === 'like';
@@ -80,6 +92,7 @@ export function DiscoverPage() {
       cuisinePreferences,
       flavorPreferences,
     });
+    setSwipedCount((count) => count + 1);
   };
 
   const favoriteRecipes = useMemo(() => {
@@ -96,80 +109,171 @@ export function DiscoverPage() {
   const skippedTotal = swipedTotal - likedTotal;
 
   return (
-    <div className="flex min-h-svh flex-col">
-      <header className="sticky top-0 z-10 border-b border-border bg-surface px-4 py-3">
-        <div className="mx-auto flex w-full max-w-md gap-2">
-          <button
-            type="button"
-            onClick={() => setTab('discover')}
-            className={`flex-1 rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
-              tab === 'discover'
-                ? 'bg-brand-primary-light text-brand-primary'
-                : 'text-text-secondary hover:bg-surface-secondary'
-            }`}
-          >
-            {t.nav.discover}
-          </button>
-          <button
-            type="button"
-            onClick={() => setTab('favorites')}
-            className={`flex-1 rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
-              tab === 'favorites'
-                ? 'bg-brand-primary-light text-brand-primary'
-                : 'text-text-secondary hover:bg-surface-secondary'
-            }`}
-          >
-            {t.swipe.favorites}
-          </button>
+    // h-full (not min-h-svh): MobileLayout's <main> already reserves the bottom-nav's height via
+    // its own padding-bottom, so 100% of this flex parent's content box is exactly the visible
+    // area above the nav. Sizing to that instead of the full viewport is what lets the discover
+    // tab below fit its card and buttons without ever needing a scroll.
+    <div className="relative flex h-full flex-col overflow-hidden">
+      {/* Calms the app-wide decorative background (see base.css) behind this page's content —
+          the illustration is tuned for the welcome screen's near-empty canvas and reads as too
+          busy once the frosted header and card grid sit on top of it. */}
+      <div className="absolute inset-0 -z-10 bg-surface-secondary/75" />
+
+      <header className="shrink-0 rounded-b-[28px] bg-surface/85 pb-3 shadow-[0_16px_32px_-20px_rgba(15,23,42,0.35)] backdrop-blur-xl">
+        <div className="mx-auto w-full max-w-md px-4 pt-[max(0.75rem,env(safe-area-inset-top))]">
+          <div className="flex items-center justify-between gap-3">
+            <h1 className="font-cursive text-3xl text-text-primary">{t.nav.discover}</h1>
+
+            {tab === 'discover' && (
+              <div className="flex shrink-0 items-center gap-2 rounded-full bg-surface-secondary px-3 py-1.5 text-xs font-bold text-text-secondary">
+                <span className="inline-flex items-center gap-1" title={t.swipe.discoveredStats}>
+                  <Compass size={13} aria-hidden="true" />
+                  {swipedTotal}
+                </span>
+                <span className="h-3 w-px bg-border" aria-hidden="true" />
+                <span className="inline-flex items-center gap-1 text-brand-primary">
+                  <Heart size={13} fill="currentColor" aria-hidden="true" />
+                  {likedTotal}
+                </span>
+                <span className="inline-flex items-center gap-1 text-text-tertiary">
+                  <X size={13} aria-hidden="true" />
+                  {skippedTotal}
+                </span>
+              </div>
+            )}
+          </div>
+
+          <div className="mt-3 flex gap-1 rounded-full bg-surface-secondary p-1">
+            <button
+              type="button"
+              onClick={() => setTab('discover')}
+              className={`flex-1 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+                tab === 'discover'
+                  ? 'bg-surface text-brand-primary shadow-sm'
+                  : 'text-text-secondary hover:text-text-primary'
+              }`}
+            >
+              {t.nav.discover}
+            </button>
+            <button
+              type="button"
+              onClick={() => setTab('favorites')}
+              className={`flex-1 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+                tab === 'favorites'
+                  ? 'bg-surface text-brand-primary shadow-sm'
+                  : 'text-text-secondary hover:text-text-primary'
+              }`}
+            >
+              {t.swipe.favorites}
+            </button>
+          </div>
         </div>
       </header>
 
       {tab === 'discover' ? (
-        <div className="mx-auto mt-auto flex w-full max-w-md flex-col items-center gap-6 px-6 pb-6 pt-8">
-          {queue.length === 0 ? (
-            <div className="flex flex-col items-center gap-3 py-16 text-center">
-              <span className="text-4xl">🎉</span>
-              <p className="text-base font-semibold text-text-primary">{t.swipe.allDiscovered}</p>
-            </div>
-          ) : (
-            <SwipeStack recipes={queue} onDecision={handleDecision} />
-          )}
+        <div className="mx-auto flex w-full max-w-md flex-1 min-h-0 flex-col items-center px-4 pt-4">
+          <div className="w-full min-h-0 max-w-sm flex-1">
+            <SwipeStack
+              recipes={queue}
+              onDecision={handleDecision}
+              pendingDirection={pendingDirection}
+              onSwipeConsumed={() => setPendingDirection(null)}
+              emptyState={
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 rounded-[28px] border-2 border-dashed border-border px-8 text-center">
+                  <span className="flex h-16 w-16 items-center justify-center rounded-full bg-brand-primary-light text-brand-primary">
+                    <PartyPopper size={30} strokeWidth={2} aria-hidden="true" />
+                  </span>
+                  <p className="text-base font-semibold text-text-primary">{t.swipe.allDiscovered}</p>
+                </div>
+              }
+            />
+          </div>
 
-          <p className="text-center text-sm text-text-secondary">
-            {t.swipe.discoveredStats}: {swipedTotal} · 👍 {likedTotal} {t.swipe.liked} · 👎{' '}
-            {skippedTotal} {t.swipe.skipped}
-          </p>
+          {/* pb-8 (2rem) is a hard cap, not a default gap: the card area above is flex-1 and
+              absorbs whatever room is left, so this row always lands the same fixed distance
+              above the bottom nav no matter the viewport height or how many recipes are queued. */}
+          <div className="mt-6 flex shrink-0 items-center gap-7 pb-8">
+            <button
+              type="button"
+              onClick={() => requestSwipe('dislike')}
+              disabled={!hasCards || pendingDirection !== null}
+              aria-label={t.swipe.nope}
+              className="flex h-16 w-16 items-center justify-center rounded-full border border-border bg-surface text-text-secondary shadow-[0_10px_24px_-10px_rgba(15,23,42,0.35)] transition-transform hover:scale-105 hover:text-danger active:scale-95 disabled:pointer-events-none disabled:opacity-40"
+            >
+              <X size={28} strokeWidth={2.25} />
+            </button>
+            <button
+              type="button"
+              onClick={() => requestSwipe('like')}
+              disabled={!hasCards || pendingDirection !== null}
+              aria-label={t.swipe.yum}
+              className="flex h-16 w-16 items-center justify-center rounded-full bg-brand-primary text-white shadow-[0_14px_28px_-10px_rgba(45,159,111,0.6)] transition-transform hover:scale-105 active:scale-95 disabled:pointer-events-none disabled:opacity-40"
+            >
+              <Heart size={26} strokeWidth={2} fill="currentColor" />
+            </button>
+          </div>
         </div>
       ) : (
-        <div className="mt-auto px-4 pb-6 pt-6">
+        <div className="mx-auto flex w-full max-w-md flex-1 min-h-0 flex-col gap-3 overflow-y-auto px-4 pb-6 pt-6">
           {favoriteRecipes.length === 0 ? (
-            <div className="flex flex-col items-center gap-3 py-16 text-center">
-              <span className="text-4xl">💔</span>
+            <div className="flex flex-col items-center gap-3 rounded-[28px] border-2 border-dashed border-border px-8 py-16 text-center">
+              <span className="text-5xl" aria-hidden="true">
+                💔
+              </span>
               <p className="text-sm text-text-secondary">{t.swipe.noFavorites}</p>
+              <Button size="sm" onClick={() => setTab('discover')} className="mt-1">
+                {t.nav.discover}
+              </Button>
             </div>
           ) : (
-            <div className="grid grid-cols-2 gap-3">
-              {favoriteRecipes.map((recipe) => (
-                <button
-                  key={recipe.id}
-                  type="button"
-                  onClick={() => navigate(`/recipe/${recipe.id}`, { state: { backgroundLocation: location } })}
-                  className="flex flex-col items-start gap-2 rounded-2xl bg-surface p-3 text-left shadow-sm transition-shadow hover:shadow-md"
-                >
-                  <RecipeThumb
-                    recipe={recipe}
-                    emojiSize="text-3xl"
-                    className="aspect-square w-full rounded-xl"
-                  />
-                  <span className="line-clamp-2 text-sm font-semibold text-text-primary">
-                    {loc(recipe.name)}
-                  </span>
-                  <span className="rounded-full bg-surface-secondary px-2.5 py-1 text-xs font-medium text-text-secondary">
-                    {cuisineLabel(recipe.cuisine, locale)}
-                  </span>
-                </button>
-              ))}
-            </div>
+            <>
+              <SectionLabel>
+                {t.swipe.favorites} ({favoriteRecipes.length})
+              </SectionLabel>
+              <div className="grid grid-cols-2 gap-3">
+                {favoriteRecipes.map((recipe) => {
+                  const totalTime = recipe.prepTime + recipe.cookTime;
+                  return (
+                    <button
+                      key={recipe.id}
+                      type="button"
+                      onClick={() =>
+                        navigate(`/recipe/${recipe.id}`, { state: { backgroundLocation: location } })
+                      }
+                      className="group flex flex-col gap-2.5 rounded-2xl bg-surface p-3 text-left shadow-sm ring-1 ring-black/[0.03] transition-all hover:-translate-y-0.5 hover:shadow-lg"
+                    >
+                      <div className="relative">
+                        <RecipeThumb
+                          recipe={recipe}
+                          emojiSize="text-3xl"
+                          className="aspect-square w-full rounded-xl transition-transform duration-300 group-hover:scale-[1.03]"
+                        />
+                        {/* Cuisine moves onto the photo (same badge SwipeCard uses) so the text
+                            block below only ever holds one line of meta — that's what keeps every
+                            card in the grid the same height regardless of name or cuisine length. */}
+                        <span className="absolute bottom-2 left-2 max-w-[65%] truncate rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-text-primary shadow-sm backdrop-blur-sm">
+                          {cuisineLabel(recipe.cuisine, locale)}
+                        </span>
+                        <span className="absolute right-2 top-2 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/90 text-brand-primary shadow-sm backdrop-blur-sm">
+                          <Heart size={14} fill="currentColor" aria-hidden="true" />
+                        </span>
+                      </div>
+                      <div className="flex flex-col gap-1.5">
+                        {/* min-h reserves 2 lines up front, so a short one-line title doesn't
+                            leave its card shorter than a neighbor with a two-line title. */}
+                        <span className="line-clamp-2 min-h-[2.5rem] text-sm font-semibold leading-snug text-text-primary">
+                          {loc(recipe.name)}
+                        </span>
+                        <span className="inline-flex w-fit items-center gap-1 rounded-full bg-surface-secondary px-2 py-0.5 text-[11px] font-medium text-text-secondary">
+                          <Clock size={11} aria-hidden="true" />
+                          {totalTime} {t.plan.minutes}
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            </>
           )}
         </div>
       )}

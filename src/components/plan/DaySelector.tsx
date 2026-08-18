@@ -14,14 +14,10 @@ export function DaySelector({ dates, selected, onSelect }: DaySelectorProps) {
   const today = format(new Date(), 'yyyy-MM-dd');
 
   return (
-    <div
-      className="flex gap-2 overflow-x-auto px-4 pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-      style={{
-        maskImage: 'linear-gradient(to right, transparent, black 20px, black calc(100% - 20px), transparent)',
-        WebkitMaskImage:
-          'linear-gradient(to right, transparent, black 20px, black calc(100% - 20px), transparent)',
-      }}
-    >
+    // grid-cols-7 (not a scrolling flex row): 7 equal-width columns always fill exactly the
+    // header's width, so every day is on-screen at once instead of the last one or two needing
+    // a horizontal scroll to reach.
+    <div className="grid grid-cols-7 gap-1 px-4 pb-1">
       {dates.map((date) => {
         const dateObj = new Date(date);
         const isToday = date === today;
@@ -32,14 +28,14 @@ export function DaySelector({ dates, selected, onSelect }: DaySelectorProps) {
             key={date}
             type="button"
             onClick={() => onSelect(date)}
-            className={`relative flex shrink-0 flex-col items-center gap-1 rounded-2xl px-3.5 py-2.5 transition-all ${
+            className={`relative flex flex-col items-center gap-1 rounded-2xl py-2.5 transition-all ${
               isSelected
                 ? 'bg-brand-primary shadow-md shadow-brand-primary/25'
                 : 'hover:bg-surface-secondary'
             }`}
           >
             <span
-              className={`text-[11px] font-semibold uppercase tracking-wide ${
+              className={`text-[10px] font-semibold uppercase tracking-wide ${
                 isSelected ? 'text-white/75' : 'text-text-tertiary'
               }`}
             >

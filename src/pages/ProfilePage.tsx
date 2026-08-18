@@ -1,5 +1,17 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronDown, Download, Pencil, Plus, Trash2 } from 'lucide-react';
+import {
+  CalendarRange,
+  Clock,
+  Download,
+  Globe2,
+  Pencil,
+  Plus,
+  RotateCcw,
+  Trash2,
+  Users,
+  UtensilsCrossed,
+} from 'lucide-react';
+import type { ReactNode } from 'react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
@@ -20,6 +32,7 @@ import { Chip } from '../components/ui/Chip';
 import { LanguageSwitcher } from '../components/ui/LanguageSwitcher';
 import { Modal } from '../components/ui/Modal';
 import { NumberStepper } from '../components/ui/NumberStepper';
+import { SectionLabel } from '../components/ui/SectionLabel';
 import { recipesById } from '../data/allRecipes';
 import { useLocalized } from '../hooks/useLocalized';
 import { useTranslation } from '../hooks/useTranslation';
@@ -63,6 +76,30 @@ function profileToOnboardingData(profile: Profile): OnboardingData {
     numberOfPeople: 2,
     mealsPerDay: 3,
   };
+}
+
+/** A settings row: leading icon badge, label, and a trailing control — the shared vocabulary
+ * for every preference/action row on this page so scanning one section teaches the rest. */
+function SettingsRow({
+  icon,
+  label,
+  children,
+}: {
+  icon: ReactNode;
+  label: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="flex items-center justify-between gap-4">
+      <div className="flex min-w-0 items-center gap-3">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-surface-secondary text-text-secondary">
+          {icon}
+        </span>
+        <span className="truncate text-sm font-medium text-text-primary">{label}</span>
+      </div>
+      {children}
+    </div>
+  );
 }
 
 /** Downloads all persisted MealMate localStorage data as a single JSON backup file. */
@@ -177,254 +214,260 @@ export function ProfilePage() {
     .sort((a, b) => b.date.localeCompare(a.date));
 
   return (
-    <div className="flex min-h-svh flex-col gap-8 px-4 py-6">
-      {/* Profiles */}
-      <section className="mx-auto flex w-full max-w-md flex-col gap-3">
-        <h1 className="text-lg font-bold text-text-primary">{t.profile.editProfile}</h1>
+    <div className="relative flex min-h-svh flex-col pb-10">
+      {/* Calms the app-wide decorative background (see base.css) behind this page's content —
+          the illustration is tuned for the welcome screen's near-empty canvas and reads as too
+          busy once dense settings cards sit on top of it. */}
+      <div className="absolute inset-0 -z-10 bg-surface-secondary/75" />
 
-        {account.profiles.map((profile) => {
-          const isActive = profile.id === account.activeProfileId;
-          const isEditing = editingId === profile.id;
+      <header className="sticky top-0 z-10 rounded-b-[28px] bg-surface/85 pb-4 shadow-[0_16px_32px_-20px_rgba(15,23,42,0.35)] backdrop-blur-xl">
+        <div className="px-4 pt-[max(0.75rem,env(safe-area-inset-top))]">
+          <h1 className="font-cursive text-3xl text-text-primary">{t.nav.profile}</h1>
+        </div>
+      </header>
 
-          return (
-            <div
-              key={profile.id}
-              className={`rounded-2xl border-2 bg-surface p-4 shadow-sm transition-colors ${
-                isActive ? 'border-brand-primary' : 'border-transparent'
-              }`}
-            >
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setActiveProfile(profile.id)}
-                  className="flex flex-1 items-center gap-3 text-left"
-                >
-                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-primary-light text-2xl">
-                    {profile.avatar}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-semibold text-text-primary">
-                      {profile.name.trim() || t.profile.noProfileName}
-                    </p>
-                    <p className="text-xs text-text-secondary">{t.dietOptions[profile.dietaryPreference]}</p>
-                    {(profile.allergies.length > 0 || profile.healthConditions.length > 0) && (
-                      <div className="mt-1 flex flex-wrap gap-1">
-                        {profile.allergies.length > 0 && (
-                          <span className="rounded-full bg-surface-secondary px-2 py-0.5 text-[11px] font-medium text-text-secondary">
-                            ⚠️ {profile.allergies.length} {t.profile.allergiesCount}
-                          </span>
-                        )}
-                        {profile.healthConditions.map((condition) => (
-                          <span
-                            key={condition}
-                            className="rounded-full bg-brand-secondary-light px-2 py-0.5 text-[11px] font-medium text-brand-secondary"
-                          >
-                            {t.conditionLabels[CONDITION_LABEL_KEY[condition]]}
-                          </span>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                </button>
+      <div className="mx-auto flex w-full max-w-md flex-col gap-8 px-4 pt-6">
+        {/* Profiles */}
+        <section className="flex flex-col gap-3">
+          <SectionLabel>{t.profile.profilesSection}</SectionLabel>
 
-                <button
-                  type="button"
-                  onClick={() => (isEditing ? cancelEdit() : startEdit(profile))}
-                  aria-label={t.profile.edit}
-                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors ${
-                    isEditing ? 'bg-brand-primary-light text-brand-primary' : 'text-text-secondary hover:bg-surface-secondary'
-                  }`}
-                >
-                  <Pencil size={18} />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setDeleteTarget(profile)}
-                  aria-label={t.profile.deleteProfile}
-                  disabled={account.profiles.length <= 1}
-                  className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-danger transition-colors hover:bg-danger/10 disabled:cursor-not-allowed disabled:opacity-30"
-                >
-                  <Trash2 size={18} />
-                </button>
-              </div>
+          {account.profiles.map((profile) => {
+            const isActive = profile.id === account.activeProfileId;
+            const isEditing = editingId === profile.id;
 
-              <AnimatePresence>
-                {isEditing && editData && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: 'auto', opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    transition={{ duration: 0.2 }}
-                    className="overflow-hidden"
+            return (
+              <div
+                key={profile.id}
+                className={`rounded-2xl border-2 p-4 shadow-sm transition-colors ${
+                  isActive ? 'border-brand-primary bg-brand-primary-light/40' : 'border-transparent bg-surface'
+                }`}
+              >
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setActiveProfile(profile.id)}
+                    className="flex flex-1 items-center gap-3 text-left"
                   >
-                    <div className="mt-4 flex flex-col gap-6 border-t border-border pt-4">
-                      <StepName data={editData} update={updateEditData} />
-                      <StepDiet data={editData} update={updateEditData} />
-                      <StepAllergies data={editData} update={updateEditData} />
-                      <StepHealth data={editData} update={updateEditData} />
-                      <StepPickiness data={editData} update={updateEditData} />
-                      {needsDislikedIngredientsStep(editData) && (
-                        <StepDislikedIngredients data={editData} update={updateEditData} />
+                    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-brand-primary-light text-2xl shadow-sm ring-2 ring-white/70">
+                      {profile.avatar}
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-semibold text-text-primary">
+                        {profile.name.trim() || t.profile.noProfileName}
+                      </p>
+                      <p className="text-xs text-text-secondary">{t.dietOptions[profile.dietaryPreference]}</p>
+                      {(profile.allergies.length > 0 || profile.healthConditions.length > 0) && (
+                        <div className="mt-1.5 flex flex-wrap gap-1">
+                          {profile.allergies.length > 0 && (
+                            <span className="rounded-full bg-surface-secondary px-2 py-0.5 text-[11px] font-medium text-text-secondary">
+                              ⚠️ {profile.allergies.length} {t.profile.allergiesCount}
+                            </span>
+                          )}
+                          {profile.healthConditions.map((condition) => (
+                            <span
+                              key={condition}
+                              className="rounded-full bg-brand-secondary-light px-2 py-0.5 text-[11px] font-medium text-brand-secondary"
+                            >
+                              {t.conditionLabels[CONDITION_LABEL_KEY[condition]]}
+                            </span>
+                          ))}
+                        </div>
                       )}
-                      <StepGoal data={editData} update={updateEditData} />
-                      <StepBiometrics data={editData} update={updateEditData} />
-                      <div className="flex gap-3">
-                        <Button
-                          variant="secondary"
-                          className="flex-1 bg-surface! shadow-sm"
-                          onClick={cancelEdit}
-                        >
-                          {t.common.cancel}
-                        </Button>
-                        <Button className="flex-1" onClick={saveEdit}>
-                          {t.common.save}
-                        </Button>
-                      </div>
                     </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-          );
-        })}
+                  </button>
 
-        <Button
-          variant="secondary"
-          fullWidth
-          className="bg-surface! shadow-sm"
-          onClick={() => navigate('/onboarding', { state: { returnTo: 'profile' } })}
-        >
-          <Plus size={18} />
-          {t.profile.addProfile}
-        </Button>
-      </section>
+                  <button
+                    type="button"
+                    onClick={() => (isEditing ? cancelEdit() : startEdit(profile))}
+                    aria-label={t.profile.edit}
+                    aria-pressed={isEditing}
+                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors ${
+                      isEditing ? 'bg-brand-primary-light text-brand-primary' : 'text-text-secondary hover:bg-surface-secondary'
+                    }`}
+                  >
+                    <Pencil size={18} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setDeleteTarget(profile)}
+                    aria-label={t.profile.deleteProfile}
+                    disabled={account.profiles.length <= 1}
+                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-danger transition-colors hover:bg-danger/10 disabled:cursor-not-allowed disabled:opacity-30"
+                  >
+                    <Trash2 size={18} />
+                  </button>
+                </div>
 
-      {/* Settings */}
-      <section className="mx-auto flex w-full max-w-md flex-col gap-3">
-        <h2 className="text-sm font-bold uppercase tracking-wide text-text-tertiary">
-          {t.nav.profile}
-        </h2>
+                <AnimatePresence>
+                  {isEditing && editData && (
+                    <motion.div
+                      initial={{ height: 0, opacity: 0 }}
+                      animate={{ height: 'auto', opacity: 1 }}
+                      exit={{ height: 0, opacity: 0 }}
+                      transition={{ duration: 0.2 }}
+                      className="overflow-hidden"
+                    >
+                      <div className="mt-4 flex flex-col gap-6 border-t border-border pt-4">
+                        <StepName data={editData} update={updateEditData} />
+                        <StepDiet data={editData} update={updateEditData} />
+                        <StepAllergies data={editData} update={updateEditData} />
+                        <StepHealth data={editData} update={updateEditData} />
+                        <StepPickiness data={editData} update={updateEditData} />
+                        {needsDislikedIngredientsStep(editData) && (
+                          <StepDislikedIngredients data={editData} update={updateEditData} />
+                        )}
+                        <StepGoal data={editData} update={updateEditData} />
+                        <StepBiometrics data={editData} update={updateEditData} />
+                        <div className="flex gap-3">
+                          <Button
+                            variant="secondary"
+                            className="flex-1 bg-surface! shadow-sm"
+                            onClick={cancelEdit}
+                          >
+                            {t.common.cancel}
+                          </Button>
+                          <Button className="flex-1" onClick={saveEdit}>
+                            {t.common.save}
+                          </Button>
+                        </div>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            );
+          })}
 
-        <Card>
-          <NumberStepper
-            label={t.profile.numberOfPeople}
-            value={account.settings.numberOfPeople}
-            onChange={(numberOfPeople) => updateSettings({ numberOfPeople })}
-            min={1}
-            max={8}
-          />
-        </Card>
+          <Button
+            variant="secondary"
+            fullWidth
+            className="bg-surface! shadow-sm"
+            onClick={() => navigate('/onboarding', { state: { returnTo: 'profile' } })}
+          >
+            <Plus size={18} />
+            {t.profile.addProfile}
+          </Button>
+        </section>
 
-        <Card>
-          <div className="flex items-center justify-between gap-4">
-            <span className="text-sm font-medium text-text-primary">{t.profile.mealsPerDay}</span>
-            <div className="flex gap-2">
-              {[2, 3, 4].map((count) => (
+        {/* Preferences */}
+        <section className="flex flex-col gap-3">
+          <SectionLabel>{t.profile.preferencesSection}</SectionLabel>
+
+          <Card>
+            <SettingsRow icon={<Users size={16} />} label={t.profile.numberOfPeople}>
+              <NumberStepper
+                value={account.settings.numberOfPeople}
+                onChange={(numberOfPeople) => updateSettings({ numberOfPeople })}
+                min={1}
+                max={8}
+              />
+            </SettingsRow>
+          </Card>
+
+          <Card>
+            <SettingsRow icon={<UtensilsCrossed size={16} />} label={t.profile.mealsPerDay}>
+              <div className="flex shrink-0 gap-2">
+                {[2, 3, 4].map((count) => (
+                  <Chip
+                    key={count}
+                    label={String(count)}
+                    selected={account.settings.mealsPerDay === count}
+                    onClick={() => updateSettings({ mealsPerDay: count })}
+                  />
+                ))}
+              </div>
+            </SettingsRow>
+          </Card>
+
+          <Card>
+            <SettingsRow icon={<CalendarRange size={16} />} label={t.profile.startDay}>
+              <div className="flex shrink-0 gap-2">
                 <Chip
-                  key={count}
-                  label={String(count)}
-                  selected={account.settings.mealsPerDay === count}
-                  onClick={() => updateSettings({ mealsPerDay: count })}
+                  label={t.days.short.mon}
+                  selected={account.settings.planStartDay === 0}
+                  onClick={() => updateSettings({ planStartDay: 0 })}
                 />
-              ))}
-            </div>
-          </div>
-        </Card>
+                <Chip
+                  label={t.days.short.sun}
+                  selected={account.settings.planStartDay === 6}
+                  onClick={() => updateSettings({ planStartDay: 6 })}
+                />
+              </div>
+            </SettingsRow>
+          </Card>
 
-        <Card>
-          <div className="flex items-center justify-between gap-4">
-            <span className="text-sm font-medium text-text-primary">{t.profile.startDay}</span>
-            <div className="flex gap-2">
-              <Chip
-                label={t.profile.monday}
-                selected={account.settings.planStartDay === 0}
-                onClick={() => updateSettings({ planStartDay: 0 })}
-              />
-              <Chip
-                label={t.profile.sunday}
-                selected={account.settings.planStartDay === 6}
-                onClick={() => updateSettings({ planStartDay: 6 })}
-              />
-            </div>
-          </div>
-        </Card>
+          <Card>
+            <SettingsRow icon={<Globe2 size={16} />} label={t.profile.languageLabel}>
+              <LanguageSwitcher />
+            </SettingsRow>
+          </Card>
+        </section>
 
-        <Card>
-          <div className="flex items-center justify-between gap-4">
-            <span className="text-sm font-medium text-text-primary">{t.profile.languageLabel}</span>
-            <LanguageSwitcher />
-          </div>
-        </Card>
-      </section>
+        {/* Activity & data */}
+        <section className="flex flex-col gap-3">
+          <SectionLabel>{t.profile.activitySection}</SectionLabel>
 
-      {/* Actions */}
-      <section className="mx-auto flex w-full max-w-md flex-col gap-3">
-        <Card>
           <button
             type="button"
-            onClick={() => setHistoryOpen((open) => !open)}
-            className="flex w-full items-center justify-between"
+            onClick={() => setHistoryOpen(true)}
+            className="flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-border bg-surface px-4 text-base font-semibold text-text-primary shadow-sm transition-colors hover:bg-surface-secondary"
           >
-            <span className="text-sm font-medium text-text-primary">{t.profile.mealHistory}</span>
-            <ChevronDown
-              size={18}
-              className={`text-text-tertiary transition-transform ${historyOpen ? 'rotate-180' : ''}`}
-            />
+            <Clock size={16} />
+            {t.profile.mealHistory}
           </button>
-          <AnimatePresence>
-            {historyOpen && (
-              <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: 'auto', opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.2 }}
-                className="overflow-hidden"
-              >
-                <div className="mt-3 flex flex-col gap-2 border-t border-border pt-3">
-                  {recentHistory.length === 0 ? (
-                    <p className="py-2 text-center text-sm text-text-secondary">{t.profile.noHistory}</p>
-                  ) : (
-                    recentHistory.map((entry) => {
-                      const recipe = recipesById.get(entry.recipeId);
-                      return (
-                        <div key={entry.id} className="flex items-center justify-between text-sm">
-                          <span className="text-text-secondary">{formatDate(entry.date, locale)}</span>
-                          <span className="truncate text-text-primary">
-                            {recipe ? loc(recipe.name) : entry.recipeId}
-                          </span>
-                        </div>
-                      );
-                    })
-                  )}
+
+          <Button
+            variant="secondary"
+            fullWidth
+            className="bg-surface! shadow-sm"
+            onClick={() => setRedoConfirmOpen(true)}
+          >
+            <RotateCcw size={16} />
+            {t.profile.redoSwipe}
+          </Button>
+
+          <Button
+            variant="secondary"
+            fullWidth
+            className="bg-surface! shadow-sm"
+            onClick={exportBackup}
+          >
+            <Download size={16} />
+            {t.profile.exportData}
+          </Button>
+        </section>
+
+        {/* Danger zone */}
+        <section className="flex flex-col gap-3">
+          <SectionLabel>{t.profile.dangerZone}</SectionLabel>
+          <Button variant="danger" fullWidth onClick={() => setClearConfirmOpen(true)}>
+            <Trash2 size={16} />
+            {t.profile.clearData}
+          </Button>
+        </section>
+      </div>
+
+      <Modal isOpen={historyOpen} onClose={() => setHistoryOpen(false)} title={t.profile.mealHistory}>
+        {recentHistory.length === 0 ? (
+          <p className="py-4 text-center text-sm text-text-secondary">{t.profile.noHistory}</p>
+        ) : (
+          <div className="-mx-1 flex max-h-[60vh] flex-col divide-y divide-border overflow-y-auto px-1">
+            {recentHistory.map((entry) => {
+              const recipe = recipesById.get(entry.recipeId);
+              return (
+                <div key={entry.id} className="flex items-start justify-between gap-3 py-3 first:pt-0">
+                  <span className="text-sm font-medium text-text-primary">
+                    {recipe ? loc(recipe.name) : entry.recipeId}
+                  </span>
+                  <span className="shrink-0 whitespace-nowrap text-xs text-text-secondary">
+                    {formatDate(entry.date, locale)}
+                  </span>
                 </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </Card>
-
-        <Button
-          variant="secondary"
-          fullWidth
-          className="bg-surface! shadow-sm"
-          onClick={() => setRedoConfirmOpen(true)}
-        >
-          {t.profile.redoSwipe}
-        </Button>
-
-        <Button
-          variant="secondary"
-          fullWidth
-          className="bg-surface! shadow-sm"
-          onClick={exportBackup}
-        >
-          <Download size={16} />
-          {t.profile.exportData}
-        </Button>
-
-        <Button variant="danger" fullWidth onClick={() => setClearConfirmOpen(true)}>
-          {t.profile.clearData}
-        </Button>
-      </section>
+              );
+            })}
+          </div>
+        )}
+      </Modal>
 
       <Modal
         isOpen={deleteTarget !== null}

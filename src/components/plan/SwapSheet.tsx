@@ -1,3 +1,4 @@
+import { Clock, Flame } from 'lucide-react';
 import { useMemo } from 'react';
 import { BottomSheet } from '../ui/BottomSheet';
 import { allRecipes, recipesById } from '../../data/allRecipes';
@@ -106,9 +107,16 @@ export function SwapSheet({ isOpen, onClose, plan, meal, dayDate }: SwapSheetPro
               </div>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-semibold text-text-primary">{loc(recipe.name)}</p>
-                <p className="text-xs text-text-secondary">
-                  ⏱ {recipe.prepTime + recipe.cookTime} {t.plan.minutes} · 🔥{' '}
-                  {Math.round(recipe.nutrition.calories)} {t.plan.calories}
+                <p className="flex items-center gap-1 text-xs text-text-secondary">
+                  <Clock size={12} className="shrink-0 text-sky-500" />
+                  <span>
+                    {recipe.prepTime + recipe.cookTime} {t.plan.minutes}
+                  </span>
+                  <span className="text-text-tertiary">·</span>
+                  <Flame size={12} className="shrink-0 text-orange-600" />
+                  <span>
+                    {Math.round(recipe.nutrition.calories)} {t.plan.calories}
+                  </span>
                 </p>
               </div>
             </button>

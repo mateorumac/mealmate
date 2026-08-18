@@ -147,6 +147,10 @@ export interface Translations {
     carbs: string;
     fat: string;
     calories: string;
+    of: string;
+    kcalGoal: string;
+    remaining: string;
+    overGoal: string;
     minutes: string;
     prepTime: string;
     cookTime: string;
@@ -176,6 +180,7 @@ export interface Translations {
     shareSuccess: string;
     bought: string;
     items: string;
+    clearChecked: string;
     noPlan: string;
     noPlanCta: string;
     categories: {
@@ -213,6 +218,10 @@ export interface Translations {
     edit: string;
     allergiesCount: string;
     noProfileName: string;
+    profilesSection: string;
+    preferencesSection: string;
+    activitySection: string;
+    dangerZone: string;
   };
   common: {
     save: string;
@@ -418,11 +427,15 @@ export const translations: Record<'hr' | 'en', Translations> = {
         'Ovo će zamijeniti sve nezaključane obroke novim prijedlozima.',
       cancel: 'Odustani',
       confirm: 'Potvrdi',
-      dailyTotal: 'Dnevni ukupno',
+      dailyTotal: 'Dnevni unos',
       protein: 'Proteini',
       carbs: 'Ugljikohidrati',
       fat: 'Masti',
       calories: 'Kalorije',
+      of: 'od',
+      kcalGoal: 'kcal cilja',
+      remaining: 'preostaje',
+      overGoal: 'iznad cilja',
       minutes: 'min',
       prepTime: 'Priprema',
       cookTime: 'Kuhanje',
@@ -452,6 +465,7 @@ export const translations: Record<'hr' | 'en', Translations> = {
       shareSuccess: 'Popis kopiran',
       bought: 'Kupljeno',
       items: 'stavki',
+      clearChecked: 'Poništi',
       noPlan: 'Prvo generiraj tjedni plan da bismo napravili popis za kupovinu.',
       noPlanCta: 'Generiraj plan',
       categories: {
@@ -489,6 +503,10 @@ export const translations: Record<'hr' | 'en', Translations> = {
       edit: 'Uredi',
       allergiesCount: 'alergija',
       noProfileName: 'Bez imena',
+      profilesSection: 'Profili',
+      preferencesSection: 'Postavke',
+      activitySection: 'Aktivnost i podaci',
+      dangerZone: 'Opasna zona',
     },
     common: {
       save: 'Spremi',
@@ -694,6 +712,10 @@ export const translations: Record<'hr' | 'en', Translations> = {
       carbs: 'Carbs',
       fat: 'Fat',
       calories: 'Calories',
+      of: 'of',
+      kcalGoal: 'kcal goal',
+      remaining: 'remaining',
+      overGoal: 'over goal',
       minutes: 'min',
       prepTime: 'Prep Time',
       cookTime: 'Cook Time',
@@ -723,6 +745,7 @@ export const translations: Record<'hr' | 'en', Translations> = {
       shareSuccess: 'List copied',
       bought: 'Bought',
       items: 'items',
+      clearChecked: 'Clear',
       noPlan: 'Generate a weekly plan first so we can build your grocery list.',
       noPlanCta: 'Generate Plan',
       categories: {
@@ -760,6 +783,10 @@ export const translations: Record<'hr' | 'en', Translations> = {
       edit: 'Edit',
       allergiesCount: 'allergies',
       noProfileName: 'Unnamed',
+      profilesSection: 'Profiles',
+      preferencesSection: 'Preferences',
+      activitySection: 'Activity & Data',
+      dangerZone: 'Danger Zone',
     },
     common: {
       save: 'Save',
