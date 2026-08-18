@@ -137,7 +137,7 @@ export function DiscoverPage() {
       <header className="shrink-0 rounded-b-[28px] bg-surface/85 pb-3 shadow-[0_16px_32px_-20px_rgba(15,23,42,0.35)] backdrop-blur-xl">
         <div className="mx-auto w-full max-w-md px-4 pt-[max(0.75rem,env(safe-area-inset-top))]">
           <div className="flex items-center justify-between gap-3">
-            <h1 className="font-cursive text-3xl text-text-primary">{t.nav.discover}</h1>
+            <h1 className="font-cursive text-3xl text-text-primary">{t.swipe.discoverTitle}</h1>
 
             {tab === 'discover' && (
               <div className="flex shrink-0 items-center gap-2 rounded-full bg-surface-secondary px-3 py-1.5 text-xs font-bold text-text-secondary">
