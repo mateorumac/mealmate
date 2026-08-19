@@ -96,6 +96,7 @@ export const ingredientDictionary: Record<string, string> = {
   'sweet potato': 'batat',
   'sweet potatoes': 'batati',
   broccoli: 'brokula',
+  broccolini: 'brokulini',
   cauliflower: 'cvjetača',
   cabbage: 'kupus',
   'red cabbage': 'crveni kupus',
@@ -121,7 +122,13 @@ export const ingredientDictionary: Record<string, string> = {
   beet: 'cikla',
   beets: 'cikla',
   radish: 'rotkvica',
+  // "horseradish" contains "radish" as a substring but is a completely different plant/product
+  // (a pungent condiment root, not the crunchy salad vegetable) — needs its own entry.
+  horseradish: 'hren',
+  'creamed horseradish': 'hren',
   corn: 'kukuruz',
+  // Pepitas (pumpkin seeds) would otherwise match "pitas" (pita bread) as a substring.
+  pepitas: 'sjemenke bundeve',
   peas: 'grašak',
   'green beans': 'mahune',
   asparagus: 'šparoge',
@@ -143,6 +150,9 @@ export const ingredientDictionary: Record<string, string> = {
   lemon: 'limun',
   'lemon juice': 'limunov sok',
   'lemon zest': 'korica limuna',
+  // Lemongrass is a completely different plant (a fragrant grass, not a citrus fruit) — needs
+  // its own entry so it doesn't fall through to "lemon" just because of the shared name.
+  lemongrass: 'limunska trava',
   lime: 'limeta',
   'lime juice': 'sok limete',
   orange: 'naranča',
@@ -161,6 +171,12 @@ export const ingredientDictionary: Record<string, string> = {
   'mixed berries': 'mješano bobičasto voće',
   grape: 'grožđe',
   grapes: 'grožđe',
+  // Explicit entries so these don't fall through to a totally different fruit just because
+  // their name contains "grape"/"mango"/"raisins" as a substring.
+  grapefruit: 'grejp',
+  'ruby grapefruit': 'grejp',
+  mangosteen: 'mangostin',
+  craisins: 'sušene brusnice',
   pear: 'kruška',
   peach: 'breskva',
   plum: 'šljiva',
@@ -193,6 +209,13 @@ export const ingredientDictionary: Record<string, string> = {
   'all-purpose flour': 'glatko brašno',
   'almond flour': 'bademovo brašno',
   'gluten-free flour': 'brašno bez glutena',
+  // "buckwheat flour" contains "wheat flour" as a substring (buck-WHEAT FLOUR), which would
+  // otherwise wrongly label a gluten-free flour as wheat flour — a meaningful mistake for anyone
+  // avoiding wheat/gluten, not just a cosmetic one.
+  buckwheat: 'heljda',
+  'buckwheat flour': 'heljdino brašno',
+  // Same substring trap: "cornflour" (British English for cornstarch) contains "flour".
+  cornflour: 'kukuruzni škrob',
   oats: 'zobene pahuljice',
   'rolled oats': 'zobene pahuljice',
   quinoa: 'kvinoja',
@@ -221,6 +244,9 @@ export const ingredientDictionary: Record<string, string> = {
   feta: 'feta sir',
   ricotta: 'ricotta',
   'cream cheese': 'krem sir',
+  // Explicit entry so "creamy gorgonzola" resolves to the cheese, not "cream" — "gorgonzola" (10
+  // letters) would already outrank "cream" (5) by length once it exists as its own key.
+  gorgonzola: 'gorgonzola',
   yogurt: 'jogurt',
   'greek yogurt': 'grčki jogurt',
   buttermilk: 'mlaćenica',
@@ -228,9 +254,17 @@ export const ingredientDictionary: Record<string, string> = {
   // --- Herbs & spices ---
   salt: 'sol',
   'sea salt': 'morska sol',
+  // A snack cracker, not salt itself — "saltine" would otherwise match "salt" as a substring.
+  'saltine crackers': 'slani krekeri',
   pepper: 'papar',
   'black pepper': 'crni papar',
   'white pepper': 'bijeli papar',
+  // Explicit entries so these don't fall through to the generic "pepper" spice match just
+  // because their name contains "pepper" as a substring — a cured sausage and a pickled
+  // pepper are both completely different products from ground black pepper.
+  pepperoni: 'pepperoni',
+  pepperoncini: 'feferoni',
+  pepperoncinis: 'feferoni',
   basil: 'bosiljak',
   oregano: 'origano',
   rosemary: 'ružmarin',
@@ -309,6 +343,10 @@ export const ingredientDictionary: Record<string, string> = {
 
   // --- Liquids ---
   water: 'voda',
+  watercress: 'potočarka',
+  'water chestnuts': 'vodeni kesteni',
+  'water chestnut': 'vodeni kestenj',
+  'water-packed tuna': 'tuna',
   broth: 'temeljac',
   'chicken broth': 'pileći temeljac',
   'beef broth': 'goveđi temeljac',
@@ -508,9 +546,23 @@ export const ingredientDictionary: Record<string, string> = {
   lasagna: 'lazanje',
   wrap: 'tortilja',
   wraps: 'tortilje',
+  // Thin dumpling dough, not a tortilla-style wrap — needs its own entry so it doesn't fall
+  // through to "wrap" just because of the shared word.
+  'wonton wrappers': 'omoti za wonton',
   pitas: 'pita kruh',
   muffins: 'mafini',
   'nacho chips': 'nacho čips',
+  chips: 'čips',
+  chip: 'čips',
+  'potato chips': 'čips',
+  'tortilla chips': 'tortilja čips',
+  'pasta chips': 'tjestenina čips',
+  // "chips" as frozen potato fries (the common British-English sense) is a different product
+  // from snack chips — kept as its own entry so it gets its own translation and doesn't merge
+  // with bagged snack chips on a grocery list.
+  'frozen chips': 'pomfrit',
+  fries: 'pomfrit',
+  'french fries': 'pomfrit',
   mcintosh: 'jabuka',
 
   // --- Sweet & baking ---
@@ -535,6 +587,87 @@ export const ingredientDictionary: Record<string, string> = {
   oatmeal: 'zobene pahuljice',
   'old-fashioned oatmeal': 'zobene pahuljice',
   'side dish': 'prilog',
+
+  // --- Previously untranslated (found via a full audit of recipe data) ---
+  apricots: 'marelice',
+  'apricot preserve': 'pekmez od marelice',
+  'chilli powder': 'čili prah',
+  cloves: 'klinčići',
+  greens: 'zeleno lisnato povrće',
+  'salad greens': 'zelena salata mješavina',
+  'spring greens': 'proljetno zelje',
+  'collard greens': 'lisnati kelj',
+  'half and half': 'vrhnje',
+  'pizza dough': 'tijesto za pizzu',
+  'pizza shell': 'kora za pizzu',
+  'pizza crust': 'kora za pizzu',
+  'refriger pizza crust dough': 'gotovo tijesto za pizzu',
+  fruit: 'voće',
+  dressing: 'preljev',
+  'balsamic dressing': 'balzamični preljev',
+  'ranch dressing': 'ranch preljev',
+  molasses: 'melasa',
+  truffles: 'tartufi',
+  nuts: 'orašasti plodovi',
+  'ground flax seed': 'mljevene lanene sjemenke',
+  flaxseeds: 'lanene sjemenke',
+  'ground flaxseed': 'mljevene lanene sjemenke',
+  mandarin: 'mandarina',
+  'curry paste': 'curry pasta',
+  'thai curry paste': 'tajlandska curry pasta',
+  prunes: 'suhe šljive',
+  'roasted chestnuts': 'pečeni kesteni',
+  // Common misspelling of "parsley" found in source data.
+  parsely: 'peršin',
+  // Common misspelling of "brussels sprouts" (missing the "s") found in source data.
+  'brussel sprouts': 'prokulice',
+  jalapeño: 'jalapeño papričica',
+  peperoncini: 'feferoni',
+  'star anise': 'zvjezdasti anis',
+  'anise seeds': 'sjemenke anisa',
+  persimmon: 'kaki',
+  persimmons: 'kaki',
+  gelatin: 'želatina',
+  margarine: 'margarin',
+  yams: 'jam',
+  rolls: 'pecivo',
+  roll: 'pecivo',
+  'sub rolls': 'sendvič pecivo',
+  'wheat germ': 'pšenične klice',
+  'wheat bran': 'pšenične mekinje',
+  cardamon: 'kardamom',
+  cardamom: 'kardamom',
+  'cardamom pods': 'mahune kardamoma',
+  'puff pastry': 'lisnato tijesto',
+  nectarines: 'nektarine',
+  sultanas: 'sultanije',
+  'herbes de provence': 'provansalsko bilje',
+  'walnut halves': 'polovice oraha',
+  'walnut pieces': 'komadići oraha',
+  'hazel nuts': 'lješnjaci',
+  'almond meal': 'mljeveni bademi',
+  'almond flakes': 'pahuljice badema',
+  'poppy seeds': 'sjemenke maka',
+  saffron: 'šafran',
+  'saffron threads': 'niti šafrana',
+  // Masoor dal is red lentils by another name.
+  'masoor dal': 'crvena leća',
+  vegenaise: 'veganska majoneza',
+  'coleslaw mix': 'mješavina za coleslaw',
+  salad: 'salata',
+  // British/Commonwealth spelling of "zucchini".
+  courgettes: 'tikvice',
+  // British spelling of "yogurt".
+  yoghurt: 'jogurt',
+  'greek yoghurt': 'grčki jogurt',
+  chile: 'čili',
+  'pistachio nuts': 'pistacije',
+  'pecorino romano': 'pecorino sir',
+  shortening: 'biljna mast',
+  'sized cantaloupe': 'dinja',
+  'spring mix': 'mješavina mladog lišća',
+  'pita pockets': 'pita kruh',
+  'fenugreek seeds': 'sjemenke piskavice',
 };
 
 /**

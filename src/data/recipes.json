@@ -588,7 +588,7 @@
       },
       {
         "name": {
-          "hr": "Papar",
+          "hr": "Crni papar",
           "en": "Black pepper"
         },
         "amount": 1,
@@ -3529,7 +3529,7 @@
       {
         "name": {
           "en": "chilli powder",
-          "hr": "chilli powder"
+          "hr": "čili prah"
         },
         "amount": 0.5,
         "unit": "tsps",
@@ -5071,7 +5071,7 @@
       {
         "name": {
           "en": "pepperoni",
-          "hr": "papar"
+          "hr": "pepperoni"
         },
         "amount": 2,
         "unit": "servings",
@@ -5491,7 +5491,7 @@
       {
         "name": {
           "en": "pita pockets",
-          "hr": "pita pockets"
+          "hr": "pita kruh"
         },
         "amount": 4,
         "unit": "",
@@ -6497,7 +6497,7 @@
       {
         "name": {
           "en": "star anise",
-          "hr": "star anise"
+          "hr": "zvjezdasti anis"
         },
         "amount": 10,
         "unit": "",
@@ -6515,7 +6515,7 @@
       {
         "name": {
           "en": "cloves",
-          "hr": "cloves"
+          "hr": "klinčići"
         },
         "amount": 6,
         "unit": "",
@@ -7964,7 +7964,7 @@
       {
         "name": {
           "en": "spring mix",
-          "hr": "spring mix"
+          "hr": "mješavina mladog lišća"
         },
         "amount": 141.748,
         "unit": "g",
@@ -9671,7 +9671,7 @@
       {
         "name": {
           "en": "persimmon",
-          "hr": "persimmon"
+          "hr": "kaki"
         },
         "amount": 2,
         "unit": "",
@@ -9817,7 +9817,7 @@
       {
         "name": {
           "en": "apricots",
-          "hr": "apricots"
+          "hr": "marelice"
         },
         "amount": 155,
         "unit": "g",
@@ -11288,7 +11288,7 @@
       {
         "name": {
           "en": "prunes",
-          "hr": "prunes"
+          "hr": "suhe šljive"
         },
         "amount": 261,
         "unit": "g",
@@ -11342,7 +11342,7 @@
       {
         "name": {
           "en": "shortening",
-          "hr": "shortening"
+          "hr": "biljna mast"
         },
         "amount": 2,
         "unit": "Tbsps",
@@ -11454,7 +11454,7 @@
       {
         "name": {
           "en": "fruit",
-          "hr": "fruit"
+          "hr": "voće"
         },
         "amount": 119.068,
         "unit": "g",
@@ -11490,7 +11490,7 @@
       {
         "name": {
           "en": "gelatin",
-          "hr": "gelatin"
+          "hr": "želatina"
         },
         "amount": 1,
         "unit": "Tbsp",
@@ -13186,7 +13186,7 @@
       {
         "name": {
           "en": "saffron threads",
-          "hr": "saffron threads"
+          "hr": "niti šafrana"
         },
         "amount": 0.25,
         "unit": "tsps",
@@ -14185,7 +14185,7 @@
       {
         "name": {
           "en": "coarsely broken tortilla chips",
-          "hr": "tortilja"
+          "hr": "tortilja čips"
         },
         "amount": 287.5,
         "unit": "ml",
@@ -14428,7 +14428,7 @@
       {
         "name": {
           "en": "tortilla chips",
-          "hr": "tortilja"
+          "hr": "tortilja čips"
         },
         "amount": 283.495,
         "unit": "g",
@@ -14797,7 +14797,7 @@
       {
         "name": {
           "en": "jalapeño",
-          "hr": "jalapeño"
+          "hr": "jalapeño papričica"
         },
         "amount": 1,
         "unit": "",
@@ -15403,7 +15403,7 @@
       {
         "name": {
           "en": "jalapeño",
-          "hr": "jalapeño"
+          "hr": "jalapeño papričica"
         },
         "amount": 1,
         "unit": "",
@@ -15492,8 +15492,8 @@
       },
       {
         "name": {
-          "en": "chips",
-          "hr": "chips"
+          "en": "frozen chips",
+          "hr": "pomfrit"
         },
         "amount": 4,
         "unit": "servings",
@@ -17041,7 +17041,7 @@
       {
         "name": {
           "en": "ruby grapefruit",
-          "hr": "grožđe"
+          "hr": "grejp"
         },
         "amount": 0.5,
         "unit": "",
@@ -17059,7 +17059,7 @@
       {
         "name": {
           "en": "mandarin",
-          "hr": "mandarin"
+          "hr": "mandarina"
         },
         "amount": 1,
         "unit": "",
@@ -17432,7 +17432,7 @@
       {
         "name": {
           "en": "pecorino romano",
-          "hr": "pecorino romano"
+          "hr": "pecorino sir"
         },
         "amount": 2,
         "unit": "Tbsps",
@@ -20386,7 +20386,7 @@
       {
         "name": {
           "en": "ground flax seed",
-          "hr": "ground flax seed"
+          "hr": "mljevene lanene sjemenke"
         },
         "amount": 3,
         "unit": "Tbsps",
@@ -20612,7 +20612,7 @@
       {
         "name": {
           "en": "masoor dal",
-          "hr": "masoor dal"
+          "hr": "crvena leća"
         },
         "amount": 96,
         "unit": "g",
@@ -21629,7 +21629,7 @@
       {
         "name": {
           "en": "coleslaw mix",
-          "hr": "coleslaw mix"
+          "hr": "mješavina za coleslaw"
         },
         "amount": 1,
         "unit": "bag",
@@ -21710,7 +21710,7 @@
       {
         "name": {
           "en": "salad",
-          "hr": "salad"
+          "hr": "salata"
         },
         "amount": 100,
         "unit": "servings",
@@ -21728,7 +21728,7 @@
       {
         "name": {
           "en": "dressing",
-          "hr": "dressing"
+          "hr": "preljev"
         },
         "amount": 100,
         "unit": "servings",
@@ -21840,7 +21840,7 @@
       {
         "name": {
           "en": "greens",
-          "hr": "greens"
+          "hr": "zeleno lisnato povrće"
         },
         "amount": 240,
         "unit": "g",
@@ -21876,7 +21876,7 @@
       {
         "name": {
           "en": "pistachio nuts",
-          "hr": "pistachio nuts"
+          "hr": "pistacije"
         },
         "amount": 123,
         "unit": "g",
@@ -22111,7 +22111,7 @@
       {
         "name": {
           "en": "bn watercress",
-          "hr": "voda"
+          "hr": "potočarka"
         },
         "amount": 1,
         "unit": "",
@@ -23820,7 +23820,7 @@
       {
         "name": {
           "en": "salad",
-          "hr": "salad"
+          "hr": "salata"
         },
         "amount": 100,
         "unit": "g",
@@ -24454,7 +24454,7 @@
       {
         "name": {
           "en": "molasses",
-          "hr": "molasses"
+          "hr": "melasa"
         },
         "amount": 2,
         "unit": "Tbsps",
@@ -24736,7 +24736,7 @@
       {
         "name": {
           "en": "apricot preserve",
-          "hr": "apricot preserve"
+          "hr": "pekmez od marelice"
         },
         "amount": 1,
         "unit": "Tbsp",
@@ -24772,7 +24772,7 @@
       {
         "name": {
           "en": "apricots",
-          "hr": "apricots"
+          "hr": "marelice"
         },
         "amount": 65,
         "unit": "g",
@@ -24935,7 +24935,7 @@
       {
         "name": {
           "en": "half and half",
-          "hr": "half and half"
+          "hr": "vrhnje"
         },
         "amount": 121,
         "unit": "ml",
@@ -26668,7 +26668,7 @@
       {
         "name": {
           "en": "margarine",
-          "hr": "margarine"
+          "hr": "margarin"
         },
         "amount": 227,
         "unit": "ml",
@@ -27105,7 +27105,7 @@
       {
         "name": {
           "en": "horseradish",
-          "hr": "rotkvica"
+          "hr": "hren"
         },
         "amount": 4,
         "unit": "Tbsps",
@@ -27605,7 +27605,7 @@
       {
         "name": {
           "en": "wonton wrappers",
-          "hr": "tortilja"
+          "hr": "omoti za wonton"
         },
         "amount": 1,
         "unit": "pkg",
@@ -29416,7 +29416,7 @@
       {
         "name": {
           "en": "almond flakes",
-          "hr": "almond flakes"
+          "hr": "pahuljice badema"
         },
         "amount": 92,
         "unit": "g",
@@ -29641,7 +29641,7 @@
       {
         "name": {
           "en": "truffles",
-          "hr": "truffles"
+          "hr": "tartufi"
         },
         "amount": 2,
         "unit": "oz",
@@ -29650,7 +29650,7 @@
       {
         "name": {
           "en": "truffles",
-          "hr": "truffles"
+          "hr": "tartufi"
         },
         "amount": 2,
         "unit": "oz",
@@ -29779,7 +29779,7 @@
       {
         "name": {
           "en": "chile",
-          "hr": "chile"
+          "hr": "čili"
         },
         "amount": 2,
         "unit": "Tbsps",
@@ -30461,7 +30461,7 @@
       {
         "name": {
           "en": "poppy seeds",
-          "hr": "poppy seeds"
+          "hr": "sjemenke maka"
         },
         "amount": 1,
         "unit": "Tbsp",
@@ -31006,7 +31006,7 @@
       {
         "name": {
           "en": "saltine crackers",
-          "hr": "sol"
+          "hr": "slani krekeri"
         },
         "amount": 10,
         "unit": "",
@@ -31660,7 +31660,7 @@
       {
         "name": {
           "en": "buckwheat flour or",
-          "hr": "pšenično brašno"
+          "hr": "heljdino brašno"
         },
         "amount": 60,
         "unit": "g",
@@ -32353,7 +32353,7 @@
       {
         "name": {
           "en": "pizza dough",
-          "hr": "pizza dough"
+          "hr": "tijesto za pizzu"
         },
         "amount": 453.592,
         "unit": "g",
@@ -32362,7 +32362,7 @@
       {
         "name": {
           "en": "greens",
-          "hr": "greens"
+          "hr": "zeleno lisnato povrće"
         },
         "amount": 60,
         "unit": "g",
@@ -32862,7 +32862,7 @@
       {
         "name": {
           "en": "hazel nuts",
-          "hr": "hazel nuts"
+          "hr": "lješnjaci"
         },
         "amount": 72,
         "unit": "g",
@@ -33723,7 +33723,7 @@
       {
         "name": {
           "en": "sized cantaloupe",
-          "hr": "sized cantaloupe"
+          "hr": "dinja"
         },
         "amount": 1,
         "unit": "",
@@ -34656,7 +34656,7 @@
       {
         "name": {
           "en": "nuts",
-          "hr": "nuts"
+          "hr": "orašasti plodovi"
         },
         "amount": 72,
         "unit": "g",
@@ -35731,7 +35731,7 @@
       {
         "name": {
           "en": "tortilla chips to serve as accompaniment",
-          "hr": "tortilja"
+          "hr": "tortilja čips"
         },
         "amount": 6,
         "unit": "servings",
@@ -36449,7 +36449,7 @@
       {
         "name": {
           "en": "half and half",
-          "hr": "half and half"
+          "hr": "vrhnje"
         },
         "amount": 363,
         "unit": "ml",
@@ -36843,7 +36843,7 @@
       {
         "name": {
           "en": "roasted chestnuts",
-          "hr": "roasted chestnuts"
+          "hr": "pečeni kesteni"
         },
         "amount": 107.25,
         "unit": "g",
@@ -37115,7 +37115,7 @@
       {
         "name": {
           "en": "jalapeño",
-          "hr": "jalapeño"
+          "hr": "jalapeño papričica"
         },
         "amount": 6,
         "unit": "servings",
@@ -37160,7 +37160,7 @@
       {
         "name": {
           "en": "tortilla chips",
-          "hr": "tortilja"
+          "hr": "tortilja čips"
         },
         "amount": 6,
         "unit": "servings",
@@ -40689,7 +40689,7 @@
       {
         "name": {
           "en": "cloves",
-          "hr": "cloves"
+          "hr": "klinčići"
         },
         "amount": 4,
         "unit": "",
@@ -41589,7 +41589,7 @@
       {
         "name": {
           "en": "grapefruit",
-          "hr": "grožđe"
+          "hr": "grejp"
         },
         "amount": 2,
         "unit": "",
@@ -41679,7 +41679,7 @@
       {
         "name": {
           "en": "spring greens",
-          "hr": "spring greens"
+          "hr": "proljetno zelje"
         },
         "amount": 141.748,
         "unit": "g",
@@ -41697,7 +41697,7 @@
       {
         "name": {
           "en": "pepitas",
-          "hr": "pita kruh"
+          "hr": "sjemenke bundeve"
         },
         "amount": 16,
         "unit": "g",
@@ -43445,7 +43445,7 @@
       {
         "name": {
           "en": "apricots",
-          "hr": "apricots"
+          "hr": "marelice"
         },
         "amount": 5,
         "unit": "",
@@ -46007,7 +46007,7 @@
       {
         "name": {
           "en": "rolls",
-          "hr": "rolls"
+          "hr": "pecivo"
         },
         "amount": 4,
         "unit": "",
@@ -47007,7 +47007,7 @@
       {
         "name": {
           "en": "curry paste",
-          "hr": "curry paste"
+          "hr": "curry pasta"
         },
         "amount": 1,
         "unit": "tsp",
@@ -47387,7 +47387,7 @@
       {
         "name": {
           "en": "wheat germ",
-          "hr": "wheat germ"
+          "hr": "pšenične klice"
         },
         "amount": 57.5,
         "unit": "ml",
@@ -47450,7 +47450,7 @@
       {
         "name": {
           "en": "cherry craisins",
-          "hr": "grožđice"
+          "hr": "sušene brusnice"
         },
         "amount": 34.5,
         "unit": "g",
@@ -47664,7 +47664,7 @@
       {
         "name": {
           "en": "ground flax seed",
-          "hr": "ground flax seed"
+          "hr": "mljevene lanene sjemenke"
         },
         "amount": 2,
         "unit": "Tbsps",
@@ -47771,7 +47771,7 @@
       {
         "name": {
           "en": "roasted chestnuts",
-          "hr": "roasted chestnuts"
+          "hr": "pečeni kesteni"
         },
         "amount": 35.75,
         "unit": "g",
@@ -48360,7 +48360,7 @@
       {
         "name": {
           "en": "pepperoni",
-          "hr": "papar"
+          "hr": "pepperoni"
         },
         "amount": 0.5,
         "unit": "",
@@ -48631,7 +48631,7 @@
       {
         "name": {
           "en": "cardamon",
-          "hr": "cardamon"
+          "hr": "kardamom"
         },
         "amount": 0.125,
         "unit": "tsps",
@@ -52016,7 +52016,7 @@
       {
         "name": {
           "en": "molasses",
-          "hr": "molasses"
+          "hr": "melasa"
         },
         "amount": 1,
         "unit": "Tbsp",
@@ -53251,7 +53251,7 @@
       {
         "name": {
           "en": "salad greens",
-          "hr": "salad greens"
+          "hr": "zelena salata mješavina"
         },
         "amount": 160,
         "unit": "g",
@@ -53978,7 +53978,7 @@
       {
         "name": {
           "en": "sub rolls",
-          "hr": "sub rolls"
+          "hr": "sendvič pecivo"
         },
         "amount": 2,
         "unit": "",
@@ -55547,7 +55547,7 @@
       {
         "name": {
           "en": "half and half",
-          "hr": "half and half"
+          "hr": "vrhnje"
         },
         "amount": 60.5,
         "unit": "ml",
@@ -56024,7 +56024,7 @@
       {
         "name": {
           "en": "parsely",
-          "hr": "parsely"
+          "hr": "peršin"
         },
         "amount": 4,
         "unit": "sprigs",
@@ -56033,7 +56033,7 @@
       {
         "name": {
           "en": "parsely",
-          "hr": "parsely"
+          "hr": "peršin"
         },
         "amount": 4,
         "unit": "sprigs",
@@ -56374,7 +56374,7 @@
       {
         "name": {
           "en": "saffron",
-          "hr": "saffron"
+          "hr": "šafran"
         },
         "amount": 1,
         "unit": "pkt",
@@ -56531,7 +56531,7 @@
       {
         "name": {
           "en": "courgettes",
-          "hr": "courgettes"
+          "hr": "tikvice"
         },
         "amount": 300,
         "unit": "g",
@@ -56675,7 +56675,7 @@
       {
         "name": {
           "en": "optional: 1 tablespoon cornflour",
-          "hr": "brašno"
+          "hr": "kukuruzni škrob"
         },
         "amount": 2,
         "unit": "Tbsps",
@@ -57156,7 +57156,7 @@
       {
         "name": {
           "en": "water chestnuts",
-          "hr": "voda"
+          "hr": "vodeni kesteni"
         },
         "amount": 226.796,
         "unit": "g",
@@ -57763,7 +57763,7 @@
       {
         "name": {
           "en": "cardamom",
-          "hr": "cardamom"
+          "hr": "kardamom"
         },
         "amount": 0.125,
         "unit": "tsps",
@@ -58153,7 +58153,7 @@
       {
         "name": {
           "en": "walnut pieces",
-          "hr": "walnut pieces"
+          "hr": "komadići oraha"
         },
         "amount": 87.75,
         "unit": "g",
@@ -58298,7 +58298,7 @@
       {
         "name": {
           "en": "pizza shell",
-          "hr": "pizza shell"
+          "hr": "kora za pizzu"
         },
         "amount": 1,
         "unit": "",
@@ -59050,7 +59050,7 @@
       {
         "name": {
           "en": "craisins",
-          "hr": "grožđice"
+          "hr": "sušene brusnice"
         },
         "amount": 40.404,
         "unit": "g",
@@ -59600,7 +59600,7 @@
       {
         "name": {
           "en": "ground lemongrass",
-          "hr": "limun"
+          "hr": "limunska trava"
         },
         "amount": 0.5,
         "unit": "tsps",
@@ -61804,7 +61804,7 @@
       {
         "name": {
           "en": "yams",
-          "hr": "yams"
+          "hr": "jam"
         },
         "amount": 2,
         "unit": "",
@@ -62481,7 +62481,7 @@
       {
         "name": {
           "en": "wonton wrappers",
-          "hr": "tortilja"
+          "hr": "omoti za wonton"
         },
         "amount": 1,
         "unit": "pkg",
@@ -63374,7 +63374,7 @@
       {
         "name": {
           "en": "fruit",
-          "hr": "fruit"
+          "hr": "voće"
         },
         "amount": 26,
         "unit": "servings",
@@ -64771,7 +64771,7 @@
       {
         "name": {
           "en": "puff pastry",
-          "hr": "puff pastry"
+          "hr": "lisnato tijesto"
         },
         "amount": 2,
         "unit": "sheets",
@@ -67520,7 +67520,7 @@
       {
         "name": {
           "en": "salad",
-          "hr": "salad"
+          "hr": "salata"
         },
         "amount": 1,
         "unit": "serving",
@@ -67565,7 +67565,7 @@
       {
         "name": {
           "en": "dressing",
-          "hr": "dressing"
+          "hr": "preljev"
         },
         "amount": 1,
         "unit": "serving",
@@ -69897,7 +69897,7 @@
       {
         "name": {
           "en": "creamed horseradish",
-          "hr": "rotkvica"
+          "hr": "hren"
         },
         "amount": 2,
         "unit": "tsps",
@@ -72676,7 +72676,7 @@
       {
         "name": {
           "en": "apricots",
-          "hr": "apricots"
+          "hr": "marelice"
         },
         "amount": 0.5,
         "unit": "small bag",
@@ -73750,7 +73750,7 @@
       {
         "name": {
           "en": "chilli powder",
-          "hr": "chilli powder"
+          "hr": "čili prah"
         },
         "amount": 7.5,
         "unit": "ml",
@@ -73804,7 +73804,7 @@
       {
         "name": {
           "en": "fenugreek seeds",
-          "hr": "fenugreek seeds"
+          "hr": "sjemenke piskavice"
         },
         "amount": 7.5,
         "unit": "ml",
@@ -73813,7 +73813,7 @@
       {
         "name": {
           "en": "cloves",
-          "hr": "cloves"
+          "hr": "klinčići"
         },
         "amount": 2,
         "unit": "",
@@ -73822,7 +73822,7 @@
       {
         "name": {
           "en": "cardamom pods",
-          "hr": "cardamom pods"
+          "hr": "mahune kardamoma"
         },
         "amount": 3,
         "unit": "",
@@ -74251,7 +74251,7 @@
       {
         "name": {
           "en": "mangosteen",
-          "hr": "mango"
+          "hr": "mangostin"
         },
         "amount": 3,
         "unit": "",
@@ -74456,7 +74456,7 @@
       {
         "name": {
           "en": "pepperoncinis",
-          "hr": "papar"
+          "hr": "feferoni"
         },
         "amount": 12,
         "unit": "",
@@ -75763,7 +75763,7 @@
       {
         "name": {
           "en": "roll",
-          "hr": "roll"
+          "hr": "pecivo"
         },
         "amount": 1,
         "unit": "",
@@ -75991,7 +75991,7 @@
       {
         "name": {
           "en": "yoghurt",
-          "hr": "yoghurt"
+          "hr": "jogurt"
         },
         "amount": 2,
         "unit": "Tbsps",
@@ -76546,7 +76546,7 @@
       {
         "name": {
           "en": "ground flaxseed",
-          "hr": "ground flaxseed"
+          "hr": "mljevene lanene sjemenke"
         },
         "amount": 40,
         "unit": "g",
@@ -76564,7 +76564,7 @@
       {
         "name": {
           "en": "wheat bran",
-          "hr": "wheat bran"
+          "hr": "pšenične mekinje"
         },
         "amount": 58,
         "unit": "ml",
@@ -76618,7 +76618,7 @@
       {
         "name": {
           "en": "flaxseeds",
-          "hr": "flaxseeds"
+          "hr": "lanene sjemenke"
         },
         "amount": 42,
         "unit": "g",
@@ -76735,7 +76735,7 @@
       {
         "name": {
           "en": "prunes",
-          "hr": "prunes"
+          "hr": "suhe šljive"
         },
         "amount": 58,
         "unit": "g",
@@ -79103,7 +79103,7 @@
       {
         "name": {
           "en": "lemongrass stalks",
-          "hr": "limun"
+          "hr": "limunska trava"
         },
         "amount": 2,
         "unit": "",
@@ -79743,7 +79743,7 @@
       {
         "name": {
           "en": "tortilla chips",
-          "hr": "tortilja"
+          "hr": "tortilja čips"
         },
         "amount": 230,
         "unit": "ml",
@@ -79886,7 +79886,7 @@
       {
         "name": {
           "en": "nectarines",
-          "hr": "nectarines"
+          "hr": "nektarine"
         },
         "amount": 2,
         "unit": "large",
@@ -80513,7 +80513,7 @@
       {
         "name": {
           "en": "apricots",
-          "hr": "apricots"
+          "hr": "marelice"
         },
         "amount": 65,
         "unit": "g",
@@ -82805,7 +82805,7 @@
       {
         "name": {
           "en": "pizza dough",
-          "hr": "pizza dough"
+          "hr": "tijesto za pizzu"
         },
         "amount": 12,
         "unit": "inches",
@@ -82976,7 +82976,7 @@
       {
         "name": {
           "en": "chilli powder",
-          "hr": "chilli powder"
+          "hr": "čili prah"
         },
         "amount": 1,
         "unit": "tsp",
@@ -84636,7 +84636,7 @@
       {
         "name": {
           "en": "water-packed tuna",
-          "hr": "voda"
+          "hr": "tuna"
         },
         "amount": 184.272,
         "unit": "g",
@@ -86260,7 +86260,7 @@
       {
         "name": {
           "en": "persimmons",
-          "hr": "persimmons"
+          "hr": "kaki"
         },
         "amount": 2,
         "unit": "",
@@ -90817,7 +90817,7 @@
       {
         "name": {
           "en": "watercress",
-          "hr": "voda"
+          "hr": "potočarka"
         },
         "amount": 1,
         "unit": "bunch",
@@ -92060,7 +92060,7 @@
       {
         "name": {
           "en": "apricots",
-          "hr": "apricots"
+          "hr": "marelice"
         },
         "amount": 32.5,
         "unit": "g",
@@ -93618,7 +93618,7 @@
       {
         "name": {
           "en": "greens",
-          "hr": "greens"
+          "hr": "zeleno lisnato povrće"
         },
         "amount": 1,
         "unit": "pkg",
@@ -94742,7 +94742,7 @@
       {
         "name": {
           "en": "brussel sprouts",
-          "hr": "brussel sprouts"
+          "hr": "prokulice"
         },
         "amount": 12,
         "unit": "",
@@ -95423,7 +95423,7 @@
       {
         "name": {
           "en": "anise seeds",
-          "hr": "anise seeds"
+          "hr": "sjemenke anisa"
         },
         "amount": 0.75,
         "unit": "tsps",
@@ -95571,7 +95571,7 @@
       {
         "name": {
           "en": "creamy gorgonzola",
-          "hr": "vrhnje"
+          "hr": "gorgonzola"
         },
         "amount": 150,
         "unit": "g",
@@ -95607,7 +95607,7 @@
       {
         "name": {
           "en": "salad",
-          "hr": "salad"
+          "hr": "salata"
         },
         "amount": 1,
         "unit": "bunch",
@@ -96704,7 +96704,7 @@
       {
         "name": {
           "en": "watercress",
-          "hr": "voda"
+          "hr": "potočarka"
         },
         "amount": 1,
         "unit": "bunch",
@@ -98828,7 +98828,7 @@
       {
         "name": {
           "en": "greek yoghurt",
-          "hr": "greek yoghurt"
+          "hr": "grčki jogurt"
         },
         "amount": 2,
         "unit": "Tbsps",
@@ -100205,7 +100205,7 @@
       {
         "name": {
           "en": "pizza dough",
-          "hr": "pizza dough"
+          "hr": "tijesto za pizzu"
         },
         "amount": 1,
         "unit": "",
@@ -103687,7 +103687,7 @@
       {
         "name": {
           "en": "collard greens",
-          "hr": "collard greens"
+          "hr": "lisnati kelj"
         },
         "amount": 144,
         "unit": "g",
@@ -104809,7 +104809,7 @@
       {
         "name": {
           "en": "sultanas",
-          "hr": "sultanas"
+          "hr": "sultanije"
         },
         "amount": 150,
         "unit": "g",
@@ -105809,7 +105809,7 @@
       {
         "name": {
           "en": "spring greens",
-          "hr": "spring greens"
+          "hr": "proljetno zelje"
         },
         "amount": 85.049,
         "unit": "g",
@@ -105845,7 +105845,7 @@
       {
         "name": {
           "en": "mandarin",
-          "hr": "mandarin"
+          "hr": "mandarina"
         },
         "amount": 1,
         "unit": "",
@@ -106842,7 +106842,7 @@
       {
         "name": {
           "en": "herbes de provence",
-          "hr": "herbes de provence"
+          "hr": "provansalsko bilje"
         },
         "amount": 1,
         "unit": "tsp",
@@ -107229,7 +107229,7 @@
       {
         "name": {
           "en": "walnut halves",
-          "hr": "walnut halves"
+          "hr": "polovice oraha"
         },
         "amount": 35,
         "unit": "g",
@@ -107430,7 +107430,7 @@
       {
         "name": {
           "en": "refriger pizza crust dough",
-          "hr": "refriger pizza crust dough"
+          "hr": "gotovo tijesto za pizzu"
         },
         "amount": 453.592,
         "unit": "g",
@@ -108685,7 +108685,7 @@
       {
         "name": {
           "en": "curry paste",
-          "hr": "curry paste"
+          "hr": "curry pasta"
         },
         "amount": 1,
         "unit": "Tbsp",
@@ -108867,7 +108867,7 @@
       {
         "name": {
           "en": "thai curry paste",
-          "hr": "thai curry paste"
+          "hr": "tajlandska curry pasta"
         },
         "amount": 1,
         "unit": "tsp",
@@ -109731,7 +109731,7 @@
       {
         "name": {
           "en": "stem lemongrass",
-          "hr": "limun"
+          "hr": "limunska trava"
         },
         "amount": 1,
         "unit": "",
@@ -111343,7 +111343,7 @@
       {
         "name": {
           "en": "tortilla chips",
-          "hr": "tortilja"
+          "hr": "tortilja čips"
         },
         "amount": 115,
         "unit": "ml",
@@ -112020,7 +112020,7 @@
       {
         "name": {
           "en": "vegenaise",
-          "hr": "vegenaise"
+          "hr": "veganska majoneza"
         },
         "amount": 2,
         "unit": "Tbsps",
@@ -114070,7 +114070,7 @@
       {
         "name": {
           "en": "salad greens",
-          "hr": "salad greens"
+          "hr": "zelena salata mješavina"
         },
         "amount": 60,
         "unit": "g",
@@ -115339,7 +115339,7 @@
       {
         "name": {
           "en": "brussel sprouts",
-          "hr": "brussel sprouts"
+          "hr": "prokulice"
         },
         "amount": 6,
         "unit": "",
@@ -115447,7 +115447,7 @@
       {
         "name": {
           "en": "balsamic dressing",
-          "hr": "balsamic dressing"
+          "hr": "balzamični preljev"
         },
         "amount": 4,
         "unit": "servings",
@@ -116818,7 +116818,7 @@
       {
         "name": {
           "en": "pizza crust",
-          "hr": "pizza crust"
+          "hr": "kora za pizzu"
         },
         "amount": 1,
         "unit": "",
@@ -116827,7 +116827,7 @@
       {
         "name": {
           "en": "ranch dressing",
-          "hr": "ranch dressing"
+          "hr": "ranch preljev"
         },
         "amount": 1,
         "unit": "Tbsp",
@@ -119520,7 +119520,7 @@
       {
         "name": {
           "en": "broccolini",
-          "hr": "brokula"
+          "hr": "brokulini"
         },
         "amount": 1,
         "unit": "bunch",
@@ -123523,7 +123523,7 @@
       {
         "name": {
           "en": "pasta chips",
-          "hr": "tjestenina"
+          "hr": "tjestenina čips"
         },
         "amount": 141.748,
         "unit": "g",
@@ -123532,7 +123532,7 @@
       {
         "name": {
           "en": "peperoncini",
-          "hr": "peperoncini"
+          "hr": "feferoni"
         },
         "amount": 1,
         "unit": "serving",
@@ -123793,7 +123793,7 @@
       {
         "name": {
           "en": "nuts",
-          "hr": "nuts"
+          "hr": "orašasti plodovi"
         },
         "amount": 36,
         "unit": "g",
@@ -124471,7 +124471,7 @@
       {
         "name": {
           "en": "almond meal",
-          "hr": "almond meal"
+          "hr": "mljeveni bademi"
         },
         "amount": 168,
         "unit": "g",

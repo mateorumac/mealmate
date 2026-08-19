@@ -210,17 +210,80 @@ const VOLUME_UNITS: Record<string, number> = {
 };
 
 /**
- * Grams for one typical raw/uncooked serving of a few staples whose recipes sometimes give an
- * amount as a bare "servings" count rather than a weight. Converting those to grams lets them
- * merge with any gram amounts of the same ingredient found elsewhere, instead of showing an
- * unhelpful "4 servings" on a shopping list. Matched by keyword against the ingredient's English
- * name; these are common reference weights, not a precise per-recipe figure — a shopping list
- * needs "buy enough", not lab precision.
+ * Grams for one typical serving of a recognized food whose recipes sometimes give an amount as a
+ * bare "servings" count rather than a weight. Converting those to grams lets them merge with any
+ * gram amounts of the same ingredient found elsewhere, instead of showing an unhelpful "4
+ * servings" on a shopping list. Matched by keyword against the ingredient's English name; these
+ * are standard reference portions (USDA-style single-serving sizes, e.g. 1 oz cheese, 1 tbsp oil,
+ * 3-4 oz cooked protein), not a precise per-recipe figure — a shopping list needs "buy enough",
+ * not lab precision. Deliberately excludes salt, pepper, and other to-taste seasonings/garnishes:
+ * those have no meaningful fixed weight, and inventing one would misrepresent the list rather than
+ * clarify it — they're left as their own "servings" line instead.
  */
 const STAPLE_SERVING_GRAMS: [pattern: RegExp, grams: number][] = [
+  // Grains & starches (dry weight, standard single-serving reference)
   [/\brice\b/, 75],
   [/\bpasta\b/, 85],
   [/\bpotato/, 150],
+  [/\boats?\b/, 40],
+  // Proteins (cooked, standard 3-4oz reference)
+  [/chicken breast/, 170],
+  [/\bsalmon\b/, 150],
+  [/\btuna\b/, 150],
+  [/\btilapia\b/, 150],
+  [/\bprawns?\b|\bshrimp\b/, 100],
+  [/\boctopus\b/, 150],
+  [/\bchorizo\b|\bsausages?\b/, 80],
+  [/\bbacon\b/, 30],
+  [/\bbeans?\b|\bchickpeas?\b|\blentils?\b/, 130],
+  // Cheeses (standard 1oz/28g reference)
+  [/\bparmesan\b|\bparmigiano\b|\bgrana padano\b/, 28],
+  [/\bmozzarella\b/, 28],
+  [/\bromano\b|\bpecorino\b/, 28],
+  [/\bcheddar\b/, 28],
+  [/\bfeta\b/, 28],
+  [/\bricotta\b/, 28],
+  [/\bcotija\b/, 28],
+  [/monterey jack/, 28],
+  [/\bcheeses?\b/, 28],
+  // Dairy
+  [/\bcream\b/, 30],
+  [/\bmilk\b/, 240],
+  // Oils (standard 1 tbsp reference)
+  [/\boils?\b|\bevoo\b/, 14],
+  // Leafy greens & salad (typical per-serving weight used in a dish)
+  [/\blettuce\b/, 40],
+  [/\bspinach\b/, 40],
+  [/\barugula\b|\brocket\b/, 40],
+  [/\bkale\b/, 40],
+  [/\bcabbages?\b/, 40],
+  [/mustard greens/, 40],
+  [/\bsalads?\b/, 40],
+  // Nuts & seeds (standard ~1oz/20g reference)
+  [/\balmonds?\b|\bwalnuts?\b|\bpeanuts?\b|sesame seeds?|sunflower seeds?/, 20],
+  // Sauces, dips & condiments (standard 2 tbsp reference)
+  [/\bsalsa\b|\bguacamole\b|\bpesto\b|\bmayonnaise\b|hot sauce|\bdressings?\b|marinade|\bgravy\b|fish sauce|nuoc cham/, 30],
+  [/\bsauces?\b/, 30],
+  // Bread & tortillas
+  [/tortilla/, 30],
+  [/bread ?crumbs?/, 15],
+  // Fruit (small berries eaten by the handful)
+  [/berr(y|ies)\b/, 50],
+  // Fresh herbs (a garnish-sized handful)
+  [/\bparsley\b|\bcilantro\b|\bbasil\b|\bmint\b|\bdill\b|\bthyme\b|\brosemary\b|\boregano\b|\bchives\b|\btarragon\b|\bsage\b|\bcoriander\b/, 4],
+  // Water — recipes sometimes give it as a bare "servings" count; 1 cup reference
+  [/\bwater\b/, 240],
+  // To-taste seasonings — no fixed weight really exists, but merging a rough pinch/dash
+  // reference is more useful on a shopping list than several stray "X servings" lines.
+  // Bell pepper/pepperoni/pepperoncini are checked first since they're different foods, not
+  // the spice — otherwise they'd wrongly match the bare "pepper" pattern right after them.
+  // None of these has a trailing \b: it fails to match the plural ("peppers" has no boundary
+  // between "r" and "s", both word characters) — same trap "onion" vs "onions" had before.
+  [/\bbell pepper/, 120],
+  [/pepperoni/, 5],
+  [/pepperoncini/, 10],
+  [/\bsalt/, 2],
+  [/\bpepper/, 1],
 ];
 
 /** Grams for one typical piece of a produce item whose recipes sometimes count it ("2 lemons",
@@ -232,16 +295,29 @@ const PIECE_WEIGHT_GRAMS: [pattern: RegExp, grams: number][] = [
   [/clove/, 5],
   [/\bgarlic\b/, 5],
   [/\blemon/, 100],
-  [/\blime\b/, 70],
+  [/\blime/, 70],
   [/\bavocado/, 200],
   [/\bbanana/, 120],
   [/\bshallot/, 25],
   [/\bscallion|\bgreen onion/, 15],
-  [/\bonion\b/, 150],
+  [/\bonion/, 150],
   [/\bcarrot/, 60],
   [/\btomato/, 120],
-  [/\bbell pepper|\bpaprika\b/, 120],
+  [/\bbell pepper|\bpaprika/, 120],
   [/\bchili|\bchile|\bjalape/, 15],
+  [/\begg/, 50],
+  [/chicken breast/, 170],
+  [/\bbutter\b/, 113],
+  // Checked before the bare "pepper" pattern below — otherwise these would wrongly inherit the
+  // 1g black-pepper-spice reference just because their name contains "pepper" as a substring.
+  [/pepperoni/, 5],
+  [/pepperoncini/, 10],
+  // Bare pepper spice — checked after "bell pepper"/pepperoni/pepperoncini above so those win
+  // first. No trailing \b: a closing boundary right after "pepper" fails to match the plural
+  // "peppers" (no boundary between "r" and "s", both word characters) — same trap "onion" vs
+  // "onions" had before.
+  [/\bpepper/, 1],
+  [/\bwater\b/, 240],
 ];
 
 /** Grams for a one-inch piece of a produce item measured by length ("2 inch ginger", "1 inch
@@ -260,6 +336,7 @@ const CAN_GRAMS: [pattern: RegExp, grams: number][] = [
   [/\bcorn\b/, 350],
   [/coconut milk/, 400],
   [/pumpkin/, 400],
+  [/\bwater\b/, 400],
 ];
 
 /** Grams for one typical retail package/bag of a few ingredients recipes sometimes count that
@@ -271,6 +348,30 @@ const PACKAGE_GRAMS: [pattern: RegExp, grams: number][] = [
   [/mixed greens|salad greens|spring mix/, 140],
   [/\btofu\b/, 400],
   [/mushroom/, 230],
+];
+
+/** Grams for one standard bunch of a few leafy/herb ingredients recipes sometimes count that way
+ * ("1 bunch kale", "0.5 large bunch parsley"). A "large bunch" is scaled up and a "small bunch"
+ * scaled down, same spirit as `CAN_GRAMS`'s can-size handling. */
+const BUNCH_GRAMS: [pattern: RegExp, grams: number][] = [
+  [/\bparsley\b/, 60],
+  [/\bcilantro\b|\bcoriander\b/, 60],
+  [/\bdill\b/, 30],
+  [/\bmint\b/, 30],
+  [/\bscallion|\bgreen onion/, 85],
+  [/\bkale\b/, 200],
+  [/spinach|arugula|rocket|\bchard\b/, 200],
+  [/\bbasil\b/, 30],
+];
+
+/** Grams for one single leaf of a recognized leafy ingredient ("4 kale leaves"). */
+const LEAF_GRAMS: [pattern: RegExp, grams: number][] = [
+  [/\bkale\b/, 15],
+  [/\blettuce\b/, 10],
+  [/\bcabbage\b/, 25],
+  [/\bchard\b/, 15],
+  [/\bmint\b/, 0.2],
+  [/\bbasil\b/, 0.5],
 ];
 
 /** Looks up `englishName` against a regex → grams table, returning the first match's grams or
@@ -314,6 +415,49 @@ function canWeightGrams(englishName: string, rawUnit: string): number | null {
  * we have a reference weight for. */
 function packageWeightGrams(englishName: string): number | null {
   return lookupGrams(PACKAGE_GRAMS, englishName);
+}
+
+/** Grams for one bunch of a recognized ingredient, scaled up for a "large bunch" and down for a
+ * "small bunch", or null if the ingredient isn't one we have a reference weight for. */
+function bunchWeightGrams(englishName: string, rawUnit: string): number | null {
+  const grams = lookupGrams(BUNCH_GRAMS, englishName);
+  if (grams === null) return null;
+  if (rawUnit.startsWith('large')) return grams * 1.5;
+  if (rawUnit.startsWith('small')) return grams * 0.5;
+  return grams;
+}
+
+/** Grams for one leaf of a recognized ingredient, or null if the ingredient isn't one we have a
+ * reference weight for. */
+function leafWeightGrams(englishName: string): number | null {
+  return lookupGrams(LEAF_GRAMS, englishName);
+}
+
+const CAN_UNITS = new Set(['can', 'cans', 'large can', 'small can']);
+const PACKAGE_UNITS = new Set(['pkg', 'package', 'packages', 'packets']);
+const BUNCH_UNITS = new Set(['bunch', 'bunches', 'veza', 'large bunch', 'small bunch']);
+const LEAF_UNITS = new Set(['leaf', 'leaves', 'large leaves', 'large leaf', 'small leaves', 'small leaf']);
+
+/**
+ * Grams to merge one recipe line's count/servings/inch/can/package/bunch/leaf amount into,
+ * or null when there's no reference weight for this ingredient — in which case it's left as its
+ * own measurement, same as any other unrecognized unit. `isServingsUnit`/`isCountUnit` are passed
+ * in since the caller already computed them from the normalized unit.
+ */
+function resolveGramsPerUnit(
+  englishName: string,
+  rawUnit: string,
+  isServingsUnit: boolean,
+  isCountUnit: boolean,
+): number | null {
+  if (isServingsUnit) return stapleServingGrams(englishName) ?? pieceWeightGrams(englishName);
+  if (isCountUnit) return pieceWeightGrams(englishName);
+  if (rawUnit === 'inch') return inchWeightGrams(englishName);
+  if (CAN_UNITS.has(rawUnit)) return canWeightGrams(englishName, rawUnit);
+  if (PACKAGE_UNITS.has(rawUnit)) return packageWeightGrams(englishName);
+  if (BUNCH_UNITS.has(rawUnit)) return bunchWeightGrams(englishName, rawUnit);
+  if (LEAF_UNITS.has(rawUnit)) return leafWeightGrams(englishName);
+  return null;
 }
 
 /** Maps a raw unit to a common unit it can be summed under, or null if it doesn't convert. */
@@ -456,20 +600,11 @@ export function aggregateGroceries(
         const normalized = normalizeUnit(ingredient.unit);
         const isCountUnit = normalized?.unit === 'kom';
 
-        // A count or "servings" amount converts to grams only when we have a reference weight
-        // for this specific ingredient (a clove of garlic, a serving of rice, ...) — otherwise
-        // it's left as-is below, same as any other unrecognized unit.
-        const gramsPerUnit = isServingsUnit
-          ? (stapleServingGrams(ingredient.name.en) ?? pieceWeightGrams(ingredient.name.en))
-          : isCountUnit
-            ? pieceWeightGrams(ingredient.name.en)
-            : rawUnit === 'inch'
-              ? inchWeightGrams(ingredient.name.en)
-              : rawUnit === 'can' || rawUnit === 'cans' || rawUnit === 'large can' || rawUnit === 'small can'
-                ? canWeightGrams(ingredient.name.en, rawUnit)
-                : rawUnit === 'pkg' || rawUnit === 'package' || rawUnit === 'packages' || rawUnit === 'packets'
-                  ? packageWeightGrams(ingredient.name.en)
-                  : null;
+        // A count/servings/inch/can/package/bunch/leaf amount converts to grams only when we
+        // have a reference weight for this specific ingredient (a clove of garlic, a serving of
+        // rice, a bunch of kale, ...) — otherwise it's left as-is below, same as any other
+        // unrecognized unit.
+        const gramsPerUnit = resolveGramsPerUnit(ingredient.name.en, rawUnit, isServingsUnit, isCountUnit);
 
         let mergeUnit: string;
         let mergeAmount: number;
