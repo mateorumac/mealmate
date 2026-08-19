@@ -204,10 +204,12 @@ export function DiscoverPage() {
             />
           </div>
 
-          {/* pb-8 (2rem) is a hard cap, not a default gap: the card area above is flex-1 and
-              absorbs whatever room is left, so this row always lands the same fixed distance
-              above the bottom nav no matter the viewport height or how many recipes are queued. */}
-          <div className="mt-6 flex shrink-0 items-center gap-7 pb-8">
+          {/* mt-8/pb-6 (was mt-6/pb-8, same 3.5rem total) shifts this row 0.5rem down without
+              touching the card: the card area above is flex-1 and fills whatever's left over
+              from pt/mt/this-row's-own-height/pb, so growing mt while shrinking pb by the same
+              amount moves the row without changing that leftover (the card's size) at all — it
+              only eats into the fixed gap below, landing 0.5rem closer to the bottom nav. */}
+          <div className="mt-8 flex shrink-0 items-center gap-7 pb-6">
             <button
               type="button"
               onClick={() => requestSwipe('dislike')}
@@ -269,7 +271,7 @@ export function DiscoverPage() {
                               {recipe.name}
                             </span>
                             <span className="inline-flex w-fit items-center gap-1 rounded-full bg-surface-secondary px-2 py-0.5 text-[11px] font-medium text-text-secondary">
-                              <Clock size={11} aria-hidden="true" />
+                              <Clock size={11} className="text-sky-500" aria-hidden="true" />
                               {totalTime} {t.plan.minutes}
                             </span>
                           </div>
@@ -322,7 +324,7 @@ export function DiscoverPage() {
                               {loc(recipe.name)}
                             </span>
                             <span className="inline-flex w-fit items-center gap-1 rounded-full bg-surface-secondary px-2 py-0.5 text-[11px] font-medium text-text-secondary">
-                              <Clock size={11} aria-hidden="true" />
+                              <Clock size={11} className="text-sky-500" aria-hidden="true" />
                               {totalTime} {t.plan.minutes}
                             </span>
                           </div>
