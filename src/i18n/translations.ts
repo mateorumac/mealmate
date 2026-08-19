@@ -210,6 +210,11 @@ export interface Translations {
     deleteRecipeConfirm: string;
     nameRequired: string;
     stepRequired: string;
+    mealPlanSection: string;
+    mealTypeLabel: string;
+    nutritionLabel: string;
+    nutritionHint: string;
+    nutritionSafetyNote: string;
   };
   grocery: {
     title: string;
@@ -533,6 +538,13 @@ export const translations: Record<'hr' | 'en', Translations> = {
       deleteRecipeConfirm: 'Jesi li siguran/na da želiš izbrisati ovaj recept?',
       nameRequired: 'Unesi naziv recepta',
       stepRequired: 'Dodaj barem jedan korak',
+      mealPlanSection: 'Uključi u tjedni plan (neobavezno)',
+      mealTypeLabel: 'Za koje obroke odgovara?',
+      nutritionLabel: 'Nutritivne vrijednosti (po porciji)',
+      nutritionHint:
+        'Dodaj kalorije i makronutrijente da bi se ovaj recept mogao pojaviti u tvom tjednom planu.',
+      nutritionSafetyNote:
+        'Ne možemo provjeriti alergene ni ostale zdravstvene podatke za ovaj recept — dodaj ga u plan samo ako već znaš da je siguran za tebe.',
     },
     grocery: {
       title: 'Popis za kupovinu',
@@ -851,6 +863,12 @@ export const translations: Record<'hr' | 'en', Translations> = {
       deleteRecipeConfirm: 'Are you sure you want to delete this recipe?',
       nameRequired: 'Enter a recipe name',
       stepRequired: 'Add at least one step',
+      mealPlanSection: 'Include in weekly plan (optional)',
+      mealTypeLabel: 'Which meals does this work for?',
+      nutritionLabel: 'Nutrition (per serving)',
+      nutritionHint: 'Add calories and macros to let this recipe show up in your weekly meal plan.',
+      nutritionSafetyNote:
+        "We can't check this recipe for allergens or other health info — only add it to your plan if you already know it's safe for you.",
     },
     grocery: {
       title: 'Grocery List',

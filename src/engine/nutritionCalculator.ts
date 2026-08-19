@@ -2,6 +2,14 @@ import type { ActivityLevel, Goal, Sex } from '../types/common';
 import type { NutritionInfo, Recipe } from '../types/recipe';
 import type { PlannedMeal } from '../types/plan';
 
+/** A profile shape minimal enough to reuse for both the real `Profile` type and lightweight
+ * targets elsewhere — only what calorie/protein target math actually needs. */
+interface TargetableProfile {
+  weightKg: number;
+  goal: Goal;
+  dailyCalorieTarget: number;
+}
+
 /** TDEE = BMR × activity multiplier — from sedentary (little/no exercise) to active (6-7x/week). */
 const ACTIVITY_MULTIPLIERS: Record<ActivityLevel, number> = {
   sedentary: 1.2,
@@ -52,8 +60,84 @@ export function calculateCalorieTarget(params: CalorieTargetParams): number {
 }
 
 /**
- * Sums nutrition across a day's planned meals, scaling each recipe's
- * per-serving nutrition by the meal's serving count.
+ * Grams of protein per kg of bodyweight, by goal. 0.8 g/kg is the standard RDA floor; the
+ * goal-driven cases go higher to preserve/build muscle — 1.6 g/kg while cutting calories
+ * (lose-weight) and 2.0 g/kg while actively building (gain-muscle), both within the ranges
+ * sports-nutrition guidance typically recommends.
+ */
+const PROTEIN_G_PER_KG: Record<Goal, number> = {
+  'lose-weight': 1.6,
+  maintain: 0.8,
+  'gain-muscle': 2.0,
+  'eat-healthier': 0.8,
+  'save-time': 0.8,
+  unsure: 0.8,
+};
+
+/** Daily protein target (grams) for a profile, scaled by bodyweight and goal. */
+export function calculateProteinTarget(profile: { weightKg: number; goal: Goal }): number {
+  return Math.round(profile.weightKg * PROTEIN_G_PER_KG[profile.goal]);
+}
+
+/** Average daily calorie target across the profiles sharing a plan (0 if there are none). */
+export function averageDailyCalorieTarget(profiles: TargetableProfile[]): number {
+  if (profiles.length === 0) return 0;
+  return profiles.reduce((sum, p) => sum + p.dailyCalorieTarget, 0) / profiles.length;
+}
+
+/** Average daily protein target across the profiles sharing a plan (0 if there are none). */
+export function averageDailyProteinTarget(profiles: TargetableProfile[]): number {
+  if (profiles.length === 0) return 0;
+  return profiles.reduce((sum, p) => sum + calculateProteinTarget(p), 0) / profiles.length;
+}
+
+/** A plan's calorie total should never exceed its target — except for a profile actively trying
+ * to gain weight/muscle, where a modest surplus is the point, capped at 200 kcal so "gaining"
+ * doesn't become "no ceiling at all". */
+const GAIN_WEIGHT_SURPLUS_CAP = 200;
+
+/**
+ * Hard daily calorie ceiling for the plan: the average target, plus a capped surplus if any
+ * profile sharing the plan is trying to gain weight/muscle. Generation treats this as a real
+ * upper bound (see planGenerator's calorie-budget filtering), not just a scoring preference —
+ * everywhere else in the engine aims *near* `averageDailyCalorieTarget`, but this is the number
+ * a day's total must never cross.
+ */
+export function averageDailyCalorieCeiling(profiles: TargetableProfile[]): number {
+  const target = averageDailyCalorieTarget(profiles);
+  if (target <= 0) return 0;
+  const allowsSurplus = profiles.some((p) => p.goal === 'gain-muscle');
+  return target + (allowsSurplus ? GAIN_WEIGHT_SURPLUS_CAP : 0);
+}
+
+/**
+ * Target (calories or grams) for one meal slot, given what's already been consumed today and
+ * how many slots — including this one — are left to fill. Spreading the *remaining* budget
+ * across the *remaining* slots (rather than every slot independently chasing a flat
+ * daily-total/meal-count average) lets a later pick compensate for an earlier one that ran
+ * under or over, instead of letting that drift compound across the whole day.
+ */
+export function remainingTargetPerSlot(
+  dailyTarget: number,
+  consumedSoFar: number,
+  remainingSlotsIncludingThis: number,
+): number {
+  if (remainingSlotsIncludingThis <= 0) return 0;
+  return Math.max(0, (dailyTarget - consumedSoFar) / remainingSlotsIncludingThis);
+}
+
+/**
+ * Sums nutrition across a day's planned meals for the profile eating the plan.
+ *
+ * `recipe.nutrition` is already per-serving (one portion), and a plan gives the
+ * profile exactly one portion per meal — so each meal always contributes exactly
+ * one serving's worth of nutrition, regardless of `meal.servings`. `meal.servings`
+ * tracks the *household's* batch size (how many people the recipe is cooked for,
+ * used to scale ingredient quantities for the grocery list — see
+ * `groceryAggregator.ts`) and must never scale the per-person calorie/macro total,
+ * or the total silently drifts whenever a recipe's default yield differs from the
+ * household size (e.g. a 6-serving recipe cooked for a 2-person household would
+ * otherwise get counted at 1/3 of its real calories).
  */
 export function calculateDailyTotals(
   meals: PlannedMeal[],
@@ -72,14 +156,13 @@ export function calculateDailyTotals(
   for (const meal of meals) {
     const recipe = recipes.find((r) => r.id === meal.recipeId);
     if (!recipe) continue;
-    const factor = meal.servings / recipe.servings;
-    totals.calories += recipe.nutrition.calories * factor;
-    totals.protein += recipe.nutrition.protein * factor;
-    totals.carbs += recipe.nutrition.carbs * factor;
-    totals.fat += recipe.nutrition.fat * factor;
-    totals.fiber += recipe.nutrition.fiber * factor;
-    totals.sugar += recipe.nutrition.sugar * factor;
-    totals.sodium += recipe.nutrition.sodium * factor;
+    totals.calories += recipe.nutrition.calories;
+    totals.protein += recipe.nutrition.protein;
+    totals.carbs += recipe.nutrition.carbs;
+    totals.fat += recipe.nutrition.fat;
+    totals.fiber += recipe.nutrition.fiber;
+    totals.sugar += recipe.nutrition.sugar;
+    totals.sodium += recipe.nutrition.sodium;
   }
 
   return totals;

@@ -13,6 +13,7 @@ import { generateWeeklyPlan } from '../engine/planGenerator';
 import { filterRecipes } from '../engine/recipeFilter';
 import { useTranslation } from '../hooks/useTranslation';
 import { useAccountStore } from '../stores/useAccountStore';
+import { useCustomRecipeStore } from '../stores/useCustomRecipeStore';
 import { useHistoryStore } from '../stores/useHistoryStore';
 import { usePlanStore } from '../stores/usePlanStore';
 import type { Profile } from '../types/account';
@@ -140,7 +141,15 @@ export function SwipeOnboardingPage() {
 
     const refreshedProfile = useAccountStore.getState().getActiveProfile()!;
     const recentRecipeIds = useHistoryStore.getState().getRecentRecipeIds(14);
-    const plan = generateWeeklyPlan(account, [refreshedProfile], allRecipes, recentRecipeIds, weekStart);
+    const customRecipes = useCustomRecipeStore.getState().recipes;
+    const plan = generateWeeklyPlan(
+      account,
+      [refreshedProfile],
+      allRecipes,
+      recentRecipeIds,
+      weekStart,
+      customRecipes,
+    );
 
     usePlanStore.getState().setPlan(plan);
 

@@ -57,4 +57,7 @@ export interface Recipe {
   seleniumRich: boolean;
   omega3Rich: boolean;
   isCroatianTraditional: boolean;
+  /** Set on recipes adapted from a user's own CustomRecipe (see engine/customRecipeAdapter.ts)
+   * so the scorer can weight them heavily — the user added it themselves, so they want it. */
+  isUserRecipe?: boolean;
 }

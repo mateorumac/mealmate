@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import {
+  AlertTriangle,
   CalendarRange,
   Clock,
   Download,
@@ -367,7 +368,7 @@ export function ProfilePage() {
           <Card>
             <SettingsRow icon={<UtensilsCrossed size={16} />} label={t.profile.mealsPerDay}>
               <div className="flex shrink-0 gap-2">
-                {[2, 3, 4].map((count) => (
+                {[3, 4, 5].map((count) => (
                   <Chip
                     key={count}
                     label={String(count)}
@@ -473,6 +474,8 @@ export function ProfilePage() {
         isOpen={deleteTarget !== null}
         onClose={() => setDeleteTarget(null)}
         title={t.profile.deleteProfile}
+        icon={<Trash2 size={22} strokeWidth={2.25} />}
+        tone="danger"
         actions={
           <>
             <Button
@@ -495,6 +498,7 @@ export function ProfilePage() {
         isOpen={redoConfirmOpen}
         onClose={() => setRedoConfirmOpen(false)}
         title={t.profile.redoSwipe}
+        icon={<RotateCcw size={22} strokeWidth={2.25} />}
         actions={
           <>
             <Button
@@ -515,6 +519,8 @@ export function ProfilePage() {
         isOpen={clearConfirmOpen}
         onClose={() => setClearConfirmOpen(false)}
         title={t.profile.clearData}
+        icon={<AlertTriangle size={22} strokeWidth={2.25} />}
+        tone="danger"
         actions={
           <>
             <Button

@@ -10,11 +10,12 @@ import { SwapSheet } from '../components/plan/SwapSheet';
 import { WeeklyPlanDesktop } from '../components/plan/WeeklyPlanDesktop';
 import { Button } from '../components/ui/Button';
 import { Modal } from '../components/ui/Modal';
-import { allRecipes, recipesById } from '../data/allRecipes';
 import { generateWeeklyPlan } from '../engine/planGenerator';
 import { useMediaQuery } from '../hooks/useMediaQuery';
+import { useMergedRecipes } from '../hooks/useMergedRecipes';
 import { useTranslation } from '../hooks/useTranslation';
 import { useAccountStore } from '../stores/useAccountStore';
+import { useCustomRecipeStore } from '../stores/useCustomRecipeStore';
 import { useHistoryStore } from '../stores/useHistoryStore';
 import { usePlanStore } from '../stores/usePlanStore';
 import type { MealPlan, PlannedMeal } from '../types/plan';
@@ -49,6 +50,7 @@ export function PlanPage() {
   const plan = usePlanStore((state) => state.getActivePlan());
   const lockMeal = usePlanStore((state) => state.lockMeal);
   const unlockMeal = usePlanStore((state) => state.unlockMeal);
+  const { recipes: allRecipes, recipesById } = useMergedRecipes();
 
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const [swapTarget, setSwapTarget] = useState<{ meal: PlannedMeal; dayDate: string } | null>(null);
@@ -72,7 +74,16 @@ export function PlanPage() {
     if (!account || !plan) return;
     const profiles = useAccountStore.getState().getAllActiveProfiles();
     const recentRecipeIds = useHistoryStore.getState().getRecentRecipeIds(14);
-    const fresh = generateWeeklyPlan(account, profiles, allRecipes, recentRecipeIds, parseISO(plan.weekStartDate));
+    const customRecipes = useCustomRecipeStore.getState().recipes;
+    const fresh = generateWeeklyPlan(
+      account,
+      profiles,
+      allRecipes,
+      recentRecipeIds,
+      parseISO(plan.weekStartDate),
+      customRecipes,
+      plan,
+    );
     usePlanStore.getState().setPlan(applyLockedMeals(plan, fresh));
     setRegenerateOpen(false);
   };
@@ -214,9 +225,10 @@ export function PlanPage() {
         isOpen={regenerateOpen}
         onClose={() => setRegenerateOpen(false)}
         title={t.plan.regenerateConfirm}
+        icon={<RefreshCw size={22} strokeWidth={2.25} />}
         actions={
           <>
-            <Button variant="secondary" onClick={() => setRegenerateOpen(false)}>
+            <Button variant="secondary" className="bg-surface! shadow-sm" onClick={() => setRegenerateOpen(false)}>
               {t.plan.cancel}
             </Button>
             <Button onClick={handleRegenerate}>{t.plan.confirm}</Button>

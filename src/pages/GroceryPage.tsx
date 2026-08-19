@@ -5,12 +5,12 @@ import { useNavigate } from 'react-router-dom';
 import { Button } from '../components/ui/Button';
 import { SectionLabel } from '../components/ui/SectionLabel';
 import { Toast } from '../components/ui/Toast';
-import { allRecipes } from '../data/allRecipes';
 import {
   aggregateGroceries,
   formatMeasurements,
   type GroceryItem as AggregatedItem,
 } from '../engine/groceryAggregator';
+import { useMergedRecipes } from '../hooks/useMergedRecipes';
 import { useTranslation } from '../hooks/useTranslation';
 import { useAccountStore } from '../stores/useAccountStore';
 import { useGroceryStore } from '../stores/useGroceryStore';
@@ -40,6 +40,7 @@ export function GroceryPage() {
   const checkedItems = useGroceryStore((state) => state.checkedItems);
   const toggleItem = useGroceryStore((state) => state.toggleItem);
   const clearChecks = useGroceryStore((state) => state.clearChecks);
+  const { recipes: allRecipes } = useMergedRecipes();
 
   const [collapsed, setCollapsed] = useState<Partial<Record<GroceryCategory, boolean>>>({});
   const [toastVisible, setToastVisible] = useState(false);
@@ -47,7 +48,7 @@ export function GroceryPage() {
   const groceryList = useMemo(() => {
     if (!plan || !account) return {};
     return aggregateGroceries(plan, allRecipes, account.settings.numberOfPeople, locale);
-  }, [plan, account, locale]);
+  }, [plan, account, locale, allRecipes]);
 
   const planId = plan?.id;
   const keyFor = (item: AggregatedItem) => `${planId}:${item.key}`;

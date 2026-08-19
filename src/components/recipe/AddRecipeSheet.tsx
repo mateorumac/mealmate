@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { BottomSheet } from '../ui/BottomSheet';
 import { Button } from '../ui/Button';
 import { Card } from '../ui/Card';
+import { Chip } from '../ui/Chip';
 import { Input } from '../ui/Input';
 import { NumberStepper } from '../ui/NumberStepper';
 import { useTranslation } from '../../hooks/useTranslation';
@@ -11,6 +12,7 @@ import {
   CustomRecipeIcon,
   DEFAULT_CUSTOM_RECIPE_ICON,
 } from '../../utils/customRecipeIcons';
+import type { MealType } from '../../types/common';
 import type { CustomIngredient, CustomRecipe } from '../../types/customRecipe';
 
 interface AddRecipeSheetProps {
@@ -20,10 +22,12 @@ interface AddRecipeSheetProps {
 }
 
 const EMPTY_INGREDIENT: CustomIngredient = { name: '', amount: 1, unit: '' };
+const MEAL_TYPES: MealType[] = ['breakfast', 'lunch', 'dinner', 'snack'];
 
 /** Bottom-sheet form for a user to type in their own recipe. Deliberately minimal — no
- * cuisine/allergen/nutrition fields, since custom recipes are reference-only and never enter
- * the Discover/Plan filtering engine (see CustomRecipe). */
+ * cuisine/allergen fields, since a custom recipe never enters the Discover swipe deck. Nutrition
+ * and meal-type ARE offered, but stay optional: only once both are filled in does the recipe
+ * become eligible for weekly meal plan generation (see CustomRecipe, customRecipeAdapter). */
 export function AddRecipeSheet({ isOpen, onClose, onSave }: AddRecipeSheetProps) {
   const { t } = useTranslation();
 
@@ -34,7 +38,18 @@ export function AddRecipeSheet({ isOpen, onClose, onSave }: AddRecipeSheetProps)
   const [servings, setServings] = useState(2);
   const [ingredients, setIngredients] = useState<CustomIngredient[]>([{ ...EMPTY_INGREDIENT }]);
   const [steps, setSteps] = useState<string[]>(['']);
+  const [mealTypes, setMealTypes] = useState<MealType[]>([]);
+  const [calories, setCalories] = useState(0);
+  const [protein, setProtein] = useState(0);
+  const [carbs, setCarbs] = useState(0);
+  const [fat, setFat] = useState(0);
   const [error, setError] = useState<string | null>(null);
+
+  const toggleMealType = (mealType: MealType) => {
+    setMealTypes((prev) =>
+      prev.includes(mealType) ? prev.filter((m) => m !== mealType) : [...prev, mealType],
+    );
+  };
 
   const reset = () => {
     setIcon(DEFAULT_CUSTOM_RECIPE_ICON);
@@ -44,6 +59,11 @@ export function AddRecipeSheet({ isOpen, onClose, onSave }: AddRecipeSheetProps)
     setServings(2);
     setIngredients([{ ...EMPTY_INGREDIENT }]);
     setSteps(['']);
+    setMealTypes([]);
+    setCalories(0);
+    setProtein(0);
+    setCarbs(0);
+    setFat(0);
     setError(null);
   };
 
@@ -84,9 +104,18 @@ export function AddRecipeSheet({ isOpen, onClose, onSave }: AddRecipeSheetProps)
       .map((ing) => ({ ...ing, name: ing.name.trim(), unit: ing.unit.trim() }))
       .filter((ing) => ing.name.length > 0);
 
+    // Plan-eligible only once there's at least one meal type and some calories entered — a
+    // recipe with mealType but no macros filled in stays reference-only rather than silently
+    // scoring as a 0-calorie meal.
+    const isPlanEligible = mealTypes.length > 0 && calories > 0;
+
     onSave({
       icon,
       name: trimmedName,
+      mealType: mealTypes.length > 0 ? mealTypes : undefined,
+      nutrition: isPlanEligible
+        ? { calories, protein, carbs, fat, fiber: 0, sugar: 0, sodium: 0 }
+        : undefined,
       prepTime,
       cookTime,
       servings,
@@ -153,6 +182,51 @@ export function AddRecipeSheet({ isOpen, onClose, onSave }: AddRecipeSheetProps)
             <NumberStepper value={servings} onChange={setServings} min={1} max={20} />
           </div>
         </Card>
+
+        <div className="flex flex-col gap-3">
+          <h3 className="text-sm font-bold text-text-primary">{t.recipe.mealPlanSection}</h3>
+
+          <div className="flex flex-col gap-2">
+            <p className="text-sm font-medium text-text-secondary">{t.recipe.mealTypeLabel}</p>
+            <div className="flex flex-wrap gap-2">
+              {MEAL_TYPES.map((mealType) => (
+                <Chip
+                  key={mealType}
+                  label={t.meals[mealType]}
+                  selected={mealTypes.includes(mealType)}
+                  onClick={() => toggleMealType(mealType)}
+                />
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-1">
+            <p className="text-sm font-medium text-text-secondary">{t.recipe.nutritionLabel}</p>
+            <p className="text-xs text-text-tertiary">{t.recipe.nutritionHint}</p>
+          </div>
+          <Card className="flex flex-col divide-y divide-border !p-0">
+            <div className="flex items-center justify-between gap-4 p-4">
+              <span className="text-sm font-medium text-text-primary">{t.plan.calories}</span>
+              <NumberStepper value={calories} onChange={setCalories} min={0} max={2000} step={10} />
+            </div>
+            <div className="flex items-center justify-between gap-4 p-4">
+              <span className="text-sm font-medium text-text-primary">{t.plan.protein}</span>
+              <NumberStepper value={protein} onChange={setProtein} min={0} max={200} />
+            </div>
+            <div className="flex items-center justify-between gap-4 p-4">
+              <span className="text-sm font-medium text-text-primary">{t.plan.carbs}</span>
+              <NumberStepper value={carbs} onChange={setCarbs} min={0} max={300} />
+            </div>
+            <div className="flex items-center justify-between gap-4 p-4">
+              <span className="text-sm font-medium text-text-primary">{t.plan.fat}</span>
+              <NumberStepper value={fat} onChange={setFat} min={0} max={200} />
+            </div>
+          </Card>
+
+          {mealTypes.length > 0 && (
+            <p className="text-xs text-text-tertiary">{t.recipe.nutritionSafetyNote}</p>
+          )}
+        </div>
 
         <div className="flex flex-col gap-2.5">
           <h3 className="text-sm font-bold text-text-primary">{t.recipe.ingredients}</h3>

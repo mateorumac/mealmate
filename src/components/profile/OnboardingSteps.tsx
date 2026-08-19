@@ -1131,7 +1131,7 @@ export function StepBiometrics({ data, update }: StepProps) {
 const HOUSEHOLD_GRADIENT = 'linear-gradient(155deg, #e6f4ea, #bfe0cb)';
 const HOUSEHOLD_BORDER = 'rgba(2, 90, 57, 0.22)';
 
-const MEAL_COUNTS = [2, 3, 4];
+const MEAL_COUNTS = [3, 4, 5];
 
 export function StepHousehold({ data, update }: StepProps) {
   const { t } = useTranslation();
