@@ -14,6 +14,10 @@ interface LanguageSwitcherProps {
    * app — chips, active nav, steppers. 'forest' opts into the deeper logo green reserved for
    * surfaces where the wordmark itself sets the color bar, e.g. the welcome screen. */
   tone?: 'primary' | 'forest';
+  /** Fixed width per option button, replacing the default text-hugging horizontal padding — lets
+   * a caller line this control up with a sibling toggle of a known width (e.g. the profile page's
+   * start-day toggle), without affecting other call sites. */
+  optionWidthClassName?: string;
 }
 
 const TONE_CLASSES: Record<NonNullable<LanguageSwitcherProps['tone']>, string> = {
@@ -21,7 +25,7 @@ const TONE_CLASSES: Record<NonNullable<LanguageSwitcherProps['tone']>, string> =
   forest: 'bg-brand-forest text-white',
 };
 
-export function LanguageSwitcher({ tone = 'primary' }: LanguageSwitcherProps) {
+export function LanguageSwitcher({ tone = 'primary', optionWidthClassName }: LanguageSwitcherProps) {
   const locale = useLanguageStore((state) => state.locale);
   const setLocale = useLanguageStore((state) => state.setLocale);
 
@@ -34,7 +38,7 @@ export function LanguageSwitcher({ tone = 'primary' }: LanguageSwitcherProps) {
           onClick={() => setLocale(option.locale)}
           aria-label={option.label}
           aria-pressed={locale === option.locale}
-          className={`flex h-7 items-center justify-center rounded-full px-3 text-xs font-bold tracking-wide transition-colors ${
+          className={`flex h-7 items-center justify-center rounded-full text-xs font-bold tracking-wide transition-colors ${optionWidthClassName ?? 'px-3'} ${
             locale === option.locale
               ? TONE_CLASSES[tone]
               : 'text-text-secondary hover:text-text-primary'

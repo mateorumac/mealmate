@@ -100,7 +100,7 @@ export function GroceryPage() {
   const checkedCount = boughtItems.length;
 
   return (
-    <div className="relative flex min-h-svh flex-col pb-10">
+    <div className="relative flex min-h-svh flex-col pb-6">
       {/* Calms the app-wide decorative background (see base.css) behind this page's content —
           the illustration is tuned for the welcome screen's near-empty canvas and reads as too
           busy once dense grocery cards sit on top of it. */}

@@ -224,15 +224,24 @@ export function ProfilePage() {
     .sort((a, b) => b.date.localeCompare(a.date));
 
   return (
-    <div className="relative flex min-h-svh flex-col pb-10">
+    <div className="relative flex min-h-svh flex-col pb-8">
       {/* Calms the app-wide decorative background (see base.css) behind this page's content —
           the illustration is tuned for the welcome screen's near-empty canvas and reads as too
           busy once dense settings cards sit on top of it. */}
       <div className="absolute inset-0 -z-10 bg-surface-secondary/75" />
 
       <header className="sticky top-0 z-10 rounded-b-[28px] bg-surface/85 pb-4 shadow-[0_16px_32px_-20px_rgba(15,23,42,0.35)] backdrop-blur-xl">
-        <div className="px-4 pt-[max(0.75rem,env(safe-area-inset-top))]">
+        <div className="flex items-center justify-between gap-3 px-4 pt-[max(0.75rem,env(safe-area-inset-top))]">
           <h1 className="font-cursive text-3xl text-text-primary">{t.nav.profile}</h1>
+
+          <button
+            type="button"
+            onClick={() => navigate('/onboarding', { state: { returnTo: 'profile' } })}
+            className="group flex shrink-0 items-center gap-1.5 rounded-full bg-gradient-to-b from-brand-primary to-brand-forest py-2 pl-3 pr-3.5 text-sm font-semibold text-white shadow-[0_6px_16px_-4px_rgba(2,90,57,0.55)] ring-1 ring-inset ring-white/15 transition-all hover:shadow-[0_8px_20px_-4px_rgba(2,90,57,0.65)] hover:brightness-105 active:scale-[0.97] active:brightness-95"
+          >
+            <Plus size={16} strokeWidth={2.5} className="shrink-0 transition-transform group-active:rotate-90" />
+            <span className="whitespace-nowrap">{t.profile.addProfile}</span>
+          </button>
         </div>
       </header>
 
@@ -347,16 +356,6 @@ export function ProfilePage() {
               </div>
             );
           })}
-
-          <Button
-            variant="secondary"
-            fullWidth
-            className="bg-surface! shadow-sm"
-            onClick={() => navigate('/onboarding', { state: { returnTo: 'profile' } })}
-          >
-            <Plus size={18} />
-            {t.profile.addProfile}
-          </Button>
         </section>
 
         {/* Preferences */}
@@ -391,24 +390,32 @@ export function ProfilePage() {
 
           <Card>
             <SettingsRow icon={<CalendarRange size={16} />} label={t.profile.startDay}>
-              <div className="flex shrink-0 gap-2">
-                <Chip
-                  label={t.days.short.mon}
-                  selected={account.settings.planStartDay === 0}
-                  onClick={() => updateSettings({ planStartDay: 0 })}
-                />
-                <Chip
-                  label={t.days.short.sun}
-                  selected={account.settings.planStartDay === 6}
-                  onClick={() => updateSettings({ planStartDay: 6 })}
-                />
+              <div className="inline-flex shrink-0 items-center gap-0.5 rounded-full border border-border/60 bg-surface/90 p-1 shadow-sm backdrop-blur-sm">
+                {([
+                  { day: 0, label: t.days.short.mon },
+                  { day: 6, label: t.days.short.sun },
+                ] as const).map(({ day, label }) => (
+                  <button
+                    key={day}
+                    type="button"
+                    onClick={() => updateSettings({ planStartDay: day })}
+                    aria-pressed={account.settings.planStartDay === day}
+                    className={`flex h-7 w-10 items-center justify-center rounded-full text-xs font-bold tracking-wide transition-colors ${
+                      account.settings.planStartDay === day
+                        ? 'bg-brand-primary text-white'
+                        : 'text-text-secondary hover:text-text-primary'
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
               </div>
             </SettingsRow>
           </Card>
 
           <Card>
             <SettingsRow icon={<Globe2 size={16} />} label={t.profile.languageLabel}>
-              <LanguageSwitcher />
+              <LanguageSwitcher optionWidthClassName="w-10" />
             </SettingsRow>
           </Card>
         </section>
