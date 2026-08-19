@@ -156,6 +156,9 @@ export const ingredientDictionary: Record<string, string> = {
   raspberries: 'maline',
   blackberry: 'kupina',
   blackberries: 'kupine',
+  berry: 'bobica',
+  berries: 'bobice',
+  'mixed berries': 'mješano bobičasto voće',
   grape: 'grožđe',
   grapes: 'grožđe',
   pear: 'kruška',
@@ -542,20 +545,20 @@ function stripParenthetical(name: string): string {
 }
 
 /**
- * Translates an English ingredient name to Croatian.
- * Tries, in order: direct match, match after stripping parentheticals,
- * then the longest dictionary key that appears as a substring of the name.
- * Falls back to the original English string if nothing matches.
+ * Resolves an English ingredient name to the dictionary key it matches, trying in order: direct
+ * match, match after stripping parentheticals, then the longest dictionary key that appears as a
+ * substring of the name (so "squeezed lemon" or "Lemon, cut into wedges" both resolve to the
+ * "lemon" key). Returns null if nothing matches. Exported separately from `translateIngredient`
+ * so other code (grocery list merging) can key off the same matched *concept*, not just its
+ * Croatian translation.
  */
-export function translateIngredient(english: string): string {
+export function resolveIngredientKey(english: string): string | null {
   const normalized = english.trim().toLowerCase();
 
-  const direct = ingredientDictionary[normalized];
-  if (direct) return direct;
+  if (ingredientDictionary[normalized]) return normalized;
 
   const stripped = stripParenthetical(normalized);
-  const strippedMatch = ingredientDictionary[stripped];
-  if (strippedMatch) return strippedMatch;
+  if (ingredientDictionary[stripped]) return stripped;
 
   let bestKey: string | null = null;
   for (const key of Object.keys(ingredientDictionary)) {
@@ -565,7 +568,16 @@ export function translateIngredient(english: string): string {
       }
     }
   }
-  if (bestKey) return ingredientDictionary[bestKey];
+  return bestKey;
+}
 
-  return english;
+/**
+ * Translates an English ingredient name to Croatian.
+ * Tries, in order: direct match, match after stripping parentheticals,
+ * then the longest dictionary key that appears as a substring of the name.
+ * Falls back to the original English string if nothing matches.
+ */
+export function translateIngredient(english: string): string {
+  const key = resolveIngredientKey(english);
+  return key ? ingredientDictionary[key] : english;
 }

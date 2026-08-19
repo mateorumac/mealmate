@@ -18,6 +18,8 @@ interface PluralForms {
 
 type UnitTranslation = PluralForms | string;
 
+type Gender = 'm' | 'f' | 'n';
+
 /** Croatian noun-plural category for a (possibly non-integer) quantity, per the standard
  * Slavic one/few/many rule. Non-integer amounts (e.g. 1.5) always use the "many" (genitive
  * plural) form, matching how these read naturally in Croatian. */
@@ -126,6 +128,49 @@ const CONCEPT_FORMS: Record<string, UnitTranslation> = {
   fillet: 'file',
 };
 
+/**
+ * Grammatical gender of each noun concept's Croatian translation, used only to pick the
+ * matching form of a preceding size adjective ("small"/"medium"/"large" — see
+ * `SIZE_ADJECTIVE_FORMS`). Croatian adjectives agree with the noun they modify, so "large bunch"
+ * must render as "velika vezica" (feminine, matching "vezica") rather than the fixed neuter
+ * "veliko vezica" a gender-blind translation would produce. Concepts not listed here (g, ml, kom,
+ * ...) never appear after a size word in practice, so they're left out.
+ */
+const CONCEPT_GENDER: Partial<Record<string, Gender>> = {
+  tbsp: 'f', tsp: 'f', cup: 'f',
+  clove: 'm', slice: 'f', piece: 'm',
+  can: 'f', jar: 'f', container: 'f',
+  pinch: 'm', dash: 'f', head: 'f', handful: 'f', stalk: 'f', bunch: 'f', sprig: 'f',
+  serving: 'f', box: 'f', bag: 'f', drop: 'f', strip: 'f',
+  leaf: 'm', stick: 'm', loaf: 'f', package: 'n', sheet: 'm', scoop: 'f', cube: 'f', link: 'f',
+  inch: 'm', gallon: 'm', pint: 'f', fillet: 'm',
+};
+
+/** Gender- and number-specific forms of each size adjective — it has to agree with its noun on
+ * both, e.g. "2 vezice" (few, feminine) takes "male vezice", not the singular "mala vezice" nor
+ * the masculine "mali vezice". "extra"/"jumbo" are invariant loanwords, so only
+ * "small"/"medium"/"large" need this. Croatian's genitive plural ("many", 5+) drops the gender
+ * distinction entirely — "velikih" covers all three — same as most Croatian adjectives. The
+ * neuter "one" form doubles as the default when a size word has no recognized noun after it
+ * (matches the previous gender-blind translation). */
+const SIZE_ADJECTIVE_FORMS: Partial<Record<string, Record<Gender, PluralForms>>> = {
+  small: {
+    m: { one: 'mali', few: 'mali', many: 'malih' },
+    f: { one: 'mala', few: 'male', many: 'malih' },
+    n: { one: 'malo', few: 'mala', many: 'malih' },
+  },
+  medium: {
+    m: { one: 'srednji', few: 'srednji', many: 'srednjih' },
+    f: { one: 'srednja', few: 'srednje', many: 'srednjih' },
+    n: { one: 'srednje', few: 'srednja', many: 'srednjih' },
+  },
+  large: {
+    m: { one: 'veliki', few: 'veliki', many: 'velikih' },
+    f: { one: 'velika', few: 'velike', many: 'velikih' },
+    n: { one: 'veliko', few: 'velika', many: 'velikih' },
+  },
+};
+
 /** Units already stored in Croatian by the hand-written recipes (croatian-recipes.ts / the
  * starter set) — left exactly as-is rather than run through the English-word dictionary. */
 const PASSTHROUGH_UNITS = new Set([
@@ -146,9 +191,20 @@ function translateWord(word: string, amount: number): string | null {
  * passes through unchanged. Unrecognized words are left as-is rather than dropped, so an
  * un-mapped unit degrades to "looks English" instead of disappearing.
  */
+/** English plural override for a concept whose canonical stored unit is its singular form (see
+ * `groceryAggregator`'s "serving"/"servings" merge, which always stores the singular "serving" so
+ * both spellings sum into one line) — English still needs "3 servings", not "3 serving". Empty
+ * for every other concept since kom/g/ml/... are spelled the same regardless of amount. */
+const EN_PLURAL: Partial<Record<string, string>> = { serving: 'servings' };
+
 export function translateUnit(rawUnit: string, amount: number, locale: Locale): string {
   const trimmed = rawUnit.trim();
-  if (!trimmed || locale !== 'hr') return trimmed;
+  if (!trimmed) return trimmed;
+
+  if (locale !== 'hr') {
+    const plural = EN_PLURAL[trimmed.toLowerCase()];
+    return plural && amount !== 1 ? plural : trimmed;
+  }
 
   const lower = trimmed.toLowerCase();
   if (PASSTHROUGH_UNITS.has(lower)) return trimmed;
@@ -160,7 +216,16 @@ export function translateUnit(rawUnit: string, amount: number, locale: Locale): 
 
   const tokens = trimmed.replace(/\./g, '').split(/\s+/).filter(Boolean);
   const translated = tokens
-    .map((token) => translateWord(token, amount) ?? token)
+    .map((token, index) => {
+      const concept = WORD_TO_CONCEPT[token.toLowerCase()];
+      const sizeForms = concept ? SIZE_ADJECTIVE_FORMS[concept] : undefined;
+      if (sizeForms) {
+        const nextConcept = WORD_TO_CONCEPT[(tokens[index + 1] ?? '').toLowerCase()];
+        const gender = (nextConcept && CONCEPT_GENDER[nextConcept]) || 'n';
+        return sizeForms[gender][pluralCategory(amount)];
+      }
+      return translateWord(token, amount) ?? token;
+    })
     .filter((token) => token !== '');
 
   return translated.length > 0 ? translated.join(' ') : trimmed;

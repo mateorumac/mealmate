@@ -1,3 +1,4 @@
+import { ingredientDictionary, resolveIngredientKey } from '../data/ingredient-dictionary';
 import type { GroceryCategory, Locale, LocalizedString } from '../types/common';
 import type { MealPlan } from '../types/plan';
 import type { Recipe } from '../types/recipe';
@@ -19,6 +20,119 @@ export interface GroceryItem {
 export type GroceryList = Partial<Record<GroceryCategory, GroceryItem[]>>;
 
 const DEFAULT_CATEGORY: GroceryCategory = 'pantry';
+
+/** Plausible singular forms of an English plural word, tried in order against the dictionary
+ * until one exists as a key — covers the regular pattern ("carrots" -> "carrot") and the common
+ * irregular ones food data actually uses ("berries" -> "berry", "tomatoes" -> "tomato", "leaves"
+ * -> "leaf"). Since "-ves" is ambiguous between the leaf/half pattern and words that just happen
+ * to end in "-ve" plus an "s" (clove -> cloves), both readings are offered and only whichever one
+ * is a real dictionary entry gets used. */
+function singularCandidates(word: string): string[] {
+  const candidates: string[] = [];
+  if (word.endsWith('ies')) candidates.push(`${word.slice(0, -3)}y`);
+  if (word.endsWith('ves')) candidates.push(`${word.slice(0, -1)}`, `${word.slice(0, -3)}f`);
+  if (word.endsWith('oes')) candidates.push(word.slice(0, -2));
+  if (word.endsWith('s') && !word.endsWith('ss')) candidates.push(word.slice(0, -1));
+  return candidates;
+}
+
+/**
+ * Maps a plural ingredient-dictionary key to its singular counterpart when both exist as
+ * separate entries — not just bare words ("carrots" -> "carrot", "tomatoes" -> "tomato") but the
+ * last word of a multi-word key too ("bay leaves" -> "bay leaf"), so grocery items differing only
+ * by grammatical number merge into one line regardless of which recipe happened to use which
+ * form. Built once from the dictionary itself rather than a hand-curated list, so it grows
+ * automatically as the dictionary does. A multi-word key only collapses when swapping just its
+ * last word for a singular form lands on another *existing* key — "cherry tomatoes" has no
+ * "cherry tomato" entry to collapse onto, so it correctly stays its own, genuinely different, line.
+ */
+const PLURAL_TO_SINGULAR_KEY: Record<string, string> = (() => {
+  const map: Record<string, string> = {};
+  for (const key of Object.keys(ingredientDictionary)) {
+    const words = key.split(' ');
+    const lastWord = words[words.length - 1];
+    for (const candidate of singularCandidates(lastWord)) {
+      if (candidate === lastWord) continue;
+      const candidateKey = [...words.slice(0, -1), candidate].join(' ');
+      if (ingredientDictionary[candidateKey]) {
+        map[key] = candidateKey;
+        break;
+      }
+    }
+  }
+  return map;
+})();
+
+/** Collapses a plural dictionary key onto its singular counterpart (see `PLURAL_TO_SINGULAR_KEY`),
+ * or returns the key unchanged if it isn't a recognized plural. */
+function collapsePlural(key: string): string {
+  return PLURAL_TO_SINGULAR_KEY[key] ?? key;
+}
+
+/**
+ * Maps a dictionary *translation* (lowercased) to the shortest dictionary key that produces it.
+ * The dictionary deliberately holds several English phrasings for the same physical product —
+ * "oats", "rolled oats", "oatmeal", and "old-fashioned oatmeal" all translate to "zobene
+ * pahuljice"; "okra" and "okra cut" both translate to "bamija" — because that's fine for display,
+ * but a grocery list must show those as one line, not one per phrasing. Picking the shortest key
+ * per translation gives a stable, deterministic representative without hand-listing every alias.
+ */
+const VALUE_TO_CANONICAL_KEY: Record<string, string> = (() => {
+  const map: Record<string, string> = {};
+  for (const key of Object.keys(ingredientDictionary)) {
+    const canonicalKey = collapsePlural(key);
+    const value = ingredientDictionary[key].trim().toLowerCase();
+    if (!map[value] || canonicalKey.length < map[value].length) {
+      map[value] = canonicalKey;
+    }
+  }
+  return map;
+})();
+
+/**
+ * Words that describe how a fresh ingredient was cut, portioned, or prepared rather than a
+ * different product — stripped before dictionary lookup so "garlic clove"/"garlic cloves" (their
+ * own dictionary entries, phrased differently on purpose for translation) resolve to plain
+ * "garlic" for merging, same as "ginger root" resolves to plain "ginger". Words that denote an
+ * actually different product a shopper buys separately (powder, paste, ground, dried, juice,
+ * zest, sauce, whole, ...) are deliberately left out.
+ */
+const MERGE_DESCRIPTOR_WORDS = new Set([
+  'clove', 'cloves', 'root', 'wedge', 'wedges', 'piece', 'pieces', 'slice', 'slices', 'sliced',
+  'strip', 'strips', 'half', 'halves', 'chopped', 'minced', 'grated', 'crushed', 'diced', 'peeled',
+  'thinly', 'roughly', 'freshly', 'finely',
+]);
+
+/** Drops any word in `MERGE_DESCRIPTOR_WORDS` from a lowercase ingredient name, e.g. "garlic
+ * cloves" -> "garlic". Punctuation is stripped to plain spaces first (recipe data is free text —
+ * "Bacon, cut into strips" would otherwise keep "cloves," glued to its comma and never match the
+ * word list). Returns the name unchanged if stripping would remove every word. */
+function stripMergeDescriptors(lowerName: string): string {
+  const kept = lowerName
+    .replace(/[^a-z0-9-]+/g, ' ')
+    .split(/\s+/)
+    .filter((word) => word && !MERGE_DESCRIPTOR_WORDS.has(word));
+  const result = kept.join(' ').trim();
+  return result || lowerName;
+}
+
+/** Canonical grouping key for an ingredient, based on its English name (the one consistent
+ * source across recipes) rather than the locale-specific display name — so "mrkva"/"mrkve" or
+ * "carrot"/"carrots" merge into a single grocery item no matter which locale the list is shown
+ * in. Resolves through the same dictionary matching `translateIngredient` uses (direct match,
+ * then stripped-parenthetical, then longest substring key) after first stripping preparation
+ * descriptors, so "squeezed lemon", "Lemon, cut into wedges", and "garlic cloves" all collapse
+ * onto their base ingredient instead of each becoming their own line — and any other dictionary
+ * entries that merely *translate* to the same word (see `VALUE_TO_CANONICAL_KEY`) fold together
+ * too. Falls back to the raw name unchanged when nothing matches. */
+function canonicalIngredientKey(englishName: string): string {
+  const lower = englishName.trim().toLowerCase();
+  const resolvedKey = resolveIngredientKey(stripMergeDescriptors(lower)) ?? resolveIngredientKey(lower);
+  if (!resolvedKey) return lower;
+  const singularKey = collapsePlural(resolvedKey);
+  const value = ingredientDictionary[singularKey].trim().toLowerCase();
+  return VALUE_TO_CANONICAL_KEY[value] ?? singularKey;
+}
 
 /**
  * Unit vocabulary used across recipe data, grouped into the three shapes a shopper actually
@@ -109,14 +223,97 @@ const STAPLE_SERVING_GRAMS: [pattern: RegExp, grams: number][] = [
   [/\bpotato/, 150],
 ];
 
-/** Grams for one serving of a recognized staple (rice, pasta, potatoes, ...), or null if the
- * ingredient isn't one we have a reference weight for. */
-function stapleServingGrams(englishName: string): number | null {
+/** Grams for one typical piece of a produce item whose recipes sometimes count it ("2 lemons",
+ * "3 cloves garlic") and sometimes measure it by weight or volume ("30 ml lemon juice", "10 ml
+ * garlic"). Converting the count to grams lets it merge with those other lines instead of sitting
+ * next to them as its own "kom" line. Order matters — more specific patterns (e.g. "clove") are
+ * checked before the bare ingredient name they belong to (e.g. "garlic"). */
+const PIECE_WEIGHT_GRAMS: [pattern: RegExp, grams: number][] = [
+  [/clove/, 5],
+  [/\bgarlic\b/, 5],
+  [/\blemon/, 100],
+  [/\blime\b/, 70],
+  [/\bavocado/, 200],
+  [/\bbanana/, 120],
+  [/\bshallot/, 25],
+  [/\bscallion|\bgreen onion/, 15],
+  [/\bonion\b/, 150],
+  [/\bcarrot/, 60],
+  [/\btomato/, 120],
+  [/\bbell pepper|\bpaprika\b/, 120],
+  [/\bchili|\bchile|\bjalape/, 15],
+];
+
+/** Grams for a one-inch piece of a produce item measured by length ("2 inch ginger", "1 inch
+ * piece of ginger") rather than weight — the only common case in the data is ginger, so this
+ * stays a single rough reference rather than a full table. */
+const INCH_WEIGHT_GRAMS: [pattern: RegExp, gramsPerInch: number][] = [[/\bginger\b/, 15]];
+
+/** Grams for one standard can of a few ingredients recipes sometimes count as cans instead of
+ * weighing ("0.5 can tomatoes", "1 can chickpeas"). A "large can" doubles this; a bare "can" or
+ * "small can" uses it as-is — can sizes vary in reality, but this is enough to combine with a
+ * gram amount of the same ingredient instead of leaving it as its own "0.5 limenki" line. */
+const CAN_GRAMS: [pattern: RegExp, grams: number][] = [
+  [/tomato/, 400],
+  [/bean/, 400],
+  [/chickpea/, 400],
+  [/\bcorn\b/, 350],
+  [/coconut milk/, 400],
+  [/pumpkin/, 400],
+];
+
+/** Grams for one typical retail package/bag of a few ingredients recipes sometimes count that
+ * way instead of weighing ("0.5 package spinach"). Rough reference, same spirit as `CAN_GRAMS`. */
+const PACKAGE_GRAMS: [pattern: RegExp, grams: number][] = [
+  [/spinach/, 280],
+  [/\bkale\b/, 200],
+  [/arugula|rocket|rikola/, 140],
+  [/mixed greens|salad greens|spring mix/, 140],
+  [/\btofu\b/, 400],
+  [/mushroom/, 230],
+];
+
+/** Looks up `englishName` against a regex → grams table, returning the first match's grams or
+ * null if nothing matches. Shared by every reference-weight table below (staples, pieces, cans,
+ * packages, ...) since they all follow the same "keyword against the English name" shape. */
+function lookupGrams(table: [pattern: RegExp, grams: number][], englishName: string): number | null {
   const name = englishName.toLowerCase();
-  for (const [pattern, grams] of STAPLE_SERVING_GRAMS) {
+  for (const [pattern, grams] of table) {
     if (pattern.test(name)) return grams;
   }
   return null;
+}
+
+/** Grams for one serving of a recognized staple (rice, pasta, potatoes, ...), or null if the
+ * ingredient isn't one we have a reference weight for. */
+function stapleServingGrams(englishName: string): number | null {
+  return lookupGrams(STAPLE_SERVING_GRAMS, englishName);
+}
+
+/** Grams for one typical piece of a recognized produce item (a clove of garlic, a lemon, ...),
+ * or null if the ingredient isn't one we have a reference weight for. */
+function pieceWeightGrams(englishName: string): number | null {
+  return lookupGrams(PIECE_WEIGHT_GRAMS, englishName);
+}
+
+/** Grams for a one-inch piece of a recognized produce item (ginger, ...), or null if the
+ * ingredient isn't one we have a reference weight for. */
+function inchWeightGrams(englishName: string): number | null {
+  return lookupGrams(INCH_WEIGHT_GRAMS, englishName);
+}
+
+/** Grams for one can of a recognized canned good, scaled up for a "large can", or null if the
+ * ingredient isn't one we have a reference weight for. */
+function canWeightGrams(englishName: string, rawUnit: string): number | null {
+  const grams = lookupGrams(CAN_GRAMS, englishName);
+  if (grams === null) return null;
+  return rawUnit.startsWith('large') ? grams * 2 : grams;
+}
+
+/** Grams for one retail package of a recognized ingredient, or null if the ingredient isn't one
+ * we have a reference weight for. */
+function packageWeightGrams(englishName: string): number | null {
+  return lookupGrams(PACKAGE_GRAMS, englishName);
 }
 
 /** Maps a raw unit to a common unit it can be summed under, or null if it doesn't convert. */
@@ -180,20 +377,40 @@ function capitalizeName(name: LocalizedString): LocalizedString {
   return { hr: capitalize(name.hr, 'hr'), en: capitalize(name.en, 'en') };
 }
 
-/** Rounds up to the nearest 0.5 — the only decimal a displayed amount is allowed to show — and
- * never down, so "2.7" reads as "3", not "2.5". A tiny epsilon absorbs floating-point noise
- * (e.g. an amount that's really exactly 3 but lands on 2.9999999999) so it doesn't round up
- * to the next half unit it doesn't need. */
-function roundUpToHalf(amount: number): number {
+/** Rounds up to the nearest `step` — never down, so a shopper always buys at least what the
+ * amount calls for (e.g. "2.7" reads as "3" at a 0.5 step, not "2.5"). A tiny epsilon absorbs
+ * floating-point noise (e.g. an amount that's really exactly 3 but lands on 2.9999999999) so it
+ * doesn't round up to the next step it doesn't need. A final rounding pass cleans up the float
+ * noise the multiply/divide can itself introduce (e.g. 1.2999999999999998 instead of 1.3). */
+function roundUpTo(amount: number, step: number): number {
   const EPSILON = 1e-9;
-  return Math.ceil(amount * 2 - EPSILON) / 2;
+  const rounded = Math.ceil(amount / step - EPSILON) * step;
+  return Math.round(rounded * 1e6) / 1e6;
 }
 
-/** "3 g" — rounds up to the nearest 0.5 and omits a blank unit. */
+/** Grams/millilitres large enough to read more naturally as kilograms/litres — e.g. "1.3 kg"
+ * instead of "1257.5 g". Below this a shopping list reads better in the smaller unit. */
+const LARGE_UNIT_THRESHOLD = 1000;
+const LARGE_UNIT: Record<string, string> = { g: 'kg', ml: 'l' };
+
+/** Converts a gram/millilitre amount to kilograms/litres once it crosses the threshold where
+ * that reads better on a shopping list, rounding up to the nearest 0.1 of the larger unit (finer
+ * than the 0.5 step small amounts use, since 0.5 kg/l is a needlessly coarse jump). Amounts below
+ * the threshold, or in any other unit, pass through unchanged. */
+function toDisplayUnit(amount: number, unit: string): GroceryMeasurement {
+  const largeUnit = amount >= LARGE_UNIT_THRESHOLD ? LARGE_UNIT[unit] : undefined;
+  if (!largeUnit) return { amount, unit };
+  return { amount: roundUpTo(amount / 1000, 0.1), unit: largeUnit };
+}
+
+/** "3 g" — rounds up to the nearest 0.5 (or, past 1000 g/ml, converts to kg/l and rounds to the
+ * nearest 0.1) and omits a blank unit. */
 export function formatMeasurement({ amount, unit }: GroceryMeasurement, locale: Locale): string {
-  const rounded = roundUpToHalf(amount);
-  const displayUnit = translateUnit(unit, rounded, locale);
-  return displayUnit.trim() ? `${rounded} ${displayUnit}` : `${rounded}`;
+  const { amount: displayAmount, unit: displayUnit } = toDisplayUnit(amount, unit);
+  const rounded =
+    displayUnit === unit ? roundUpTo(displayAmount, 0.5) : displayAmount; // already rounded by toDisplayUnit
+  const translatedUnit = translateUnit(displayUnit, rounded, locale);
+  return translatedUnit.trim() ? `${rounded} ${translatedUnit}` : `${rounded}`;
 }
 
 /** Joins every measurement line for an item into one display string, e.g. "2 small, 1 medium". */
@@ -230,23 +447,46 @@ export function aggregateGroceries(
       const scale = servings / recipe.servings;
 
       for (const ingredient of recipe.ingredients) {
-        const nameKey = ingredient.name[locale].trim().toLowerCase();
+        const nameKey = canonicalIngredientKey(ingredient.name.en);
         const category = ingredient.category ?? DEFAULT_CATEGORY;
         const scaledAmount = ingredient.amount * scale;
 
         const rawUnit = ingredient.unit.trim().toLowerCase();
         const isServingsUnit = rawUnit === 'serving' || rawUnit === 'servings';
-        const servingGrams = isServingsUnit ? stapleServingGrams(ingredient.name.en) : null;
+        const normalized = normalizeUnit(ingredient.unit);
+        const isCountUnit = normalized?.unit === 'kom';
+
+        // A count or "servings" amount converts to grams only when we have a reference weight
+        // for this specific ingredient (a clove of garlic, a serving of rice, ...) — otherwise
+        // it's left as-is below, same as any other unrecognized unit.
+        const gramsPerUnit = isServingsUnit
+          ? (stapleServingGrams(ingredient.name.en) ?? pieceWeightGrams(ingredient.name.en))
+          : isCountUnit
+            ? pieceWeightGrams(ingredient.name.en)
+            : rawUnit === 'inch'
+              ? inchWeightGrams(ingredient.name.en)
+              : rawUnit === 'can' || rawUnit === 'cans' || rawUnit === 'large can' || rawUnit === 'small can'
+                ? canWeightGrams(ingredient.name.en, rawUnit)
+                : rawUnit === 'pkg' || rawUnit === 'package' || rawUnit === 'packages' || rawUnit === 'packets'
+                  ? packageWeightGrams(ingredient.name.en)
+                  : null;
 
         let mergeUnit: string;
         let mergeAmount: number;
         let displayUnit: string;
-        if (servingGrams !== null) {
+        if (gramsPerUnit !== null) {
           mergeUnit = 'g';
-          mergeAmount = scaledAmount * servingGrams;
+          mergeAmount = scaledAmount * gramsPerUnit;
           displayUnit = 'g';
+        } else if (isServingsUnit) {
+          // Recipes spell this unit as either "serving" or "servings" depending on the amount
+          // they happened to write it with. Both mean the same thing, so always merge under the
+          // singular form — translateUnit pluralizes correctly either way at render time, once
+          // per the item's final summed amount rather than per source recipe.
+          mergeUnit = 'serving';
+          mergeAmount = scaledAmount;
+          displayUnit = 'serving';
         } else {
-          const normalized = normalizeUnit(ingredient.unit);
           mergeUnit = normalized ? normalized.unit : rawUnit;
           mergeAmount = normalized ? scaledAmount * normalized.factor : scaledAmount;
           displayUnit = normalized ? normalized.unit : ingredient.unit;

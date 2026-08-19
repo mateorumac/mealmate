@@ -272,7 +272,7 @@
       },
       {
         "name": {
-          "hr": "Pasirana rajčica",
+          "hr": "Usitnjena rajčica",
           "en": "Crushed tomatoes"
         },
         "amount": 500,
@@ -426,7 +426,7 @@
       {
         "name": {
           "hr": "Limun",
-          "en": "Lemon, juiced"
+          "en": "Lemon"
         },
         "amount": 1,
         "unit": "kom",
@@ -2004,7 +2004,7 @@
       },
       {
         "name": {
-          "hr": "Vrhnje",
+          "hr": "Kiselo vrhnje",
           "en": "Sour cream"
         },
         "amount": 300,
@@ -6298,7 +6298,7 @@
       {
         "name": {
           "en": "berries",
-          "hr": "berries"
+          "hr": "bobice"
         },
         "amount": 250,
         "unit": "g",
@@ -76448,7 +76448,7 @@
       {
         "name": {
           "en": "berries",
-          "hr": "berries"
+          "hr": "bobice"
         },
         "amount": 155,
         "unit": "g",
@@ -127462,7 +127462,7 @@
       },
       {
         "name": {
-          "hr": "Pasirana rajčica",
+          "hr": "Usitnjena rajčica",
           "en": "Crushed tomatoes"
         },
         "amount": 400,
@@ -127710,7 +127710,7 @@
       },
       {
         "name": {
-          "hr": "Pasirana rajčica",
+          "hr": "Usitnjena rajčica",
           "en": "Crushed tomatoes"
         },
         "amount": 500,
