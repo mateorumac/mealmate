@@ -15,15 +15,17 @@ export interface DayPlan {
 
 export interface MealPlan {
   id: string;
-  profileId: string;
+  ownerProfileId: string;
   weekStartDate: string;
   days: DayPlan[];
   createdAt: string;
+  /** Hash over the household's hard-constraint surface at generation time — see
+   * engine/household.ts#householdSignature. Absent (undefined) reads as stale. */
+  householdSignature?: string;
 }
 
 export interface HistoryEntry {
   id: string;
-  profileId: string;
   recipeId: string;
   mealType: MealType;
   date: string;
