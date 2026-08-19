@@ -1,7 +1,7 @@
-import { format, parseISO } from 'date-fns';
+import { format } from 'date-fns';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown, RefreshCw } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { DaySelector } from '../components/plan/DaySelector';
 import { MealCard } from '../components/plan/MealCard';
@@ -19,6 +19,7 @@ import { useCustomRecipeStore } from '../stores/useCustomRecipeStore';
 import { useHistoryStore } from '../stores/useHistoryStore';
 import { usePlanStore } from '../stores/usePlanStore';
 import type { MealPlan, PlannedMeal } from '../types/plan';
+import { resolveWeekStart } from '../utils/dates';
 
 /** Rebuilds a fresh plan for the same week but keeps every meal the user had locked. */
 function applyLockedMeals(previous: MealPlan, fresh: MealPlan): MealPlan {
@@ -56,6 +57,7 @@ export function PlanPage() {
   const [swapTarget, setSwapTarget] = useState<{ meal: PlannedMeal; dayDate: string } | null>(null);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [regenerateOpen, setRegenerateOpen] = useState(false);
+  const pageRef = useRef<HTMLDivElement>(null);
 
   const today = format(new Date(), 'yyyy-MM-dd');
   const activeDate = selectedDate ?? (plan?.days.some((d) => d.date === today) ? today : plan?.days[0]?.date ?? null);
@@ -75,17 +77,27 @@ export function PlanPage() {
     const profiles = useAccountStore.getState().getAllActiveProfiles();
     const recentRecipeIds = useHistoryStore.getState().getRecentRecipeIds(14);
     const customRecipes = useCustomRecipeStore.getState().recipes;
+    // Anchored to today, not the old plan.weekStartDate — regenerating mid-week should produce a
+    // full fresh 7-day window starting from the day the button was pressed, not re-roll days
+    // that have already elapsed.
+    const weekStart = resolveWeekStart(account.settings.planStartDay, { startFromToday: true });
     const fresh = generateWeeklyPlan(
       account,
       profiles,
       allRecipes,
       recentRecipeIds,
-      parseISO(plan.weekStartDate),
+      weekStart,
       customRecipes,
       plan,
     );
     usePlanStore.getState().setPlan(applyLockedMeals(plan, fresh));
     setRegenerateOpen(false);
+    // The fresh week now starts today, so drop any stale day selection (it may point past the
+    // new window's end) and land back on today rather than wherever the user had scrolled to
+    // pick Regenerate — the scrollable ancestor is MobileLayout/DesktopLayout's <main>, not this
+    // page itself, so it's reached via the DOM rather than a prop-drilled ref.
+    setSelectedDate(null);
+    pageRef.current?.closest('main')?.scrollTo({ top: 0, left: 0 });
   };
 
   if (!account || !activeProfile) return null;
@@ -101,7 +113,7 @@ export function PlanPage() {
   }
 
   return (
-    <div className="flex flex-col">
+    <div ref={pageRef} className="flex flex-col">
       <header className="sticky top-0 z-10 rounded-b-[28px] bg-surface/85 pb-2 shadow-[0_16px_32px_-20px_rgba(15,23,42,0.35)] backdrop-blur-xl">
         <div className="flex items-center justify-between px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
           <h1 className="font-cursive text-3xl text-text-primary">{t.plan.weeklyPlan}</h1>
@@ -178,14 +190,24 @@ export function PlanPage() {
       ) : (
         <>
           <div className="flex flex-col gap-3 px-4 pt-4">
-            {selectedDay?.meals.map((meal) => (
-              <MealCard
-                key={meal.id}
-                meal={meal}
-                recipe={recipesById.get(meal.recipeId)}
-                onSwap={() => setSwapTarget({ meal, dayDate: selectedDay.date })}
-                onToggleLock={() => handleToggleLock(meal)}
-              />
+            {selectedDay?.meals.map((meal, index) => (
+              // Keyed by recipeId, not meal.id: a meal keeps its id across a swap and across a
+              // locked carry-over, so only a slot whose recipe actually changed — freshly
+              // generated or just swapped — remounts and plays the entrance; an untouched or
+              // locked meal stays put with no motion at all.
+              <motion.div
+                key={meal.recipeId}
+                initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ duration: 0.32, delay: Math.min(index * 0.035, 0.21), ease: [0.16, 1, 0.3, 1] }}
+              >
+                <MealCard
+                  meal={meal}
+                  recipe={recipesById.get(meal.recipeId)}
+                  onSwap={() => setSwapTarget({ meal, dayDate: selectedDay.date })}
+                  onToggleLock={() => handleToggleLock(meal)}
+                />
+              </motion.div>
             ))}
           </div>
 

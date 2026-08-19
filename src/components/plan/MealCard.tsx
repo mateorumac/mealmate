@@ -1,4 +1,4 @@
-import { Clock, Flame, Lock, RefreshCw, Unlock } from 'lucide-react';
+import { BicepsFlexed, Clock, Flame, Lock, RefreshCw, Unlock } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { RecipeThumb } from '../recipe/RecipeThumb';
 import { useLocalized } from '../../hooks/useLocalized';
@@ -24,7 +24,9 @@ export function MealCard({ meal, recipe, onSwap, onToggleLock }: MealCardProps) 
   const totalTime = recipe.prepTime + recipe.cookTime;
 
   return (
-    <div className="flex items-center gap-3 rounded-2xl bg-surface p-3 shadow-sm">
+    // Same layered-shadow + hairline-ring depth language as the rest of the plan screen
+    // (NutritionSummary's card, the sticky header) instead of the flat default shadow-sm.
+    <div className="flex items-center gap-3 rounded-2xl bg-surface p-3 shadow-[0_10px_20px_-14px_rgba(15,23,42,0.35)] ring-1 ring-border/60">
       <button
         type="button"
         onClick={() => navigate(`/recipe/${recipe.id}`, { state: { backgroundLocation: location } })}
@@ -36,15 +38,25 @@ export function MealCard({ meal, recipe, onSwap, onToggleLock }: MealCardProps) 
             {t.meals[meal.mealType]}
           </span>
           <p className="truncate text-sm font-semibold text-text-primary">{loc(recipe.name)}</p>
-          <p className="mt-0.5 flex items-center gap-1 text-xs text-text-secondary">
-            <Clock size={12} className="shrink-0 text-sky-500" />
+          {/* Each value carries more visual weight than its unit — same value/label split as
+              NutritionSummary's macro row — so the numbers themselves read at a glance. */}
+          <p className="mt-1 flex items-center gap-1.5 whitespace-nowrap text-[13px] text-text-secondary">
+            <Clock size={14} strokeWidth={2.25} className="shrink-0 text-sky-500" />
             <span>
-              {totalTime} {t.plan.minutes}
+              <span className="font-semibold text-text-primary">{totalTime}</span> {t.plan.minutes}
             </span>
             <span className="text-text-tertiary">·</span>
-            <Flame size={12} className="shrink-0 text-orange-600" />
+            <Flame size={14} strokeWidth={2.25} className="shrink-0 text-orange-600" />
+            {/* "kcal" (not t.plan.calories, which spells the full word "Calories"/"Kalorije")
+                to keep this row short — the abbreviation itself is identical in every locale
+                this app supports. */}
             <span>
-              {Math.round(recipe.nutrition.calories)} {t.plan.calories}
+              <span className="font-semibold text-text-primary">{Math.round(recipe.nutrition.calories)}</span> kcal
+            </span>
+            <span className="text-text-tertiary">·</span>
+            <BicepsFlexed size={14} strokeWidth={2.25} className="shrink-0 text-rose-500" />
+            <span>
+              <span className="font-semibold text-text-primary">{Math.round(recipe.nutrition.protein)}</span> g
             </span>
           </p>
         </div>

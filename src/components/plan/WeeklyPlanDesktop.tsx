@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { Flame, Lock, RefreshCw, Unlock } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { RecipeThumb } from '../recipe/RecipeThumb';
@@ -33,12 +34,21 @@ export function WeeklyPlanDesktop({ plan, recipesById, onSwap, onToggleLock }: W
               <p className="text-sm font-bold text-text-primary">{dateObj.getDate()}</p>
             </div>
 
-            {day.meals.map((meal) => {
+            {day.meals.map((meal, index) => {
               const recipe = recipesById.get(meal.recipeId);
               if (!recipe) return null;
 
               return (
-                <div key={meal.id} className="group relative rounded-xl bg-surface p-2 shadow-sm">
+                // Keyed by recipeId, not meal.id — see PlanPage's mobile list for why: only a
+                // slot whose recipe actually changed (regenerated or swapped) remounts and plays
+                // the entrance; a locked or untouched meal stays put with no motion.
+                <motion.div
+                  key={meal.recipeId}
+                  initial={{ opacity: 0, y: 10, scale: 0.98 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  transition={{ duration: 0.32, delay: Math.min(index * 0.035, 0.21), ease: [0.16, 1, 0.3, 1] }}
+                  className="group relative rounded-xl bg-surface p-2 shadow-sm"
+                >
                   <button
                     type="button"
                     onClick={() => navigate(`/recipe/${recipe.id}`, { state: { backgroundLocation: location } })}
@@ -74,7 +84,7 @@ export function WeeklyPlanDesktop({ plan, recipesById, onSwap, onToggleLock }: W
                       {meal.locked ? <Lock size={12} /> : <Unlock size={12} />}
                     </button>
                   </div>
-                </div>
+                </motion.div>
               );
             })}
           </div>
