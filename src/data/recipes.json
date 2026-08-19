@@ -272,7 +272,7 @@
       },
       {
         "name": {
-          "hr": "Usitnjena rajčica",
+          "hr": "Pasirana rajčica",
           "en": "Crushed tomatoes"
         },
         "amount": 500,
@@ -426,7 +426,7 @@
       {
         "name": {
           "hr": "Limun",
-          "en": "Lemon"
+          "en": "Lemon, juiced"
         },
         "amount": 1,
         "unit": "kom",
@@ -588,7 +588,7 @@
       },
       {
         "name": {
-          "hr": "Crni papar",
+          "hr": "Papar",
           "en": "Black pepper"
         },
         "amount": 1,
@@ -2004,7 +2004,7 @@
       },
       {
         "name": {
-          "hr": "Kiselo vrhnje",
+          "hr": "Vrhnje",
           "en": "Sour cream"
         },
         "amount": 300,
@@ -2238,43 +2238,43 @@
     "steps": [
       {
         "en": "Preheat the oven to 375 degrees F.",
-        "hr": "Preheat the oven to 375 degrees F."
+        "hr": "Zagrijte pećnicu na 190°C."
       },
       {
         "en": "Cut the bread into  inch cubes.",
-        "hr": "Cut the bread into  inch cubes."
+        "hr": "Narežite kruh na kockice od oko 2,5 cm."
       },
       {
         "en": "Place them on a baking sheet.",
-        "hr": "Place them on a baking sheet."
+        "hr": "Rasporedite ih na pleh."
       },
       {
         "en": "Toss with 2 tablespoons of olive oil and then generously sprinkle with Italian herb seasoning. (I use McCormick spice grinder.)",
-        "hr": "Toss with 2 tablespoons of olive oil and then generously sprinkle with Italian herb seasoning. (I use McCormick spice grinder.)"
+        "hr": "Prelijte s 2 žlice maslinovog ulja i obilno pospite talijanskim začinskim biljem."
       },
       {
         "en": "Toss bread cubes for 15 minutes, flipping halfway through.",
-        "hr": "Toss bread cubes for 15 minutes, flipping halfway through."
+        "hr": "Pecite kockice kruha 15 minuta, okrenuvši ih na pola vremena pečenja."
       },
       {
         "en": "Place toasted bread, tomatoes, cucumber, and mozzarella in a salad bowl.",
-        "hr": "Place toasted bread, tomatoes, cucumber, and mozzarella in a salad bowl."
+        "hr": "Stavite tostirani kruh, rajčice, krastavac i mozzarellu u zdjelu za salatu."
       },
       {
         "en": "Drizzle with vinaigrette.",
-        "hr": "Drizzle with vinaigrette."
+        "hr": "Prelijte vinaigrette preljevom."
       },
       {
         "en": "Sprinkle with fresh basil.",
-        "hr": "Sprinkle with fresh basil."
+        "hr": "Pospite svježim bosiljkom."
       },
       {
         "en": "In a bowl combine garlic, mustard, and vinegar. Using an emulsion blender slowly add in olive oil. Blend until emulsion is created.",
-        "hr": "In a bowl combine garlic, mustard, and vinegar. Using an emulsion blender slowly add in olive oil. Blend until emulsion is created."
+        "hr": "U zdjeli pomiješajte češnjak, senf i ocat. Štapnim mikserom polako umiješajte maslinovo ulje. Miksajte dok se ne stvori emulzija."
       },
       {
         "en": "Add salt and pepper to season.",
-        "hr": "Add salt and pepper to season."
+        "hr": "Začinite soli i paprom."
       }
     ],
     "nutrition": {
@@ -3804,19 +3804,19 @@
     "steps": [
       {
         "en": "Soak the cashews overnight in water.Preheat the oven to 200C/~395 F. Chop the cauliflower into florets and toss with the olive oil and ground cumin. Roast for 20-25 minutes until golden.To make the sauce, add all ingredients except the water and salt to a food processor. While blending, drizzle in the water a little at a time until the sauce starts to become smooth. Continue processing, scraping down the sides or adding additional water as needed, until the sauce is as smooth as your food processor can make it.",
-        "hr": "Soak the cashews overnight in water.Preheat the oven to 200C/~395 F. Chop the cauliflower into florets and toss with the olive oil and ground cumin. Roast for 20-25 minutes until golden.To make the sauce, add all ingredients except the water and salt to a food processor. While blending, drizzle in the water a little at a time until the sauce starts to become smooth. Continue processing, scraping down the sides or adding additional water as needed, until the sauce is as smooth as your food processor can make it."
+        "hr": "Namočite indijske oraščiće preko noći u vodi. Zagrijte pećnicu na 200°C. Narežite cvjetaču na cvjetiće i premažite maslinovim uljem i mljevenim kuminom. Pecite 20-25 minuta dok ne porumeni. Za umak stavite sve sastojke osim vode i soli u multipraktik. Dok miksate, postupno dolijevajte vodu dok umak ne postane glatkiji. Nastavite miksati, po potrebi struganjem stijenki i dolijevanjem vode, dok umak ne postane što glađi."
       },
       {
         "en": "Add salt to taste.Boil the quinoa in a saucepan for 10 minutes then drain and set aside. Meanwhile, chop the kale and red cabbage into thin strips and saute in a frying pan with the minced garlic clove over a medium heat until wilted.",
-        "hr": "Add salt to taste.Boil the quinoa in a saucepan for 10 minutes then drain and set aside. Meanwhile, chop the kale and red cabbage into thin strips and saute in a frying pan with the minced garlic clove over a medium heat until wilted."
+        "hr": "Dodajte sol po ukusu. Kuhajte kvinoju u loncu 10 minuta, zatim ocijedite i odložite sa strane. U međuvremenu narežite kelj i crveni kupus na tanke trake i pirjajte u tavi sa sjeckanim češnjakom na srednjoj vatri dok ne omlitave."
       },
       {
         "en": "Add in the quinoa and toss so everything is mixed together.",
-        "hr": "Add in the quinoa and toss so everything is mixed together."
+        "hr": "Dodajte kvinoju i promiješajte da se sve dobro sjedini."
       },
       {
         "en": "Place some of the kale mixture in the bottom of a bowl and top with sliced avocado, some of the roasted cauliflower, a drizzle of the tahini sauce and if desired, sprinkle some cress on the top.",
-        "hr": "Place some of the kale mixture in the bottom of a bowl and top with sliced avocado, some of the roasted cauliflower, a drizzle of the tahini sauce and if desired, sprinkle some cress on the top."
+        "hr": "Stavite dio smjese od kelja na dno zdjelice, na vrh dodajte narezani avokado, dio pečene cvjetače, malo tahini umaka i, ako želite, pospite malo vrtne grbice."
       }
     ],
     "nutrition": {
@@ -4553,15 +4553,15 @@
     "steps": [
       {
         "en": "First, chop the iceberg lettuce and place in a large bowl.Wash and dice the tomatoes, cucumber, green peppers, and carrot into pieces.Ad them to the bowl with chopped lettuce.Prepare quinoa according to package instructions.",
-        "hr": "First, chop the iceberg lettuce and place in a large bowl.Wash and dice the tomatoes, cucumber, green peppers, and carrot into pieces.Ad them to the bowl with chopped lettuce.Prepare quinoa according to package instructions."
+        "hr": "Prvo nasjeckajte ledenu salatu i stavite je u veliku zdjelu. Operite i narežite rajčice, krastavac, zelenu papriku i mrkvu na komadiće te ih dodajte u zdjelu s narezanom salatom. Pripremite kvinoju prema uputama na pakiranju."
       },
       {
         "en": "Add the cooked quinoa to the salad bowl.Season with some salt and black pepper.Next, add the olive tapenade, vinegar, and extra virgin olive oil to the bowl and to stir everything very well.",
-        "hr": "Add the cooked quinoa to the salad bowl.Season with some salt and black pepper.Next, add the olive tapenade, vinegar, and extra virgin olive oil to the bowl and to stir everything very well."
+        "hr": "Dodajte kuhanu kvinoju u zdjelu za salatu. Začinite soli i crnim paprom. Zatim dodajte tapenadu od maslina, ocat i ekstra djevičansko maslinovo ulje te sve dobro promiješajte."
       },
       {
         "en": "Serve.",
-        "hr": "Serve."
+        "hr": "Poslužite."
       }
     ],
     "nutrition": {
@@ -7645,31 +7645,31 @@
     "steps": [
       {
         "en": "Place the thinly sliced chicken in a bowl.",
-        "hr": "Place the thinly sliced chicken in a bowl."
+        "hr": "Stavite tanko narezanu piletinu u zdjelu."
       },
       {
         "en": "Drizzle with enough olive oil to coat.",
-        "hr": "Drizzle with enough olive oil to coat."
+        "hr": "Prelijte s dovoljno maslinovog ulja da je premaže."
       },
       {
         "en": "Sprinkle with salt, pepper and a nice amount of fresh chopped parsley.",
-        "hr": "Sprinkle with salt, pepper and a nice amount of fresh chopped parsley."
+        "hr": "Pospite soli, paprom i dobrom količinom svježe sjeckanog peršina."
       },
       {
         "en": "Let sit for 20 minutes.Fire up the grill and cook the chicken for about 4 minutes per side, depending on the thickness. Set aside.Dice the avocado and toss with lime juice to coat and sprinkle with a little salt.Cook the brown rice according to package instructions.To build the bowls, start with a base of the cooked brown rice. On top of that sprinkle on some corn, drained canned black beans, and diced tomato.Once the chicken has rested a few minutes, slice on an angle.",
-        "hr": "Let sit for 20 minutes.Fire up the grill and cook the chicken for about 4 minutes per side, depending on the thickness. Set aside.Dice the avocado and toss with lime juice to coat and sprinkle with a little salt.Cook the brown rice according to package instructions.To build the bowls, start with a base of the cooked brown rice. On top of that sprinkle on some corn, drained canned black beans, and diced tomato.Once the chicken has rested a few minutes, slice on an angle."
+        "hr": "Ostavite da odstoji 20 minuta. Zagrijte roštilj i pecite piletinu oko 4 minute sa svake strane, ovisno o debljini. Odložite sa strane. Narežite avokado na kockice, začinite sokom od limete i malo soli. Skuhajte smeđu rižu prema uputama na pakiranju. Za slaganje zdjelica krenite s podlogom od kuhane smeđe riže. Na nju stavite kukuruz, ocijeđeni konzervirani crni grah i narezanu rajčicu. Kad se piletina malo odmori, narežite je poprijeko."
       },
       {
         "en": "Lay the chicken on top of the bowl.",
-        "hr": "Lay the chicken on top of the bowl."
+        "hr": "Poslažite piletinu na vrh zdjelice."
       },
       {
         "en": "Add a big spoonful of the avocado on top of the chicken.",
-        "hr": "Add a big spoonful of the avocado on top of the chicken."
+        "hr": "Dodajte veliku žlicu avokada na piletinu."
       },
       {
         "en": "Add as much store bought salsa on top as you'd like and finish with a big squeeze of lime juice.",
-        "hr": "Add as much store bought salsa on top as you'd like and finish with a big squeeze of lime juice."
+        "hr": "Prelijte koliko god želite gotove salse i na kraju dobro pospite sokom limete."
       }
     ],
     "nutrition": {
@@ -10068,23 +10068,23 @@
     "steps": [
       {
         "en": "Prepare quinoa according to the package instructions.",
-        "hr": "Prepare quinoa according to the package instructions."
+        "hr": "Pripremite kvinoju prema uputama na pakiranju."
       },
       {
         "en": "Let stand, covered, for 5 minutes. Fluff with a fork.",
-        "hr": "Let stand, covered, for 5 minutes. Fluff with a fork."
+        "hr": "Ostavite poklopljeno da odstoji 5 minuta. Rahlo protresite vilicom."
       },
       {
         "en": "Whisk lemon juice and minced garlic in a small bowl.Gradually stir in olive oil.",
-        "hr": "Whisk lemon juice and minced garlic in a small bowl.Gradually stir in olive oil."
+        "hr": "U manjoj zdjeli umutite sok limuna i sjeckani češnjak. Postupno umiješajte maslinovo ulje."
       },
       {
         "en": "Add cucumber, tomatoes, herbs, ginger, and scallions to bowl with quinoa; toss to coat.Season to taste with salt and pepper.",
-        "hr": "Add cucumber, tomatoes, herbs, ginger, and scallions to bowl with quinoa; toss to coat.Season to taste with salt and pepper."
+        "hr": "Dodajte krastavac, rajčice, začinsko bilje, đumbir i mladi luk u zdjelu s kvinojom; promiješajte da se sve premaže. Začinite soli i paprom po ukusu."
       },
       {
         "en": "Drizzle dressing over the salad and fold in to incorporate.Allow to sit and marinate for at least 1 hour before serving.Season salad to taste with salt and pepper.",
-        "hr": "Drizzle dressing over the salad and fold in to incorporate.Allow to sit and marinate for at least 1 hour before serving.Season salad to taste with salt and pepper."
+        "hr": "Prelijte preljevom preko salate i lagano promiješajte da se sjedini. Ostavite da odstoji i marinira se barem 1 sat prije posluživanja. Po potrebi dodatno začinite soli i paprom."
       }
     ],
     "nutrition": {
@@ -11445,7 +11445,7 @@
       {
         "name": {
           "en": "tiger nuts",
-          "hr": "tiger nuts"
+          "hr": "orašasti plodovi"
         },
         "amount": 73.709,
         "unit": "g",
@@ -11942,27 +11942,27 @@
     "steps": [
       {
         "en": "Cut the broccoli stalks as thin as you can.",
-        "hr": "Cut the broccoli stalks as thin as you can."
+        "hr": "Narežite stabljike brokule što tanje možete."
       },
       {
         "en": "Cut florets and set aside.Bring the broth to a boil and add the sliced stalks. Cook for 10 minutes.",
-        "hr": "Cut florets and set aside.Bring the broth to a boil and add the sliced stalks. Cook for 10 minutes."
+        "hr": "Odrežite cvjetiće i odložite sa strane. Zakuhajte temeljac i dodajte narezane stabljike. Kuhajte 10 minuta."
       },
       {
         "en": "Add the florets to the broth and cook for another 10-15 minutes, or until the broccoli is soft.",
-        "hr": "Add the florets to the broth and cook for another 10-15 minutes, or until the broccoli is soft."
+        "hr": "Dodajte cvjetiće u temeljac i kuhajte još 10-15 minuta, ili dok brokula ne omekša."
       },
       {
         "en": "Remove from heat and use a hand/immersion blender to blend until smooth. If you don't have an immersion blender, let the soup cool a little, then pour the soup into a blender or food processor to blend.",
-        "hr": "Remove from heat and use a hand/immersion blender to blend until smooth. If you don't have an immersion blender, let the soup cool a little, then pour the soup into a blender or food processor to blend."
+        "hr": "Sklonite s vatre i štapnim mikserom izmiksajte dok juha ne postane glatka. Ako nemate štapni mikser, ostavite juhu da se malo ohladi, pa je izmiksajte u blenderu ili multipraktiku."
       },
       {
         "en": "Drizzle the coconut cream over the soup, season with salt, and garnish with parsley.",
-        "hr": "Drizzle the coconut cream over the soup, season with salt, and garnish with parsley."
+        "hr": "Prelijte juhu kokosovim vrhnjem, začinite soli i ukrasite peršinom."
       },
       {
         "en": "Serve warm.",
-        "hr": "Serve warm."
+        "hr": "Poslužite toplo."
       }
     ],
     "nutrition": {
@@ -15492,8 +15492,8 @@
       },
       {
         "name": {
-          "en": "frozen chips",
-          "hr": "pomfrit"
+          "en": "chips",
+          "hr": "čips"
         },
         "amount": 4,
         "unit": "servings",
@@ -19882,11 +19882,11 @@
     "steps": [
       {
         "en": "Saute onions in large pot until soft.",
-        "hr": "Saute onions in large pot until soft."
+        "hr": "Popirjajte luk u velikom loncu dok ne omekša."
       },
       {
         "en": "Add all ingredients except for peanut butter and simmer for 1 1/2 hours. Stir a spoonful of peanut butter into each serving.",
-        "hr": "Add all ingredients except for peanut butter and simmer for 1 1/2 hours. Stir a spoonful of peanut butter into each serving."
+        "hr": "Dodajte sve sastojke osim maslaca od kikirikija i kuhajte na laganoj vatri 1,5 sat. U svaku porciju umiješajte žlicu maslaca od kikirikija."
       }
     ],
     "nutrition": {
@@ -22130,43 +22130,43 @@
     "steps": [
       {
         "en": "Drain Pineapple, Reserving 1/4 C. Juice; Set Pineapple Aside.",
-        "hr": "Drain Pineapple, Reserving 1/4 C. Juice; Set Pineapple Aside."
+        "hr": "Ocijedite ananas, spremite 60 ml soka; ananas odložite sa strane."
       },
       {
         "en": "Combine Reserved Juice, Vinegar, Soy Sauce, Oil, & Gingerroot in A Small Bowl. Stir Well, Cover & Chill.",
-        "hr": "Combine Reserved Juice, Vinegar, Soy Sauce, Oil, & Gingerroot in A Small Bowl. Stir Well, Cover & Chill."
+        "hr": "Pomiješajte spremljeni sok, ocat, sojin umak, ulje i đumbir u manjoj zdjeli. Dobro promiješajte, poklopite i stavite u hladnjak."
       },
       {
         "en": "Place Snow Peas in A Steamer Over Boiling Water. Cover & Steam 1 Min. OR Until Crisp-Tender. Rinse With Cold Water,",
-        "hr": "Place Snow Peas in A Steamer Over Boiling Water. Cover & Steam 1 Min. OR Until Crisp-Tender. Rinse With Cold Water,"
+        "hr": "Stavite grašak šećerac u posudu za kuhanje na pari iznad kipuće vode. Poklopite i kuhajte na pari 1 minutu, ili dok ne omekša, ali ostane hrskav. Isperite hladnom vodom."
       },
       {
         "en": "Drain & Set Aside.",
-        "hr": "Drain & Set Aside."
+        "hr": "Ocijedite i odložite sa strane."
       },
       {
         "en": "Place Carrots in Steamer Over Boiling Water. Cover & Steam 3 Min. Rinse With Cold Water;",
-        "hr": "Place Carrots in Steamer Over Boiling Water. Cover & Steam 3 Min. Rinse With Cold Water;"
+        "hr": "Stavite mrkvu u posudu za kuhanje na pari iznad kipuće vode. Poklopite i kuhajte na pari 3 minute. Isperite hladnom vodom."
       },
       {
         "en": "Drain & Set Aside.Line A Large Serving Platter With Watercress. Arrange Pinapple, Snow Peas, Carrots & Bell Peppers Attractively Over Watercress. Cover & Chill. To",
-        "hr": "Drain & Set Aside.Line A Large Serving Platter With Watercress. Arrange Pinapple, Snow Peas, Carrots & Bell Peppers Attractively Over Watercress. Cover & Chill. To"
+        "hr": "Ocijedite i odložite sa strane. Obložite veliki pladanj za posluživanje motovilcem. Rasporedite ananas, grašak šećerac, mrkvu i papriku dekorativno preko motovilca. Poklopite i stavite u hladnjak."
       },
       {
         "en": "Serve",
-        "hr": "Serve"
+        "hr": "Za posluživanje:"
       },
       {
         "en": "Pour Vinegar",
-        "hr": "Pour Vinegar"
+        "hr": "Prelijte ocatnom"
       },
       {
         "en": "Mixture Over Salad;",
-        "hr": "Mixture Over Salad;"
+        "hr": "smjesom preko salate;"
       },
       {
         "en": "Sprinkle With Sesame Seeds. (Fat 1.3 Grams.)",
-        "hr": "Sprinkle With Sesame Seeds. (Fat 1.3 Grams.)"
+        "hr": "Pospite sezamovim sjemenkama. (1,3 g masti po porciji.)"
       }
     ],
     "nutrition": {
@@ -22691,23 +22691,23 @@
     "steps": [
       {
         "en": "Snap tough ends off asparagus and discard.",
-        "hr": "Snap tough ends off asparagus and discard."
+        "hr": "Odlomite tvrde krajeve šparoga i bacite ih."
       },
       {
         "en": "Place cleaned asparagus in saucepan along with the milk.Crumble in the stock cubes and bring slowly to the boil.Simmer uncovered for 10-15 minutes  until asparagus is just tender.Process in a food processor or blender until chunky.Melt butter in large saucepan.",
-        "hr": "Place cleaned asparagus in saucepan along with the milk.Crumble in the stock cubes and bring slowly to the boil.Simmer uncovered for 10-15 minutes  until asparagus is just tender.Process in a food processor or blender until chunky.Melt butter in large saucepan."
+        "hr": "Stavite očišćene šparoge u lonac zajedno s mlijekom. Zdrobite kocke temeljca i lagano zakuhajte. Kuhajte nepoklopljeno 10-15 minuta dok šparoge ne omekšaju. Izmiksajte u multipraktiku ili blenderu tako da ostane malo grublja tekstura. Otopite maslac u velikom loncu."
       },
       {
         "en": "Add flour and cook until pale golden.",
-        "hr": "Add flour and cook until pale golden."
+        "hr": "Dodajte brašno i kuhajte dok lagano ne porumeni."
       },
       {
         "en": "Add soup and stir until it comes back to the boil.",
-        "hr": "Add soup and stir until it comes back to the boil."
+        "hr": "Dodajte juhu i miješajte dok ponovno ne zavrije."
       },
       {
         "en": "Serve garnished with the croutons.",
-        "hr": "Serve garnished with the croutons."
+        "hr": "Poslužite ukrašeno kroutonima."
       }
     ],
     "nutrition": {
@@ -23090,7 +23090,7 @@
       {
         "name": {
           "en": "garlic vinaigrette dressing",
-          "hr": "češnjak"
+          "hr": "preljev"
         },
         "amount": 4,
         "unit": "servings",
@@ -23109,7 +23109,7 @@
     "steps": [
       {
         "en": "Slice tomatoes into 4 thick slabs and arrange in single layer in an ovenproof dish. Top tomatoes with remaining ingredients, except basil.Broil until cheese browns lightly.",
-        "hr": "Slice tomatoes into 4 thick slabs and arrange in single layer in an ovenproof dish. Top tomatoes with remaining ingredients, except basil.Broil until cheese browns lightly."
+        "hr": "Narežite rajčice na 4 debele kriške i posložite ih u jednom sloju u posudu otpornu na pećnicu. Prekrijte rajčice ostalim sastojcima, osim bosiljka. Zapecite pod grillom dok sir lagano ne porumeni."
       }
     ],
     "nutrition": {
@@ -23372,27 +23372,27 @@
     "steps": [
       {
         "en": "Melt butter in small saucepan.",
-        "hr": "Melt butter in small saucepan."
+        "hr": "Otopite maslac u manjem loncu."
       },
       {
         "en": "Add almonds and sesame seeds and saute until golden brown. Cool.In a large glass salad bowl, combine greens and scallions.",
-        "hr": "Add almonds and sesame seeds and saute until golden brown. Cool.In a large glass salad bowl, combine greens and scallions."
+        "hr": "Dodajte bademe i sezamove sjemenke te pirjajte dok ne porumene. Ohladite. U velikoj staklenoj zdjeli za salatu pomiješajte zelenu salatu i mladi luk."
       },
       {
         "en": "Layer in order listed: chicken, cheese, apples, and raisins.",
-        "hr": "Layer in order listed: chicken, cheese, apples, and raisins."
+        "hr": "Slažite navedenim redoslijedom: piletinu, sir, jabuke i grožđice."
       },
       {
         "en": "Add cooled almonds, sesame seeds and bacon.",
-        "hr": "Add cooled almonds, sesame seeds and bacon."
+        "hr": "Dodajte ohlađene bademe, sezamove sjemenke i slaninu."
       },
       {
         "en": "Whisk together all ingredients.",
-        "hr": "Whisk together all ingredients."
+        "hr": "Umutite sve sastojke za preljev zajedno."
       },
       {
         "en": "Drizzle dressing to taste over top.",
-        "hr": "Drizzle dressing to taste over top."
+        "hr": "Prelijte salatu preljevom po ukusu."
       }
     ],
     "nutrition": {
@@ -24276,23 +24276,23 @@
     "steps": [
       {
         "en": "In a medium saucepan, saute garlic, onions, jalapeno pepper, and celery in the olive oil for about 5 minutes.",
-        "hr": "In a medium saucepan, saute garlic, onions, jalapeno pepper, and celery in the olive oil for about 5 minutes."
+        "hr": "U srednjem loncu popržite češnjak, luk, jalapeño papričicu i celer na maslinovom ulju oko 5 minuta."
       },
       {
         "en": "Add tomato pieces, chili powder, and cumin, and cook down over medium heat for about 10 minutes, stirring often.",
-        "hr": "Add tomato pieces, chili powder, and cumin, and cook down over medium heat for about 10 minutes, stirring often."
+        "hr": "Dodajte komadiće rajčice, čili prah i kumin te kuhajte na srednjoj vatri oko 10 minuta, često miješajući."
       },
       {
         "en": "Add corn, basil, reserved tomato juice, and stock, bring to a boil, then reduce heat and simmer 15 minutes.When ready to serve, remove soup from heat and stir in the lime juice and avocado. Break several nacho chips into each bowl, ladle in the soup, then top each with a spoonful of sour cream. Toss on a few basil shreds and stick a nacho chip on top.",
-        "hr": "Add corn, basil, reserved tomato juice, and stock, bring to a boil, then reduce heat and simmer 15 minutes.When ready to serve, remove soup from heat and stir in the lime juice and avocado. Break several nacho chips into each bowl, ladle in the soup, then top each with a spoonful of sour cream. Toss on a few basil shreds and stick a nacho chip on top."
+        "hr": "Dodajte kukuruz, bosiljak, spremljeni sok od rajčice i temeljac, zakuhajte, zatim smanjite vatru i kuhajte 15 minuta. Kad je vrijeme za posluživanje, sklonite juhu s vatre i umiješajte sok limete i avokado. U svaku zdjelicu razlomite nekoliko nacho čipsa, ulijte juhu, pa na vrh dodajte žlicu kiselog vrhnja. Pospite s malo bosiljka i zabodite nacho čips na vrh."
       },
       {
         "en": "Serve immediately.",
-        "hr": "Serve immediately."
+        "hr": "Poslužite odmah."
       },
       {
         "en": "Serve hot to 6 people as complete lunch - or as a substantial first course.Comments: A wonderfully tasty, quick, low calorie, and filling soup - fit for Montezuma after a hard day at the sacrificial altar.",
-        "hr": "Serve hot to 6 people as complete lunch - or as a substantial first course.Comments: A wonderfully tasty, quick, low calorie, and filling soup - fit for Montezuma after a hard day at the sacrificial altar."
+        "hr": "Poslužite vruće za 6 osoba kao potpuni ručak - ili kao izdašno predjelo. Napomena: izvrsno ukusna, brza, niskokalorična i zasitna juha."
       }
     ],
     "nutrition": {
@@ -28259,7 +28259,7 @@
       {
         "name": {
           "en": "alouette berries & cream spreadable cheese",
-          "hr": "sir"
+          "hr": "bobice"
         },
         "amount": 184.272,
         "unit": "g",
@@ -29088,47 +29088,47 @@
     "steps": [
       {
         "en": "In a large heavy stock pot, heat 2 tbs of olive oil. When hot, add onions and cook over medium heat until translucent  2-3 mins.",
-        "hr": "In a large heavy stock pot, heat 2 tbs of olive oil. When hot, add onions and cook over medium heat until translucent  2-3 mins."
+        "hr": "U velikom teškom loncu zagrijte 2 žlice maslinovog ulja. Kad se zagrije, dodajte luk i kuhajte na srednjoj vatri dok ne postane prozirno, 2-3 minute."
       },
       {
         "en": "Add garlic and cook for another 1 minute.",
-        "hr": "Add garlic and cook for another 1 minute."
+        "hr": "Dodajte češnjak i kuhajte još 1 minutu."
       },
       {
         "en": "Add Chicken stock, water and salt to pot.",
-        "hr": "Add Chicken stock, water and salt to pot."
+        "hr": "Dodajte pileći temeljac, vodu i sol u lonac."
       },
       {
         "en": "Add potatoes and carrots to stock pot and bring to a boil. Boil until potatoes are fork tender.",
-        "hr": "Add potatoes and carrots to stock pot and bring to a boil. Boil until potatoes are fork tender."
+        "hr": "Dodajte krumpir i mrkvu u lonac i zakuhajte. Kuhajte dok krumpir ne omekša toliko da ga možete probosti vilicom."
       },
       {
         "en": "Turn burner off and allow to cool until able to remove about  of the potatoes with a slotted spoon to a food processor or blender. Process until potatoes turn into a paste and then add back to the stock pot.",
-        "hr": "Turn burner off and allow to cool until able to remove about  of the potatoes with a slotted spoon to a food processor or blender. Process until potatoes turn into a paste and then add back to the stock pot."
+        "hr": "Isključite vatru i ostavite da se malo ohladi, zatim šupljikavom žlicom izvadite oko pola krumpira u multipraktik ili blender. Izmiksajte krumpir u pastu i vratite ga natrag u lonac."
       },
       {
         "en": "Place stock pot back on the burner and on medium heat, add milk, cream, butter and Velveeta cheese and heat until butter and Velveeta is melted. Do not bring to a boil  adjust heat to low as temperature nears boiling. Stir frequently with wooden spoon and scrape bottom of stock pot frequently to prevent sticking.",
-        "hr": "Place stock pot back on the burner and on medium heat, add milk, cream, butter and Velveeta cheese and heat until butter and Velveeta is melted. Do not bring to a boil  adjust heat to low as temperature nears boiling. Stir frequently with wooden spoon and scrape bottom of stock pot frequently to prevent sticking."
+        "hr": "Vratite lonac na vatru, na srednjoj temperaturi dodajte mlijeko, vrhnje, maslac i Velveeta sir te zagrijavajte dok se maslac i sir ne otope. Ne dopustite da zavrije - smanjite vatru na nisku kad se temperatura približi vrenju. Često miješajte drvenom kuhačom i strugajte dno lonca da se sadržaj ne zalijepi."
       },
       {
         "en": "Add sharp cheddar one handful at a time, stirring each time.",
-        "hr": "Add sharp cheddar one handful at a time, stirring each time."
+        "hr": "Dodajte oštri cheddar u obrocima po šaku, miješajući nakon svakog dodavanja."
       },
       {
         "en": "Add parmesean.",
-        "hr": "Add parmesean."
+        "hr": "Dodajte parmezan."
       },
       {
         "en": "Add salt and pepper to taste (will vary greatly depending on types of cheese you use  so add a little, taste, repeat).",
-        "hr": "Add salt and pepper to taste (will vary greatly depending on types of cheese you use  so add a little, taste, repeat)."
+        "hr": "Dodajte sol i papar po ukusu (količina uvelike ovisi o vrsti sira koju koristite - dodajte malo, probajte, pa ponovite)."
       },
       {
         "en": "Serve in bread bowl, soup bowl or mug.",
-        "hr": "Serve in bread bowl, soup bowl or mug."
+        "hr": "Poslužite u posudici od kruha, zdjeli za juhu ili šalici."
       },
       {
         "en": "Garnish with bacon crumbles, chives, sour cream and shredded cheese.",
-        "hr": "Garnish with bacon crumbles, chives, sour cream and shredded cheese."
+        "hr": "Ukrasite mrvicama slanine, mladim lukom, kiselim vrhnjem i naribanim sirom."
       }
     ],
     "nutrition": {
@@ -30313,31 +30313,31 @@
     "steps": [
       {
         "en": "Dissolve Jello in 2 cups hot water.",
-        "hr": "Dissolve Jello in 2 cups hot water."
+        "hr": "Otopite želatinu (Jello) u 475 ml vruće vode."
       },
       {
         "en": "Add one cup cold water.",
-        "hr": "Add one cup cold water."
+        "hr": "Dodajte 240 ml hladne vode."
       },
       {
         "en": "Let cool.",
-        "hr": "Let cool."
+        "hr": "Ostavite da se ohladi."
       },
       {
         "en": "Add blueberry pie filling, crushed pineapple, and chopped pecans to Jello.",
-        "hr": "Add blueberry pie filling, crushed pineapple, and chopped pecans to Jello."
+        "hr": "Dodajte punjenje za pitu od borovnica, zdrobljeni ananas i sjeckane pekan orahe u želatinu."
       },
       {
         "en": "Let refrigerate until congealed.",
-        "hr": "Let refrigerate until congealed."
+        "hr": "Ostavite u hladnjaku dok se ne stegne."
       },
       {
         "en": "Mix Cool Whip and Philadelphia soft cream cheese.",
-        "hr": "Mix Cool Whip and Philadelphia soft cream cheese."
+        "hr": "Pomiješajte tučeno vrhnje (Cool Whip) i mekani krem sir Philadelphia."
       },
       {
         "en": "Spread on top of congealed salad.",
-        "hr": "Spread on top of congealed salad."
+        "hr": "Namažite preko stegnute salate."
       }
     ],
     "nutrition": {
@@ -30754,31 +30754,31 @@
     "steps": [
       {
         "en": "Peel and chop the beets and the onion and set aside. Chop the red pepper, mushrooms, apple, and carrots and celery.",
-        "hr": "Peel and chop the beets and the onion and set aside. Chop the red pepper, mushrooms, apple, and carrots and celery."
+        "hr": "Ogulite i nasjeckajte cikle i luk, odložite sa strane. Nasjeckajte crvenu papriku, gljive, jabuku, mrkvu i celer."
       },
       {
         "en": "Add 1 cup of water to a pot, along with butter and olive oil and set to a medium heat. When the water starts to boil, add the vegetables and the apple and set to a medium heat for 20 minutes, checking on it periodically.",
-        "hr": "Add 1 cup of water to a pot, along with butter and olive oil and set to a medium heat. When the water starts to boil, add the vegetables and the apple and set to a medium heat for 20 minutes, checking on it periodically."
+        "hr": "U lonac ulijte 240 ml vode zajedno s maslacem i maslinovim uljem te zagrijte na srednjoj vatri. Kad voda počne vreti, dodajte povrće i jabuku te kuhajte na srednjoj vatri 20 minuta, povremeno provjeravajući."
       },
       {
         "en": "Add the the rest of the water, thyme, lemon juice, and vinegar. Cover and let cook on a low flame for 30 minutes.",
-        "hr": "Add the the rest of the water, thyme, lemon juice, and vinegar. Cover and let cook on a low flame for 30 minutes."
+        "hr": "Dodajte ostatak vode, majčinu dušicu, sok limuna i ocat. Poklopite i kuhajte na laganoj vatri 30 minuta."
       },
       {
         "en": "Drain some of the water (about 75%) and set aside.",
-        "hr": "Drain some of the water (about 75%) and set aside."
+        "hr": "Ocijedite dio vode (oko 75%) i odložite sa strane."
       },
       {
         "en": "Remove some chucks of beets and set aside.",
-        "hr": "Remove some chucks of beets and set aside."
+        "hr": "Izvadite nekoliko komadića cikle i odložite sa strane."
       },
       {
         "en": "Add the remaining contents to a blender, along with the rest of the water. If you find that the soup is too thick, add more water.",
-        "hr": "Add the remaining contents to a blender, along with the rest of the water. If you find that the soup is too thick, add more water."
+        "hr": "Preostali sadržaj stavite u blender zajedno s ostatkom vode. Ako je juha previše gusta, dodajte još vode."
       },
       {
         "en": "Pour into a bowl and add the beet chunks, along with",
-        "hr": "Pour into a bowl and add the beet chunks, along with"
+        "hr": "Ulijte u zdjelu i dodajte komadiće cikle, a po želji i žlicu kiselog vrhnja."
       }
     ],
     "nutrition": {
@@ -32256,35 +32256,35 @@
     "steps": [
       {
         "en": "Preheat oven to 350Spray a 10 oz oven safe dish with cooking spray",
-        "hr": "Preheat oven to 350Spray a 10 oz oven safe dish with cooking spray"
+        "hr": "Zagrijte pećnicu na 180°C. Poprskajte posudu za pećnicu (oko 300 ml) sredstvom za podmazivanje."
       },
       {
         "en": "Add your butternut squash",
-        "hr": "Add your butternut squash"
+        "hr": "Stavite muškatnu bundevu u posudu."
       },
       {
         "en": "In a measuring cup add your eggs and milk.",
-        "hr": "In a measuring cup add your eggs and milk."
+        "hr": "U vrču za mjerenje umutite jaja i mlijeko."
       },
       {
         "en": "Mix until combined.",
-        "hr": "Mix until combined."
+        "hr": "Miješajte dok se dobro ne sjedine."
       },
       {
         "en": "Pour over butternut squash.",
-        "hr": "Pour over butternut squash."
+        "hr": "Prelijte smjesu preko bundeve."
       },
       {
         "en": "Sprinkle with pepper and top with cheese.",
-        "hr": "Sprinkle with pepper and top with cheese."
+        "hr": "Pospite paprom i pospite sirom."
       },
       {
         "en": "Bake in oven for 30-35 minutes, until middle is slightly firm",
-        "hr": "Bake in oven for 30-35 minutes, until middle is slightly firm"
+        "hr": "Pecite u pećnici 30-35 minuta, dok sredina ne bude blago čvrsta."
       },
       {
         "en": "Let it cool for a few minutes",
-        "hr": "Let it cool for a few minutes"
+        "hr": "Ostavite da se nekoliko minuta hladi."
       }
     ],
     "nutrition": {
@@ -42750,19 +42750,19 @@
     "steps": [
       {
         "en": "Soak codfish in water to cover overnight. Change water twice. Scald in boiling water and drain. Strip fish in small pieces and set aside in dish. Slice garlic clove and brown in oil.",
-        "hr": "Soak codfish in water to cover overnight. Change water twice. Scald in boiling water and drain. Strip fish in small pieces and set aside in dish. Slice garlic clove and brown in oil."
+        "hr": "Namočite bakalar u vodu preko noći tako da bude potpuno prekriven. Vodu promijenite dva puta. Prelijte kipućom vodom, ocijedite i rastrgajte na male komadiće te odložite u posudu. Narežite režanj češnjaka na kriške i popržite ga na ulju."
       },
       {
         "en": "Add onions and saute until just tender.",
-        "hr": "Add onions and saute until just tender."
+        "hr": "Dodajte luk i pirjajte dok ne omekša."
       },
       {
         "en": "Add peppers and tomatoes, saute a little more and mix contents with codfish and, if desired, diced eggs.",
-        "hr": "Add peppers and tomatoes, saute a little more and mix contents with codfish and, if desired, diced eggs."
+        "hr": "Dodajte papriku i rajčice, pirjajte još malo pa pomiješajte s bakalarom i, po želji, kockicama kuhanih jaja."
       },
       {
         "en": "Serve on a bed of leaf lettuce. Good with biscuits.",
-        "hr": "Serve on a bed of leaf lettuce. Good with biscuits."
+        "hr": "Poslužite na podlozi od zelene salate. Dobro ide uz keksiće/dvopek."
       }
     ],
     "nutrition": {
@@ -43862,23 +43862,23 @@
     "steps": [
       {
         "en": "Preheat oven to 375 degrees.",
-        "hr": "Preheat oven to 375 degrees."
+        "hr": "Zagrijte pećnicu na 190°C."
       },
       {
         "en": "Spread corn flat on a baking sheet.Spray lightly with olive oil spray.Roast corn in the oven for about 8-10 minutes. (Be careful not to brown too much or burn.)",
-        "hr": "Spread corn flat on a baking sheet.Spray lightly with olive oil spray.Roast corn in the oven for about 8-10 minutes. (Be careful not to brown too much or burn.)"
+        "hr": "Rasporedite kukuruz u tankom sloju na pleh. Lagano poprskajte maslinovim uljem. Pecite kukuruz u pećnici oko 8-10 minuta (pazite da ne porumeni previše ili zagori)."
       },
       {
         "en": "Remove from heat and allow to cool.Finely chop red pepper and garlic and mix in a bowl.Peel and coarsely chop avocado and add to bowl.",
-        "hr": "Remove from heat and allow to cool.Finely chop red pepper and garlic and mix in a bowl.Peel and coarsely chop avocado and add to bowl."
+        "hr": "Izvadite iz pećnice i ostavite da se ohladi. Sitno nasjeckajte crvenu papriku i češnjak i pomiješajte u zdjeli. Ogulite i krupnije nasjeckajte avokado te dodajte u zdjelu."
       },
       {
         "en": "Add cooled corn.",
-        "hr": "Add cooled corn."
+        "hr": "Dodajte ohlađeni kukuruz."
       },
       {
         "en": "Mix in cumin and vinegar and blend well.",
-        "hr": "Mix in cumin and vinegar and blend well."
+        "hr": "Umiješajte kumin i ocat te dobro promiješajte."
       }
     ],
     "nutrition": {
@@ -44605,15 +44605,15 @@
     "steps": [
       {
         "en": "Prepare the crab cakes:Cook onion and celery in 4 tablespoons butter over moderately low heat, until tender and transfer to a bowl. Stir in crab and bread crumbs.In a small bowl whisk together mayonnaise, seafood seasoning, Worcestershire sauce, hot sauce, parsley, and salt and pepper to taste and stir into crab mixture until combined well.Line a baking sheet with wax paper. Form crab mixture into 6 flattened rounds. Chill crab cakes, covered with plastic wrap, at least 1 hour.",
-        "hr": "Prepare the crab cakes:Cook onion and celery in 4 tablespoons butter over moderately low heat, until tender and transfer to a bowl. Stir in crab and bread crumbs.In a small bowl whisk together mayonnaise, seafood seasoning, Worcestershire sauce, hot sauce, parsley, and salt and pepper to taste and stir into crab mixture until combined well.Line a baking sheet with wax paper. Form crab mixture into 6 flattened rounds. Chill crab cakes, covered with plastic wrap, at least 1 hour."
+        "hr": "Pripremite pljeskavice od raka: pirjajte luk i celer na 4 žlice maslaca na umjerenoj vatri dok ne omekšaju, pa prebacite u zdjelu. Umiješajte meso raka i krušne mrvice. U manjoj zdjeli umutite majonezu, začin za morske plodove, Worcestershire umak, ljuti umak, peršin te sol i papar po ukusu, pa umiješajte u smjesu s rakom dok se dobro ne sjedini. Obložite pleh papirom za pečenje. Oblikujte smjesu u 6 spljoštenih pljeskavica. Ohladite ih u hladnjaku, pokrivene folijom, najmanje 1 sat."
       },
       {
         "en": "Heat 1 tablespoon butter over moderate heat until foam subsides and cook half of crab cakes until golden brown, about 2 to 3 minutes on each side. Cook remaining cakes in remaining tablespoon butter in same manner.Prepare Knorr Hollandaise Sauce according to package instructions.Poach the eggs:Fill a medium sized sauce pan half way with water.",
-        "hr": "Heat 1 tablespoon butter over moderate heat until foam subsides and cook half of crab cakes until golden brown, about 2 to 3 minutes on each side. Cook remaining cakes in remaining tablespoon butter in same manner.Prepare Knorr Hollandaise Sauce according to package instructions.Poach the eggs:Fill a medium sized sauce pan half way with water."
+        "hr": "Zagrijte žlicu maslaca na umjerenoj vatri dok pjena ne splasne, pa ispecite polovicu pljeskavica dok ne porumene, oko 2-3 minute sa svake strane. Na isti način ispecite preostale pljeskavice u preostaloj žlici maslaca. Pripremite hollandaise umak prema uputama na pakiranju. Poširajte jaja: napunite srednji lonac do pola vodom."
       },
       {
         "en": "Add 1/2 teaspoon of white vinegar (this is optional but the vinegar helps hold the egg together). Bring to a gentle boil and carefully add eggs (1-2 at a time works best). Poach eggs for 2-3 minutes or until yolk has set to your preference.",
-        "hr": "Add 1/2 teaspoon of white vinegar (this is optional but the vinegar helps hold the egg together). Bring to a gentle boil and carefully add eggs (1-2 at a time works best). Poach eggs for 2-3 minutes or until yolk has set to your preference."
+        "hr": "Dodajte pola žličice bijelog octa (nije obavezno, ali pomaže da jaje drži oblik). Zagrijte do laganog vrenja i pažljivo ubacite jaja (najbolje po jedno ili dva odjednom). Poširajte 2-3 minute ili dok žumanjak ne postigne željenu čvrstoću."
       }
     ],
     "nutrition": {
@@ -45114,7 +45114,7 @@
       {
         "name": {
           "en": "gorgonzola cheese",
-          "hr": "sir"
+          "hr": "gorgonzola"
         },
         "amount": 226.796,
         "unit": "g",
@@ -49478,15 +49478,15 @@
     "steps": [
       {
         "en": "Have all the ingredients ready for assembly. In a large bowl filled with water, dip a wrapper in the water. The rice wrapper will begin to soften and this is your cue to remove it from the water and lay it flat.",
-        "hr": "Have all the ingredients ready for assembly. In a large bowl filled with water, dip a wrapper in the water. The rice wrapper will begin to soften and this is your cue to remove it from the water and lay it flat."
+        "hr": "Pripremite sve sastojke za slaganje. U veliku zdjelu s vodom umočite list rižinog papira. Rižin papir će početi omekšavati - to je znak da ga izvadite iz vode i položite ravno na podlogu."
       },
       {
         "en": "Place 2 shrimp halves in a row across the center and top with basil, mint, cilantro and lettuce. Leave about 1 to 2 inches uncovered on each side.  Fold uncovered sides inward, then tightly roll the wrapper, beginning at the end with the lettuce.  Repeat with remaining wrappers and ingredients.",
-        "hr": "Place 2 shrimp halves in a row across the center and top with basil, mint, cilantro and lettuce. Leave about 1 to 2 inches uncovered on each side.  Fold uncovered sides inward, then tightly roll the wrapper, beginning at the end with the lettuce.  Repeat with remaining wrappers and ingredients."
+        "hr": "Poslažite 2 polovice škampa u red preko sredine i na njih dodajte bosiljak, metvicu, korijandar i salatu. Ostavite oko 3-5 cm nepokrivenog ruba sa svake strane. Preklopite nepokrivene rubove prema unutra, a zatim čvrsto zarolajte list, počevši od kraja sa salatom. Ponovite postupak s preostalim listovima i sastojcima."
       },
       {
         "en": "Cut and serve at room temperature with dipping sauce.The Culinary Chases Note: The rice wrapper can be fussy to handle if you let it soak too long. I usually give it a couple of swishes in the water and then remove. It may feel slightly stiff but by the time you are ready to roll up, the wrapper will become very pliable.  A typical spring roll contains cooked rice vermicelli, slivers of cooked pork and julienned carrots but you can use whatever suits your fancy.  Enjoy!",
-        "hr": "Cut and serve at room temperature with dipping sauce.The Culinary Chases Note: The rice wrapper can be fussy to handle if you let it soak too long. I usually give it a couple of swishes in the water and then remove. It may feel slightly stiff but by the time you are ready to roll up, the wrapper will become very pliable.  A typical spring roll contains cooked rice vermicelli, slivers of cooked pork and julienned carrots but you can use whatever suits your fancy.  Enjoy!"
+        "hr": "Prerežite napola i poslužite na sobnoj temperaturi uz umak za umakanje. Napomena: rižin papir može biti nezgodan za rukovanje ako ga predugo namačete - najbolje ga je nekoliko puta zaljuljati u vodi pa odmah izvaditi. Može djelovati malo kruto, ali dok ga budete rolali, postat će vrlo savitljiv. Tipičan proljetni zamotuljak sadrži kuhane rižine rezance, tanke trakice kuhane svinjetine i mrkvu narezanu na tanke trakice, ali možete koristiti što god vam odgovara. Uživajte!"
       }
     ],
     "nutrition": {
@@ -51890,27 +51890,27 @@
     "steps": [
       {
         "en": "In a small bowl, cover dried mushrooms with warm water.  Soak for 25 minutes, or until softened.",
-        "hr": "In a small bowl, cover dried mushrooms with warm water.  Soak for 25 minutes, or until softened."
+        "hr": "U manjoj zdjeli prelijte sušene gljive toplom vodom. Namačite 25 minuta ili dok ne omekšaju."
       },
       {
         "en": "Drain the mushrooms, and discard the soaking water.  Chop finely.Bring a large pot of water to a boil.",
-        "hr": "Drain the mushrooms, and discard the soaking water.  Chop finely.Bring a large pot of water to a boil."
+        "hr": "Ocijedite gljive i bacite vodu od namakanja. Sitno ih nasjeckajte. Zakuhajte veliki lonac vode."
       },
       {
         "en": "Add farro, and cook for 10 minutes, stirring occasionally.",
-        "hr": "Add farro, and cook for 10 minutes, stirring occasionally."
+        "hr": "Dodajte farro i kuhajte 10 minuta, povremeno miješajući."
       },
       {
         "en": "Drain and reserve.In a large skillet, over medium heat, heat the olive oil, and add onion, garlic, thyme, and mushrooms.Cook, stirring occasionally, for 5 minutes or until onions are tender.Stir in 2 tablespoons of sherry vinegar, and continue cooking for 1 minute.",
-        "hr": "Drain and reserve.In a large skillet, over medium heat, heat the olive oil, and add onion, garlic, thyme, and mushrooms.Cook, stirring occasionally, for 5 minutes or until onions are tender.Stir in 2 tablespoons of sherry vinegar, and continue cooking for 1 minute."
+        "hr": "Ocijedite i odložite sa strane. U velikoj tavi na srednjoj vatri zagrijte maslinovo ulje, pa dodajte luk, češnjak, majčinu dušicu i gljive. Kuhajte, povremeno miješajući, 5 minuta ili dok luk ne omekša. Umiješajte 2 žlice octa od šerija i kuhajte još 1 minutu."
       },
       {
         "en": "Add chicken stock, and bring it to a boil.Stir in farro, and return to a boil.Lower the heat to a simmer, and cover with a tight fitting lid.  Cook for 10 minutes.",
-        "hr": "Add chicken stock, and bring it to a boil.Stir in farro, and return to a boil.Lower the heat to a simmer, and cover with a tight fitting lid.  Cook for 10 minutes."
+        "hr": "Dodajte pileći temeljac i zakuhajte. Umiješajte farro i ponovno zakuhajte. Smanjite vatru na laganu i poklopite dobro pripijajućim poklopcem. Kuhajte 10 minuta."
       },
       {
         "en": "Add asparagus, and cook, covered, for an additional 10 minutes.Season with 1 tablespoon sherry vinegar, salt and pepper.",
-        "hr": "Add asparagus, and cook, covered, for an additional 10 minutes.Season with 1 tablespoon sherry vinegar, salt and pepper."
+        "hr": "Dodajte šparoge i kuhajte, poklopljeno, još 10 minuta. Začinite žlicom octa od šerija, soli i paprom."
       }
     ],
     "nutrition": {
@@ -54191,7 +54191,7 @@
       {
         "name": {
           "en": "poblano chile",
-          "hr": "poblano chile"
+          "hr": "čili"
         },
         "amount": 1,
         "unit": "",
@@ -58638,15 +58638,15 @@
     "steps": [
       {
         "en": "In a large salad bowl, toss together the cucumbers, olives, roma tomatoes, sun-dried tomatoes, 2 tablespoons reserved sun-dried tomato oil, red onion, vinegar, and seasoning.",
-        "hr": "In a large salad bowl, toss together the cucumbers, olives, roma tomatoes, sun-dried tomatoes, 2 tablespoons reserved sun-dried tomato oil, red onion, vinegar, and seasoning."
+        "hr": "U velikoj zdjeli za salatu pomiješajte krastavce, masline, rajčice roma, sušene rajčice, 2 žlice ulja od sušenih rajčica, crveni luk, ocat i začine."
       },
       {
         "en": "Chill until serving.",
-        "hr": "Chill until serving."
+        "hr": "Držite u hladnjaku do posluživanja."
       },
       {
         "en": "Right before serving toss in the feta and stir to combine.",
-        "hr": "Right before serving toss in the feta and stir to combine."
+        "hr": "Neposredno prije posluživanja dodajte feta sir i promiješajte."
       }
     ],
     "nutrition": {
@@ -60386,7 +60386,7 @@
       {
         "name": {
           "en": "poblano chile",
-          "hr": "poblano chile"
+          "hr": "čili"
         },
         "amount": 1,
         "unit": "",
@@ -64600,11 +64600,11 @@
     "steps": [
       {
         "en": "Place water into a medium-sized pot. Chop up the garlic and add it to the pot, cover, and let boil for 10-15 minutes.",
-        "hr": "Place water into a medium-sized pot. Chop up the garlic and add it to the pot, cover, and let boil for 10-15 minutes."
+        "hr": "Ulijte vodu u srednji lonac. Nasjeckajte češnjak i dodajte ga u lonac, poklopite i kuhajte 10-15 minuta."
       },
       {
         "en": "Add the chickpeas and tahini, along with the salt, pepper, cumin, curry, cinnamon, and tumeric and let cook for another 20 minutes. Turn off the flame and blend (either with a hand blender or regular one). Top off with various seasonings and a drizzle of tahini for a garnish.",
-        "hr": "Add the chickpeas and tahini, along with the salt, pepper, cumin, curry, cinnamon, and tumeric and let cook for another 20 minutes. Turn off the flame and blend (either with a hand blender or regular one). Top off with various seasonings and a drizzle of tahini for a garnish."
+        "hr": "Dodajte slanutak i tahini, uz sol, papar, kumin, curry, cimet i kurkumu te kuhajte još 20 minuta. Isključite vatru i izmiksajte (štapnim ili običnim mikserom). Na kraju ukrasite raznim začinima i mlazom tahinija."
       }
     ],
     "nutrition": {
@@ -66883,23 +66883,23 @@
     "steps": [
       {
         "en": "In saucepan, bring broth, tomatoes, garlic, herbs and pepper to a boil. In 5- or 6-quart slow cooker, mix onion, celery, rice and sausage.",
-        "hr": "In saucepan, bring broth, tomatoes, garlic, herbs and pepper to a boil. In 5- or 6-quart slow cooker, mix onion, celery, rice and sausage."
+        "hr": "U loncu zakuhajte temeljac, rajčice, češnjak, začinsko bilje i papar. U sporoj kuhalici (5-6 litara) pomiješajte luk, celer, rižu i kobasicu."
       },
       {
         "en": "Add broth. Tuck in drumsticks, meaty-sides down, to cover. Cover; cook on LOW 7 to 8 hours, or on HIGH 2 1/2 to 3 hours, until rice has softened and chicken is tender.Uncover; turn to HIGH.",
-        "hr": "Add broth. Tuck in drumsticks, meaty-sides down, to cover. Cover; cook on LOW 7 to 8 hours, or on HIGH 2 1/2 to 3 hours, until rice has softened and chicken is tender.Uncover; turn to HIGH."
+        "hr": "Dodajte temeljac. Poslažite pileće batake, mesnatom stranom prema dolje, tako da budu prekriveni. Poklopite; kuhajte na niskoj temperaturi 7 do 8 sati, ili na visokoj 2,5 do 3 sata, dok riža ne omekša i piletina ne bude gotova. Otklopite i prebacite na visoku temperaturu."
       },
       {
         "en": "Add shrimp and okra; cover. Simmer 5 minutes, until shrimp are cooked and okra is crisp-tender.",
-        "hr": "Add shrimp and okra; cover. Simmer 5 minutes, until shrimp are cooked and okra is crisp-tender."
+        "hr": "Dodajte škampe i bamiju; poklopite. Kuhajte 5 minuta, dok se škampi ne skuhaju, a bamija ne omekša, ali ostane hrskava."
       },
       {
         "en": "Remove drumsticks; remove bones, if desired. Ladle soup into bowls; add chicken to each serving.Stovetop Method: In 5- or 6-quart covered Dutch oven, simmer all ingredients except shrimp and okra, 1 hour and 10 minutes.",
-        "hr": "Remove drumsticks; remove bones, if desired. Ladle soup into bowls; add chicken to each serving.Stovetop Method: In 5- or 6-quart covered Dutch oven, simmer all ingredients except shrimp and okra, 1 hour and 10 minutes."
+        "hr": "Izvadite batake; po želji uklonite kosti. Rasporedite juhu u zdjelice; u svaku dodajte piletinu. Priprema na štednjaku: u poklopljenom velikom loncu (5-6 litara) kuhajte sve sastojke osim škampi i bamije 1 sat i 10 minuta."
       },
       {
         "en": "Add shrimp and okra; simmer 5 to 8 minutes.This recipe yields 8 servings.",
-        "hr": "Add shrimp and okra; simmer 5 to 8 minutes.This recipe yields 8 servings."
+        "hr": "Dodajte škampe i bamiju; kuhajte 5 do 8 minuta. Ovaj recept daje 8 porcija."
       }
     ],
     "nutrition": {
@@ -69124,59 +69124,59 @@
     "steps": [
       {
         "en": "Rinse beef, pat dry, and cut across the grain into 1/8-inch-thick slices about 3 inches long. In a small bowl, mix beef with 1/4 cup Korean Marinade.",
-        "hr": "Rinse beef, pat dry, and cut across the grain into 1/8-inch-thick slices about 3 inches long. In a small bowl, mix beef with 1/4 cup Korean Marinade."
+        "hr": "Operite govedinu, osušite je i narežite poprijeko na vlakna na kriške debljine oko 3 mm i duljine oko 7-8 cm. U manjoj zdjeli pomiješajte govedinu s 60 ml korejske marinade."
       },
       {
         "en": "Remove and discard bean stem ends and strings.",
-        "hr": "Remove and discard bean stem ends and strings."
+        "hr": "Uklonite i bacite peteljke i vlaknaste dijelove mahuna."
       },
       {
         "en": "Cut beans diagonally in 3-inch lengths.",
-        "hr": "Cut beans diagonally in 3-inch lengths."
+        "hr": "Narežite mahune dijagonalno na komade duljine oko 7-8 cm."
       },
       {
         "en": "Cut carrot into matchstick-size pieces about 3 inches long.",
-        "hr": "Cut carrot into matchstick-size pieces about 3 inches long."
+        "hr": "Narežite mrkvu na tanke štapiće duljine oko 7-8 cm."
       },
       {
         "en": "In a 14-inch wok or 12-inch frying pan over high heat, mix 1/2 cup water, beans, and carrot. Cover and stir occasionally just until tender to bite, about 3 minutes.",
-        "hr": "In a 14-inch wok or 12-inch frying pan over high heat, mix 1/2 cup water, beans, and carrot. Cover and stir occasionally just until tender to bite, about 3 minutes."
+        "hr": "U wok tavi ili velikoj tavi na jakoj vatri pomiješajte 120 ml vode, mahune i mrkvu. Poklopite i povremeno promiješajte dok povrće ne omekša, ali ostane hrskavo, oko 3 minute."
       },
       {
         "en": "Drain; immerse in cold water.",
-        "hr": "Drain; immerse in cold water."
+        "hr": "Ocijedite i uronite u hladnu vodu."
       },
       {
         "en": "Drain when cool. In a bowl, mix with vinegar, sesame oil, sugar, and salt to taste.",
-        "hr": "Drain when cool. In a bowl, mix with vinegar, sesame oil, sugar, and salt to taste."
+        "hr": "Kad se ohladi, ocijedite. U zdjeli pomiješajte s octom, sezamovim uljem, šećerom i soli po ukusu."
       },
       {
         "en": "Place wok over high heat; when hot, add salad oil.",
-        "hr": "Place wok over high heat; when hot, add salad oil."
+        "hr": "Stavite wok na jaku vatru; kad se zagrije, dodajte ulje za prženje."
       },
       {
         "en": "Add beef with liquid in bowl; stir until meat is no longer pink, about 2 minutes.",
-        "hr": "Add beef with liquid in bowl; stir until meat is no longer pink, about 2 minutes."
+        "hr": "Dodajte govedinu zajedno s tekućinom iz zdjele; miješajte dok meso ne izgubi ružičastu boju, oko 2 minute."
       },
       {
         "en": "Add remaining marinade and broth to pan; stir until boiling.",
-        "hr": "Add remaining marinade and broth to pan; stir until boiling."
+        "hr": "Dodajte ostatak marinade i temeljac u tavu; miješajte dok ne prokuha."
       },
       {
         "en": "Scoop rice into bowls; add beef and sauce, then vegetables and seasonings.",
-        "hr": "Scoop rice into bowls; add beef and sauce, then vegetables and seasonings."
+        "hr": "Rižu rasporedite u zdjelice; dodajte govedinu s umakom, a zatim povrće i začine."
       },
       {
         "en": "Sprinkle with onions and sesame seed.",
-        "hr": "Sprinkle with onions and sesame seed."
+        "hr": "Pospite mladim lukom i sezamovim sjemenkama."
       },
       {
         "en": "This recipe yields 4 servings.",
-        "hr": "This recipe yields 4 servings."
+        "hr": "Ovaj recept daje 4 porcije."
       },
       {
         "en": "Comments: If you can't find toasted sesame seed, stir regular sesame seed in a frying pan over low heat until golden, 1 minute.",
-        "hr": "Comments: If you can't find toasted sesame seed, stir regular sesame seed in a frying pan over low heat until golden, 1 minute."
+        "hr": "Napomena: ako ne možete pronaći tostirane sezamove sjemenke, promiješajte obične sezamove sjemenke u tavi na laganoj vatri dok ne porumene, oko 1 minutu."
       }
     ],
     "nutrition": {
@@ -69546,27 +69546,27 @@
     "steps": [
       {
         "en": "Quartered kumato tomatoes. Put in a salad bowl and set aside. Also quartered some cherry tomatoes for garnishing.",
-        "hr": "Quartered kumato tomatoes. Put in a salad bowl and set aside. Also quartered some cherry tomatoes for garnishing."
+        "hr": "Narežite kumato rajčice na četvrtine. Stavite ih u zdjelu za salatu i odložite sa strane. Narežite i nekoliko rajčica čeri na četvrtine za ukras."
       },
       {
         "en": "In a bowl, mix in fish sauce, sugar, lime juice and finely chopped garlic. Stir until the sugar dissolves.",
-        "hr": "In a bowl, mix in fish sauce, sugar, lime juice and finely chopped garlic. Stir until the sugar dissolves."
+        "hr": "U zdjeli pomiješajte umak od ribe, šećer, sok limete i sitno sjeckani češnjak. Miješajte dok se šećer ne otopi."
       },
       {
         "en": "Thinly slice the red onions and mix with kumato tomatoes.",
-        "hr": "Thinly slice the red onions and mix with kumato tomatoes."
+        "hr": "Tanko narežite crveni luk i pomiješajte s kumato rajčicama."
       },
       {
         "en": "Pour in the dressings and give it a good toss.",
-        "hr": "Pour in the dressings and give it a good toss."
+        "hr": "Prelijte preljevom i dobro promiješajte."
       },
       {
         "en": "Serve in individual bowls and garnish with some cherry tomatoes if you wish.",
-        "hr": "Serve in individual bowls and garnish with some cherry tomatoes if you wish."
+        "hr": "Poslužite u pojedinačnim zdjelicama i po želji ukrasite s nekoliko rajčica čeri."
       },
       {
         "en": "Sprinkle some toasted unsalted peanuts before serving.",
-        "hr": "Sprinkle some toasted unsalted peanuts before serving."
+        "hr": "Prije posluživanja pospite tostiranim nesoljenim kikirikijem."
       }
     ],
     "nutrition": {
@@ -70195,27 +70195,27 @@
     "steps": [
       {
         "en": "Add ground pork and stock to a large saut pan and cook for 5 minutes over medium-high heat.",
-        "hr": "Add ground pork and stock to a large saut pan and cook for 5 minutes over medium-high heat."
+        "hr": "Stavite mljevenu svinjetinu i temeljac u veliku tavu i kuhajte 5 minuta na srednje jakoj vatri."
       },
       {
         "en": "Add garlic, shallots and chilies and cook an additional 5 minutes, or until meat is done.",
-        "hr": "Add garlic, shallots and chilies and cook an additional 5 minutes, or until meat is done."
+        "hr": "Dodajte češnjak, ljutiku i čili papričice te kuhajte još 5 minuta, ili dok se meso sasvim ne skuha."
       },
       {
         "en": "Remove from heat and cool slightly. In a medium mixing bowl, whisk together lime juice, fish sauce, sugar and grated ginger.",
-        "hr": "Remove from heat and cool slightly. In a medium mixing bowl, whisk together lime juice, fish sauce, sugar and grated ginger."
+        "hr": "Sklonite s vatre i ostavite da se malo ohladi. U srednjoj zdjeli umutite sok limete, umak od ribe, šećer i naribani đumbir."
       },
       {
         "en": "Add cooked pork mixture to this mixing bowl and stir until well combined.",
-        "hr": "Add cooked pork mixture to this mixing bowl and stir until well combined."
+        "hr": "Dodajte kuhanu svinjetinu u zdjelu i miješajte dok se dobro ne sjedini."
       },
       {
         "en": "Add fresh herbs and stir to combine, or allow guests to choose which fresh herbs to add.",
-        "hr": "Add fresh herbs and stir to combine, or allow guests to choose which fresh herbs to add."
+        "hr": "Dodajte svježe začinsko bilje i promiješajte, ili prepustite gostima da sami odaberu koje bilje žele dodati."
       },
       {
         "en": "Serve with tomatoes and lettuce leaves. Spoon ground pork mixture into lettuce leaves.",
-        "hr": "Serve with tomatoes and lettuce leaves. Spoon ground pork mixture into lettuce leaves."
+        "hr": "Poslužite s rajčicama i listovima salate. Žlicom stavljajte smjesu mljevene svinjetine u listove salate."
       }
     ],
     "nutrition": {
@@ -70814,27 +70814,27 @@
     "steps": [
       {
         "en": "Heat lentils, ham bone, and water in large saucepan to boiling. Reduce heat. Skim the excess; skim off the top as it forms. Simmer, uncovered, 45 minutes.",
-        "hr": "Heat lentils, ham bone, and water in large saucepan to boiling. Reduce heat. Skim the excess; skim off the top as it forms. Simmer, uncovered, 45 minutes."
+        "hr": "Zagrijte leću, kost od šunke i vodu u velikom loncu do vrenja. Smanjite vatru. Skidajte pjenu koja se stvara na površini. Kuhajte nepoklopljeno 45 minuta."
       },
       {
         "en": "Heat oil in large skillet over medium heat until hot.",
-        "hr": "Heat oil in large skillet over medium heat until hot."
+        "hr": "Zagrijte ulje u velikoj tavi na srednjoj vatri dok se ne zagrije."
       },
       {
         "en": "Add spinach, onion, garlic, and coriander seed; saute until the spinach is wilted.",
-        "hr": "Add spinach, onion, garlic, and coriander seed; saute until the spinach is wilted."
+        "hr": "Dodajte špinat, luk, češnjak i sjemenke korijandra; pirjajte dok špinat ne omlitavi."
       },
       {
         "en": "Add rice and the spinach mixture to lentils. Simmer, uncovered, until lentils and onions are tender, 15-20 minutes.",
-        "hr": "Add rice and the spinach mixture to lentils. Simmer, uncovered, until lentils and onions are tender, 15-20 minutes."
+        "hr": "Dodajte rižu i smjesu sa špinatom u leću. Kuhajte nepoklopljeno dok leća i luk ne omekšaju, 15-20 minuta."
       },
       {
         "en": "Remove ham bone, pull ham from bone, chop the meat and stir into the soup.",
-        "hr": "Remove ham bone, pull ham from bone, chop the meat and stir into the soup."
+        "hr": "Izvadite kost od šunke, otkinite meso s kosti, nasjeckajte ga i umiješajte u juhu."
       },
       {
         "en": "Add more water, if needed, to thin the soup. Stir in the lemon juice, salt and pepper to taste. Makes 6 (1 cup) servings.",
-        "hr": "Add more water, if needed, to thin the soup. Stir in the lemon juice, salt and pepper to taste. Makes 6 (1 cup) servings."
+        "hr": "Po potrebi dolijte još vode da juha bude rjeđa. Umiješajte sok limuna, sol i papar po ukusu. Dovoljno za 6 porcija od po 240 ml."
       }
     ],
     "nutrition": {
@@ -72909,19 +72909,19 @@
     "steps": [
       {
         "en": "Place lentils in a saucepan and cover with water; soak for a few hours or overnight.",
-        "hr": "Place lentils in a saucepan and cover with water; soak for a few hours or overnight."
+        "hr": "Stavite leću u lonac i prelijte vodom; namačite nekoliko sati ili preko noći."
       },
       {
         "en": "Drain and add all ingredients except rice. Cook over low heat, covered, about 1 hour, or till lentils are soft. After 1 hour, add brown rice. Cook longer, stirring occasionally.",
-        "hr": "Drain and add all ingredients except rice. Cook over low heat, covered, about 1 hour, or till lentils are soft. After 1 hour, add brown rice. Cook longer, stirring occasionally."
+        "hr": "Ocijedite i dodajte sve sastojke osim riže. Kuhajte na laganoj vatri, poklopljeno, oko 1 sat, ili dok leća ne omekša. Nakon 1 sata dodajte smeđu rižu. Nastavite kuhati, povremeno miješajući."
       },
       {
         "en": "Remove from heat. With a wooden spoon, crush some of the cooked lentils to thicken soup.",
-        "hr": "Remove from heat. With a wooden spoon, crush some of the cooked lentils to thicken soup."
+        "hr": "Sklonite s vatre. Drvenom kuhačom zgnječite dio kuhane leće da zgusnete juhu."
       },
       {
         "en": "Remove bay leaf and cloves before serving.",
-        "hr": "Remove bay leaf and cloves before serving."
+        "hr": "Prije posluživanja uklonite lovorov list i klinčiće."
       }
     ],
     "nutrition": {
@@ -73467,23 +73467,23 @@
     "steps": [
       {
         "en": "Clean and chop the onion, red pepper, garlic, Cilantro",
-        "hr": "Clean and chop the onion, red pepper, garlic, Cilantro"
+        "hr": "Očistite i nasjeckajte luk, crvenu papriku, češnjak i korijandar."
       },
       {
         "en": "Peel and chop mango",
-        "hr": "Peel and chop mango"
+        "hr": "Ogulite i nasjeckajte mango."
       },
       {
         "en": "Place all salad ingredients in a bowl, add the oil, vinegar, season with salt and pepper",
-        "hr": "Place all salad ingredients in a bowl, add the oil, vinegar, season with salt and pepper"
+        "hr": "Stavite sve sastojke salate u zdjelu, dodajte ulje i ocat, začinite soli i paprom."
       },
       {
         "en": "Mix well and leave in the refrigerator for 1 / 2 hour",
-        "hr": "Mix well and leave in the refrigerator for 1 / 2 hour"
+        "hr": "Dobro promiješajte i ostavite u hladnjaku pola sata."
       },
       {
         "en": "This salad is left to eat alone or to accompany meat and poultry dishes, enjoy ...",
-        "hr": "This salad is left to eat alone or to accompany meat and poultry dishes, enjoy ..."
+        "hr": "Ova salata se može jesti samostalno ili kao prilog uz jela od mesa i peradi. Uživajte!"
       }
     ],
     "nutrition": {
@@ -77170,23 +77170,23 @@
     "steps": [
       {
         "en": "Heat the oil in a large pan, add the potato, onion and garlic and saut, covered, for 10 minutes.",
-        "hr": "Heat the oil in a large pan, add the potato, onion and garlic and saut, covered, for 10 minutes."
+        "hr": "Zagrijte ulje u velikom loncu, dodajte krumpir, luk i češnjak te pirjajte, poklopljeno, 10 minuta."
       },
       {
         "en": "Add the carrots, leek  and celery and saut for 5 minutes.",
-        "hr": "Add the carrots, leek  and celery and saut for 5 minutes."
+        "hr": "Dodajte mrkvu, poriluk i celer te pirjajte 5 minuta."
       },
       {
         "en": "Add broad beans and vegetable stock. Cover and simmer gently for 10 minutes, until the potatoes and broad beans are soft.",
-        "hr": "Add broad beans and vegetable stock. Cover and simmer gently for 10 minutes, until the potatoes and broad beans are soft."
+        "hr": "Dodajte bob i povrtni temeljac. Poklopite i lagano kuhajte 10 minuta, dok krumpir i bob ne omekšaju."
       },
       {
         "en": "Add parsley and salt  and pepper if needed.",
-        "hr": "Add parsley and salt  and pepper if needed."
+        "hr": "Dodajte peršin te sol i papar po potrebi."
       },
       {
         "en": "Serve with crusty bread.",
-        "hr": "Serve with crusty bread."
+        "hr": "Poslužite uz hrskavi kruh."
       }
     ],
     "nutrition": {
@@ -77380,39 +77380,39 @@
     "steps": [
       {
         "en": "Place lentils and water in a soup pot or Dutch oven.Bring to a boil, lower heat to a simmer, and let cook until lentils are mushy (about 45 minutes).",
-        "hr": "Place lentils and water in a soup pot or Dutch oven.Bring to a boil, lower heat to a simmer, and let cook until lentils are mushy (about 45 minutes)."
+        "hr": "Stavite leću i vodu u lonac za juhu. Zakuhajte, smanjite vatru na lagano vrenje i kuhajte dok leća ne omekša i razdvoji se (oko 45 minuta)."
       },
       {
         "en": "Add more water as needed, until the soup is your favorite consistency.",
-        "hr": "Add more water as needed, until the soup is your favorite consistency."
+        "hr": "Po potrebi dolijte još vode, dok juha ne postigne željenu gustoću."
       },
       {
         "en": "Heat oil or melt butter in a medium-sized skillet.",
-        "hr": "Heat oil or melt butter in a medium-sized skillet."
+        "hr": "Zagrijte ulje ili otopite maslac u tavi srednje veličine."
       },
       {
         "en": "Add onion, celery, and carrots, and saut over medium heat for about 10 minutes.",
-        "hr": "Add onion, celery, and carrots, and saut over medium heat for about 10 minutes."
+        "hr": "Dodajte luk, celer i mrkvu te pirjajte na srednjoj vatri oko 10 minuta."
       },
       {
         "en": "Add garlic, salt, pepper, and herbs of your choice, and saut about 5 minutes longer.",
-        "hr": "Add garlic, salt, pepper, and herbs of your choice, and saut about 5 minutes longer."
+        "hr": "Dodajte češnjak, sol, papar i začinsko bilje po izboru te pirjajte još oko 5 minuta."
       },
       {
         "en": "Transfer to lentils.Stir in wine, if desired, lemon juice and molasses or brown sugar.Taste to correct seasonings, then simmer for",
-        "hr": "Transfer to lentils.Stir in wine, if desired, lemon juice and molasses or brown sugar.Taste to correct seasonings, then simmer for"
+        "hr": "Dodajte u leću. Umiješajte vino, ako želite, sok limuna i melasu ili smeđi šećer. Probajte i po potrebi doradite začine, zatim kuhajte na laganoj vatri"
       },
       {
         "en": "At least 15 minutes longer.",
-        "hr": "At least 15 minutes longer."
+        "hr": "još najmanje 15 minuta."
       },
       {
         "en": "Serve hot, with a little vinegar drizzled onto each serving, and a sprinkling of minced",
-        "hr": "Serve hot, with a little vinegar drizzled onto each serving, and a sprinkling of minced"
+        "hr": "Poslužite vruće, sa žlicom octa prelivenom preko svake porcije i posutom sitno sjeckanom"
       },
       {
         "en": "Scallions or parsley on top, if desired.",
-        "hr": "Scallions or parsley on top, if desired."
+        "hr": "mladim lukom ili peršinom po želji."
       }
     ],
     "nutrition": {
@@ -80675,31 +80675,31 @@
     "steps": [
       {
         "en": "Remove ends of okra pods, discard. Slice okra.",
-        "hr": "Remove ends of okra pods, discard. Slice okra."
+        "hr": "Odrežite krajeve mahuna bamije i bacite ih. Narežite bamiju na kolutiće."
       },
       {
         "en": "Place okra in a basket and steam for five to seven minutes.",
-        "hr": "Place okra in a basket and steam for five to seven minutes."
+        "hr": "Stavite bamiju u košaru za kuhanje na pari i kuhajte pet do sedam minuta."
       },
       {
         "en": "Roughly chop a tomato.",
-        "hr": "Roughly chop a tomato."
+        "hr": "Krupnije nasjeckajte rajčicu."
       },
       {
         "en": "When okra is cooked, place in a bowl and toss with tomato.",
-        "hr": "When okra is cooked, place in a bowl and toss with tomato."
+        "hr": "Kad je bamija kuhana, stavite je u zdjelu i promiješajte s rajčicom."
       },
       {
         "en": "Season with salt and pepper.",
-        "hr": "Season with salt and pepper."
+        "hr": "Začinite soli i paprom."
       },
       {
         "en": "In a small bowl whisk basil into balsamic vinegar.",
-        "hr": "In a small bowl whisk basil into balsamic vinegar."
+        "hr": "U manjoj zdjeli umutite bosiljak u balzamični ocat."
       },
       {
         "en": "Drizzle over okra and tomato.",
-        "hr": "Drizzle over okra and tomato."
+        "hr": "Prelijte preko bamije i rajčice."
       }
     ],
     "nutrition": {
@@ -80868,39 +80868,39 @@
     "steps": [
       {
         "en": "Start by melting a stick of butter in a microwave safe bowl. Microwave the butter for 30 second intervals until the butter has completely melted.",
-        "hr": "Start by melting a stick of butter in a microwave safe bowl. Microwave the butter for 30 second intervals until the butter has completely melted."
+        "hr": "Počnite tako da otopite pola šalice maslaca u zdjeli prikladnoj za mikrovalnu pećnicu. Zagrijavajte maslac u intervalima od 30 sekundi dok se sasvim ne otopi."
       },
       {
         "en": "Then whisk in some granulated sugar.",
-        "hr": "Then whisk in some granulated sugar."
+        "hr": "Zatim umutite kristal šećer."
       },
       {
         "en": "Next, whisk in two eggs.",
-        "hr": "Next, whisk in two eggs."
+        "hr": "Nakon toga umutite dva jaja."
       },
       {
         "en": "Now you're going to mix together some buttermilk and baking soda and pour this into the mixture. Stir until well combined.",
-        "hr": "Now you're going to mix together some buttermilk and baking soda and pour this into the mixture. Stir until well combined."
+        "hr": "Sada pomiješajte mlaćenicu sa sodom bikarbonom i ulijte u smjesu. Miješajte dok se dobro ne sjedini."
       },
       {
         "en": "Lastly, pour in cornmeal, flour, salt, shredded cheddar cheese, and canned diced jalapenos! Make sure you mix this until the mixture is *just* combined. Don't over mix, or you'll end up with tough bread!",
-        "hr": "Lastly, pour in cornmeal, flour, salt, shredded cheddar cheese, and canned diced jalapenos! Make sure you mix this until the mixture is *just* combined. Don't over mix, or you'll end up with tough bread!"
+        "hr": "Na kraju dodajte kukuruzno brašno, obično brašno, sol, naribani cheddar sir i konzervirane jalapeño papričice narezane na kockice! Miješajte samo dok se smjesa ne sjedini - nemojte pretjerano miješati jer će kruh ispasti tvrd!"
       },
       {
         "en": "Preheat your oven to 375 degrees F and prepare a pan with cooking spray. I used a mini loaf pan very similar to this mini loaf pan, but an 8 x 8 pan would work, too! Although, the cooking time may vary. Spoon the batter into the prepared pan and top the batter with thinly sliced fresh jalapenos.",
-        "hr": "Preheat your oven to 375 degrees F and prepare a pan with cooking spray. I used a mini loaf pan very similar to this mini loaf pan, but an 8 x 8 pan would work, too! Although, the cooking time may vary. Spoon the batter into the prepared pan and top the batter with thinly sliced fresh jalapenos."
+        "hr": "Zagrijte pećnicu na 190°C i pripremite kalup poprskan sredstvom za podmazivanje. Ja sam koristila mali kalup za kruh, ali poslužit će i kalup 20 x 20 cm, iako se vrijeme pečenja može malo razlikovati. Ulijte smjesu u pripremljeni kalup i na vrh poslažite tanko narezane svježe jalapeño papričice."
       },
       {
         "en": "Bake for about 25 to 35 minutes - again, the cooking time may vary depending on the size of your pan.",
-        "hr": "Bake for about 25 to 35 minutes - again, the cooking time may vary depending on the size of your pan."
+        "hr": "Pecite oko 25 do 35 minuta - vrijeme pečenja može varirati ovisno o veličini kalupa."
       },
       {
         "en": "Remove from the oven, and let the loaves cool in the pan for a few minutes.",
-        "hr": "Remove from the oven, and let the loaves cool in the pan for a few minutes."
+        "hr": "Izvadite iz pećnice i ostavite kruh da se nekoliko minuta hladi u kalupu."
       },
       {
         "en": "Remove from the pan and let set on a cooling rack until you're ready to serve!",
-        "hr": "Remove from the pan and let set on a cooling rack until you're ready to serve!"
+        "hr": "Izvadite iz kalupa i ostavite na rešetki da se hladi do posluživanja!"
       }
     ],
     "nutrition": {
@@ -81011,27 +81011,27 @@
     "steps": [
       {
         "en": "Cut or tear the mixed greens into small pieces.",
-        "hr": "Cut or tear the mixed greens into small pieces."
+        "hr": "Narežite ili nakidajte mješavinu zelene salate na manje komade."
       },
       {
         "en": "Put them in a bowl and set aside.",
-        "hr": "Put them in a bowl and set aside."
+        "hr": "Stavite ih u zdjelu i odložite sa strane."
       },
       {
         "en": "Peel the oranges and cut them into small bite size pieces. Roast them with cumin, salt and pepper on a dry frying pan over medium heat. No oil is required as the oranges contain enough juice to prevent them from sticking to the pan. Cook the oranges for about five minutes.",
-        "hr": "Peel the oranges and cut them into small bite size pieces. Roast them with cumin, salt and pepper on a dry frying pan over medium heat. No oil is required as the oranges contain enough juice to prevent them from sticking to the pan. Cook the oranges for about five minutes."
+        "hr": "Ogulite naranče i narežite ih na manje zalogaje. Popržite ih s kuminom, soli i paprom na suhoj tavi na srednjoj vatri. Nije potrebno ulje jer naranče imaju dovoljno soka da se ne zalijepe za tavu. Pecite naranče oko pet minuta."
       },
       {
         "en": "Take the oranges off the pan and add them to your bowl of greens. Roast the cashew nuts on the same pan for 3-5 minutes or until they are slightly golden.",
-        "hr": "Take the oranges off the pan and add them to your bowl of greens. Roast the cashew nuts on the same pan for 3-5 minutes or until they are slightly golden."
+        "hr": "Skinite naranče s tave i dodajte ih u zdjelu sa zelenom salatom. Na istoj tavi popržite indijske oraščiće 3-5 minuta ili dok lagano ne porumene."
       },
       {
         "en": "Take the cashew nuts off the heat and mix them with the oranges and greens.",
-        "hr": "Take the cashew nuts off the heat and mix them with the oranges and greens."
+        "hr": "Skinite indijske oraščiće s vatre i pomiješajte ih s narančama i zelenom salatom."
       },
       {
         "en": "Serve immediately.",
-        "hr": "Serve immediately."
+        "hr": "Poslužite odmah."
       }
     ],
     "nutrition": {
@@ -84973,11 +84973,11 @@
     "steps": [
       {
         "en": "Microwave the peaches for 30 seconds.",
-        "hr": "Microwave the peaches for 30 seconds."
+        "hr": "Zagrijte breskve u mikrovalnoj pećnici 30 sekundi."
       },
       {
         "en": "Add oats, milk, cream cheese, agave and cinnamon.  Microwave for 1 minute, stir, and enjoy!",
-        "hr": "Add oats, milk, cream cheese, agave and cinnamon.  Microwave for 1 minute, stir, and enjoy!"
+        "hr": "Dodajte zobene pahuljice, mlijeko, kremasti sir, agavin sirup i cimet. Zagrijte u mikrovalnoj pećnici 1 minutu, promiješajte i uživajte!"
       }
     ],
     "nutrition": {
@@ -85280,11 +85280,11 @@
     "steps": [
       {
         "en": "Microwave all ingredients in a small bowl or mug for 1 minute, stir and enjoy!",
-        "hr": "Microwave all ingredients in a small bowl or mug for 1 minute, stir and enjoy!"
+        "hr": "Stavite sve sastojke u malu zdjelu ili šalicu i zagrijte u mikrovalnoj pećnici 1 minutu, promiješajte i uživajte!"
       },
       {
         "en": "Serve with crushed peanuts or almonds for some extra crunch!",
-        "hr": "Serve with crushed peanuts or almonds for some extra crunch!"
+        "hr": "Poslužite sa zdrobljenim kikirikijem ili bademima za dodatnu hrskavost!"
       }
     ],
     "nutrition": {
@@ -85383,11 +85383,11 @@
     "steps": [
       {
         "en": "Place ingredients in a high speed blender like Blendtec for super smooth texture, blend on high.If using a regular blender put milk and strawberries in then blend.Next, add banana pieces and peanut butter, process until smooth.",
-        "hr": "Place ingredients in a high speed blender like Blendtec for super smooth texture, blend on high.If using a regular blender put milk and strawberries in then blend.Next, add banana pieces and peanut butter, process until smooth."
+        "hr": "Stavite sastojke u snažni blender za super glatku teksturu i miksajte na najjačoj brzini. Ako koristite običan blender, prvo ulijte mlijeko i dodajte jagode pa miksajte, a zatim dodajte komadiće banane i maslac od kikirikija te miksajte dok smjesa ne postane glatka."
       },
       {
         "en": "Garnish with crushed peanuts and serve.",
-        "hr": "Garnish with crushed peanuts and serve."
+        "hr": "Ukrasite zdrobljenim kikirikijem i poslužite."
       }
     ],
     "nutrition": {
@@ -85667,7 +85667,7 @@
       {
         "name": {
           "en": "salad leaves curly endive",
-          "hr": "salad leaves curly endive"
+          "hr": "salata"
         },
         "amount": 200,
         "unit": "g",
@@ -86426,7 +86426,7 @@
       {
         "name": {
           "en": "ciabatta roll",
-          "hr": "ciabatta roll"
+          "hr": "pecivo"
         },
         "amount": 1,
         "unit": "",
@@ -89601,11 +89601,11 @@
     "steps": [
       {
         "en": "Place pumpkin, carrots, celery and onion in large kettle.",
-        "hr": "Place pumpkin, carrots, celery and onion in large kettle."
+        "hr": "Stavite bundevu, mrkvu, celer i luk u veliki lonac."
       },
       {
         "en": "Add the bay leaf and broth. Bring to a boil. Cover and simmer about 1 hour or until pumpkin is tender. Put mixture in blender and return to the kettle. Stir in the remaining ingredients except the milk. Adjust the consistency with the milk.",
-        "hr": "Add the bay leaf and broth. Bring to a boil. Cover and simmer about 1 hour or until pumpkin is tender. Put mixture in blender and return to the kettle. Stir in the remaining ingredients except the milk. Adjust the consistency with the milk."
+        "hr": "Dodajte lovorov list i temeljac. Zakuhajte. Poklopite i kuhajte oko 1 sat, ili dok bundeva ne omekša. Izmiksajte smjesu u blenderu i vratite u lonac. Umiješajte ostale sastojke osim mlijeka. Podesite gustoću mlijekom."
       }
     ],
     "nutrition": {
@@ -90478,27 +90478,27 @@
     "steps": [
       {
         "en": "Bring water to a boil in a medium saucepan.",
-        "hr": "Bring water to a boil in a medium saucepan."
+        "hr": "Zakuhajte vodu u srednjem loncu."
       },
       {
         "en": "Add quinoa and stir. Cover and reduce heat. Allow quinoa to simmer on medium-low heat until all water is cooked off, about 20 minutes. Stir occasionally. Be careful not to burn your quinoa. Allow to cool.",
-        "hr": "Add quinoa and stir. Cover and reduce heat. Allow quinoa to simmer on medium-low heat until all water is cooked off, about 20 minutes. Stir occasionally. Be careful not to burn your quinoa. Allow to cool."
+        "hr": "Dodajte kvinoju i promiješajte. Poklopite i smanjite vatru. Kuhajte kvinoju na srednje niskoj vatri dok sva voda ne ispari, oko 20 minuta. Povremeno promiješajte. Pazite da kvinoja ne zagori. Ostavite da se ohladi."
       },
       {
         "en": "Place cooled quinoa into a large bowl (preferably something with an airtight lid).",
-        "hr": "Place cooled quinoa into a large bowl (preferably something with an airtight lid)."
+        "hr": "Stavite ohlađenu kvinoju u veliku zdjelu (po mogućnosti nešto s nepropusnim poklopcem)."
       },
       {
         "en": "Add all remaining ingredients and gently stir until very well-mixed. Cover and refrigerate for at least an hour.",
-        "hr": "Add all remaining ingredients and gently stir until very well-mixed. Cover and refrigerate for at least an hour."
+        "hr": "Dodajte sve ostale sastojke i nježno promiješajte dok se dobro ne sjedine. Poklopite i stavite u hladnjak barem sat vremena."
       },
       {
         "en": "Stir again before serving.",
-        "hr": "Stir again before serving."
+        "hr": "Prije posluživanja ponovno promiješajte."
       },
       {
         "en": "Can be stored, covered, in the refrigerator for two or three days. But it's best on the first day, when the veggies are still fresh and crisp!",
-        "hr": "Can be stored, covered, in the refrigerator for two or three days. But it's best on the first day, when the veggies are still fresh and crisp!"
+        "hr": "Salata se može čuvati poklopljena u hladnjaku dva do tri dana, ali najbolja je prvog dana dok je povrće još svježe i hrskavo!"
       }
     ],
     "nutrition": {
@@ -90638,7 +90638,7 @@
       {
         "name": {
           "en": "mandarin oranges",
-          "hr": "naranča"
+          "hr": "mandarina"
         },
         "amount": 2,
         "unit": "",
@@ -91537,11 +91537,11 @@
     "steps": [
       {
         "en": "Wash and dry kale leaves, finely cut leaves and place into a large bowl. Into a small bowl, combine the lemon juice, coconut aminos, maple syrup, sesame oil, escallion, garlic, sea salt, ginger.",
-        "hr": "Wash and dry kale leaves, finely cut leaves and place into a large bowl. Into a small bowl, combine the lemon juice, coconut aminos, maple syrup, sesame oil, escallion, garlic, sea salt, ginger."
+        "hr": "Operite i osušite listove kelja, sitno ih nasjeckajte i stavite u veliku zdjelu. U manjoj zdjeli pomiješajte sok limuna, kokosov aminos umak, javorov sirup, sezamovo ulje, mladi luk, češnjak, morsku sol i đumbir."
       },
       {
         "en": "Add mixture into kale leaves and massage until wilted, add  of the avocado and massage for a creamy sauce. Then add the rest of the ingredients, garnish with sesame seeds and serve.",
-        "hr": "Add mixture into kale leaves and massage until wilted, add  of the avocado and massage for a creamy sauce. Then add the rest of the ingredients, garnish with sesame seeds and serve."
+        "hr": "Dodajte smjesu u listove kelja i masirajte dok ne omlitave, dodajte pola avokada i nastavite masirati da nastane kremasti umak. Zatim dodajte ostale sastojke, ukrasite sezamovim sjemenkama i poslužite."
       }
     ],
     "nutrition": {
@@ -91761,27 +91761,27 @@
     "steps": [
       {
         "en": "Heat the oil in a very large pan that has a close fitting lid.  Then add the celery, bacon, onion, carrot and garlic.  Fry this off for about 5 to 7 minutes until it has softened a little.  No colour is needed on the vegetables, so make sure the heat isnt too high that they become brown, but high enough the vegetables sweat and soften.",
-        "hr": "Heat the oil in a very large pan that has a close fitting lid.  Then add the celery, bacon, onion, carrot and garlic.  Fry this off for about 5 to 7 minutes until it has softened a little.  No colour is needed on the vegetables, so make sure the heat isnt too high that they become brown, but high enough the vegetables sweat and soften."
+        "hr": "Zagrijte ulje u vrlo velikom loncu s dobro pripijajućim poklopcem. Zatim dodajte celer, slaninu, luk, mrkvu i češnjak. Pirjajte oko 5 do 7 minuta dok malo ne omekšaju. Povrće ne treba dobiti boju, pa pazite da vatra ne bude prejaka da ne porumene, ali dovoljno jaka da se povrće zapari i omekša."
       },
       {
         "en": "Add the tomato pure and  the thyme leaves, stir through and cook for about 30 seconds.",
-        "hr": "Add the tomato pure and  the thyme leaves, stir through and cook for about 30 seconds."
+        "hr": "Dodajte pire od rajčice i listiće majčine dušice, promiješajte i kuhajte oko 30 sekundi."
       },
       {
         "en": "Add the stock, the tin of tomatoes, fresh tomatoes, and a little salt and pepper. Stir everything through, set the heat so that your soup is on a gentle simmer, cover and cook for about 25 minutes or until the vegetables are cooked al dente.",
-        "hr": "Add the stock, the tin of tomatoes, fresh tomatoes, and a little salt and pepper. Stir everything through, set the heat so that your soup is on a gentle simmer, cover and cook for about 25 minutes or until the vegetables are cooked al dente."
+        "hr": "Dodajte temeljac, konzerviranu rajčicu, svježu rajčicu te malo soli i papra. Sve dobro promiješajte, podesite vatru tako da juha lagano vrije, poklopite i kuhajte oko 25 minuta ili dok povrće ne bude kuhano al dente."
       },
       {
         "en": "Add the pasta and cook until the pasta is ready.  Follow the timing instructions on the packet, but this is normally about 7 minutes.",
-        "hr": "Add the pasta and cook until the pasta is ready.  Follow the timing instructions on the packet, but this is normally about 7 minutes."
+        "hr": "Dodajte tjesteninu i kuhajte dok se ne skuha. Pratite vrijeme kuhanja s pakiranja, obično je to oko 7 minuta."
       },
       {
         "en": "Add the cabbage and the beans and cook until the cabbage has wilted.  This will take about 5 minutes.Check for seasoning and add some salt and pepper if needed before serving.",
-        "hr": "Add the cabbage and the beans and cook until the cabbage has wilted.  This will take about 5 minutes.Check for seasoning and add some salt and pepper if needed before serving."
+        "hr": "Dodajte kupus i grah te kuhajte dok kupus ne omlitavi. To će trajati oko 5 minuta. Prije posluživanja probajte i po potrebi dodajte sol i papar."
       },
       {
         "en": "Sprinkle a little parmesan over each bowl of soup.",
-        "hr": "Sprinkle a little parmesan over each bowl of soup."
+        "hr": "Pospite malo parmezana preko svake zdjelice juhe."
       }
     ],
     "nutrition": {
@@ -96138,15 +96138,15 @@
     "steps": [
       {
         "en": "Drain and flake salmon. Spray 9 x 13-inch baking pan with non-stick vegetable coating.",
-        "hr": "Drain and flake salmon. Spray 9 x 13-inch baking pan with non-stick vegetable coating."
+        "hr": "Ocijedite losos i rastresite ga vilicom na komadiće. Poprskajte pleh (23 x 33 cm) sredstvom za podmazivanje protiv lijepljenja."
       },
       {
         "en": "Combine flaked salmon with remaining ingredients and pour into prepared baking pan.",
-        "hr": "Combine flaked salmon with remaining ingredients and pour into prepared baking pan."
+        "hr": "Pomiješajte rastreseni losos s ostalim sastojcima i ulijte u pripremljeni pleh."
       },
       {
         "en": "Bake at 375 F for 30 minutes, or until frittata is set.",
-        "hr": "Bake at 375 F for 30 minutes, or until frittata is set."
+        "hr": "Pecite na 190°C oko 30 minuta, dok se frittata ne stegne."
       }
     ],
     "nutrition": {
@@ -97054,7 +97054,7 @@
       {
         "name": {
           "en": "berries and mint to decorate",
-          "hr": "metvica"
+          "hr": "bobice"
         },
         "amount": 1,
         "unit": "leaf",
@@ -97118,27 +97118,27 @@
     "steps": [
       {
         "en": "Let's start by preparing the ice bowl.",
-        "hr": "Let's start by preparing the ice bowl."
+        "hr": "Krenimo s pripremom ledene zdjele."
       },
       {
         "en": "Pour enough water in the larger bowl to fill the bottom of the bowl (about 1 inch).",
-        "hr": "Pour enough water in the larger bowl to fill the bottom of the bowl (about 1 inch)."
+        "hr": "Ulijte dovoljno vode u veću zdjelu da prekrije dno (oko 2,5 cm)."
       },
       {
         "en": "Place in freezer, and freeze for about 2 hours.",
-        "hr": "Place in freezer, and freeze for about 2 hours."
+        "hr": "Stavite u zamrzivač i zamrzavajte oko 2 sata."
       },
       {
         "en": "Place the smaller bowl on the larger bowl (be careful it is well centered) and pour enough water to fill the bottom bowl. Remember to leave some space for decorations (at least 2 inches), and also that water tends to expand when frozen. Put some weight (a heavy can for example) on the top bowl so that it doesn't move.",
-        "hr": "Place the smaller bowl on the larger bowl (be careful it is well centered) and pour enough water to fill the bottom bowl. Remember to leave some space for decorations (at least 2 inches), and also that water tends to expand when frozen. Put some weight (a heavy can for example) on the top bowl so that it doesn't move."
+        "hr": "Stavite manju zdjelu u veću zdjelu (pazite da bude dobro centrirana) i ulijte dovoljno vode da prekrije dno veće zdjele. Ostavite prostora za ukrase (barem 5 cm) i imajte na umu da se voda pri zamrzavanju širi. Stavite nešto teško (npr. konzervu) na manju zdjelu da se ne pomakne."
       },
       {
         "en": "Place in freezer, and freeze for another 2 hours.Decorate using berries and mint leaves, and pour some more water to cover it. Remember not to fill the bottom bowl too much, or it will overflow when frozen.",
-        "hr": "Place in freezer, and freeze for another 2 hours.Decorate using berries and mint leaves, and pour some more water to cover it. Remember not to fill the bottom bowl too much, or it will overflow when frozen."
+        "hr": "Stavite u zamrzivač i zamrzavajte još 2 sata. Ukrasite bobičastim voćem i listićima metvice, pa dolijte još malo vode da ih prekrije. Pazite da ne napunite predubok, jer će se prilikom zamrzavanja preliti."
       },
       {
         "en": "Place again on the freezer, and freeze for 2 more hours, or overnight.To remove ice bowl from plastic bowls, gently rub the plastic bowls with a towel damped with hot water. Store the ice bowl in freezer.In this page I have found another way of preparing the ice bowl which might be easier than mine (although I have not tried it)Now, let's go on preparing the sangria.Two hours before serving, mix well all ingredients, and keep refrigerated until it is going to be served",
-        "hr": "Place again on the freezer, and freeze for 2 more hours, or overnight.To remove ice bowl from plastic bowls, gently rub the plastic bowls with a towel damped with hot water. Store the ice bowl in freezer.In this page I have found another way of preparing the ice bowl which might be easier than mine (although I have not tried it)Now, let's go on preparing the sangria.Two hours before serving, mix well all ingredients, and keep refrigerated until it is going to be served"
+        "hr": "Ponovno stavite u zamrzivač i zamrzavajte još 2 sata ili preko noći. Da biste izvadili ledenu zdjelu iz plastičnih posuda, nježno protrljajte plastične zdjele krpom namočenom u toplu vodu. Ledenu zdjelu čuvajte u zamrzivaču do upotrebe. Sada pripremimo sangriju: dva sata prije posluživanja dobro pomiješajte sve sastojke i držite u hladnjaku do posluživanja."
       }
     ],
     "nutrition": {
@@ -99707,7 +99707,7 @@
     "steps": [
       {
         "en": "Place all ingredients in a blender and blend until smooth.",
-        "hr": "Place all ingredients in a blender and blend until smooth."
+        "hr": "Stavite sve sastojke u blender i miksajte dok smjesa ne postane glatka."
       }
     ],
     "nutrition": {
@@ -100068,19 +100068,19 @@
     "steps": [
       {
         "en": "In slow cooker layer in this order: pork, then garbanzo beans, onion, pour water over all.",
-        "hr": "In slow cooker layer in this order: pork, then garbanzo beans, onion, pour water over all."
+        "hr": "U sporu kuhalicu slažite ovim redoslijedom: svinjetinu, zatim slanutak i luk, pa sve prelijte vodom."
       },
       {
         "en": "Mix spices together and sprinkle over pork and beans. Cover. Set on low and cook for approximately 6 hours. The beans should be tender and creamy. The pork should fall very easily from the bone. The pork can be either shredded for cubed for your preference. *3Serving Suggestion: Scoop about 1 cup of beans with broth into a soup bowl. Top with shredded pork.",
-        "hr": "Mix spices together and sprinkle over pork and beans. Cover. Set on low and cook for approximately 6 hours. The beans should be tender and creamy. The pork should fall very easily from the bone. The pork can be either shredded for cubed for your preference. *3Serving Suggestion: Scoop about 1 cup of beans with broth into a soup bowl. Top with shredded pork."
+        "hr": "Pomiješajte začine i pospite ih po svinjetini i slanutku. Poklopite. Postavite na nisku temperaturu i kuhajte oko 6 sati. Slanutak treba biti mekan i kremast, a svinjetina se treba lako odvajati od kosti. Svinjetinu možete narezati na kocke ili je rastrgati na vlakna, po želji. Prijedlog posluživanja: u zdjelu za juhu stavite oko 240 ml slanutka s juhom, a na vrh dodajte rastrganu svinjetinu."
       },
       {
         "en": "Add 1/4 of an avocado sliced, top with chopped fresh cilantro.NOTES:*1 The beans do not need to be soaked before adding to the slow cooker. They will be perfectly soft and creamy without pre-soaking.*2 Substitute the water for: 2 cups water and 1 bottle of good quality dark beer like Negra Modelo. You can also substitute the water for chicken stock or pork stock. Each of these substitutions will add an extra dimension of flavor.*3 If you want to shred the pork, it is easiest to do when the pork is hot. Use two forks to pull the pork apart and shred. If you want to slice the pork (like for sandwiches) it is best to do when the pork is cold.",
-        "hr": "Add 1/4 of an avocado sliced, top with chopped fresh cilantro.NOTES:*1 The beans do not need to be soaked before adding to the slow cooker. They will be perfectly soft and creamy without pre-soaking.*2 Substitute the water for: 2 cups water and 1 bottle of good quality dark beer like Negra Modelo. You can also substitute the water for chicken stock or pork stock. Each of these substitutions will add an extra dimension of flavor.*3 If you want to shred the pork, it is easiest to do when the pork is hot. Use two forks to pull the pork apart and shred. If you want to slice the pork (like for sandwiches) it is best to do when the pork is cold."
+        "hr": "Dodajte četvrtinu narezanog avokada, a na vrh svježe sjeckani korijandar. Napomena: slanutak nije potrebno namakati prije stavljanja u sporu kuhalicu - bit će savršeno mekan i kremast i bez namakanja. Vodu možete zamijeniti s 500 ml vode i bocom kvalitetnog tamnog piva poput Negra Modelo. Vodu možete zamijeniti i pilećim ili svinjskim temeljcem - svaka od ovih zamjena dodaje poseban okus. Ako želite svinjetinu rastrgati na vlakna, najlakše je to učiniti dok je još topla - dvjema vilicama je rastrgajte na komadiće. Ako je želite rezati na kriške (npr. za sendviče), najbolje je to raditi dok je hladna."
       },
       {
         "en": "Let the pork rest in the refrigerator for several hours or over night. Slice with a serrated knife or a very sharp chef knife.",
-        "hr": "Let the pork rest in the refrigerator for several hours or over night. Slice with a serrated knife or a very sharp chef knife."
+        "hr": "Ostavite svinjetinu da se hladi u hladnjaku nekoliko sati ili preko noći. Režite je nazubljenim nožem ili vrlo oštrim kuharskim nožem."
       }
     ],
     "nutrition": {
@@ -100415,27 +100415,27 @@
     "steps": [
       {
         "en": "Make Lemon Dill Hollandaise:Fill a medium saucepan about halfway with water, and bring to a gentle simmer over medium heat.",
-        "hr": "Make Lemon Dill Hollandaise:Fill a medium saucepan about halfway with water, and bring to a gentle simmer over medium heat."
+        "hr": "Pripremite hollandaise umak od limuna i kopra: napunite srednji lonac do pola vodom i zagrijte da lagano vrije na srednjoj vatri."
       },
       {
         "en": "Put the egg yolks and water in a heatproof bowl, season with a pinch of dill (if using dried), salt, and pepper.",
-        "hr": "Put the egg yolks and water in a heatproof bowl, season with a pinch of dill (if using dried), salt, and pepper."
+        "hr": "Stavite žumanjke i vodu u zdjelu otpornu na toplinu, začinite prstohvatom kopra (ako koristite sušeni), soli i paprom."
       },
       {
         "en": "Whisk the ingredients together and then place the bowl on top of the saucepan. Keep stirring the egg mixture for about 5 minutes or until it begins to thicken. Make sure you dont scramble your eggs! Once the eggs are thickened, take the bowl off the water and set aside.Poach the eggs:Fill a medium saucepan with water, add a splash of white vinegar (optional, but this helps hold the whites together which results in nicely shaped eggs) and bring to a gentle simmer. You want tiny bubbles only, not a rolling boil. Gently add eggs to water and poach until deisred doneness.Meanwhile, toast bread.",
-        "hr": "Whisk the ingredients together and then place the bowl on top of the saucepan. Keep stirring the egg mixture for about 5 minutes or until it begins to thicken. Make sure you dont scramble your eggs! Once the eggs are thickened, take the bowl off the water and set aside.Poach the eggs:Fill a medium saucepan with water, add a splash of white vinegar (optional, but this helps hold the whites together which results in nicely shaped eggs) and bring to a gentle simmer. You want tiny bubbles only, not a rolling boil. Gently add eggs to water and poach until deisred doneness.Meanwhile, toast bread."
+        "hr": "Umutite sastojke pa postavite zdjelu na lonac s vodom. Neprestano miješajte smjesu oko 5 minuta ili dok ne počne gusnuti - pazite da se jaja ne zgrušaju! Kad se umak zgusne, skinite zdjelu s vode i odložite sa strane. Poširajte jaja: napunite srednji lonac vodom, dodajte malo bijelog octa (nije obavezno, ali pomaže da bjelanjak drži oblik) i zagrijte da lagano vrije - želite samo sitne mjehuriće, ne jako vrenje. Nježno ubacite jaja u vodu i poširajte dok ne postignu željenu čvrstoću. U međuvremenu tostirajte kruh."
       },
       {
         "en": "Place toast on plates and top with arugula, spinach and salmon.",
-        "hr": "Place toast on plates and top with arugula, spinach and salmon."
+        "hr": "Stavite tost na tanjure i prekrijte rikolom, špinatom i lososom."
       },
       {
         "en": "Place eggs on top of salmon and spoon hollandaise over the top.",
-        "hr": "Place eggs on top of salmon and spoon hollandaise over the top."
+        "hr": "Stavite jaja na losos i prelijte hollandaise umakom."
       },
       {
         "en": "Garnish with dill, salt and freshly cracked black pepper and serve.",
-        "hr": "Garnish with dill, salt and freshly cracked black pepper and serve."
+        "hr": "Ukrasite koprom, soli i svježe mljevenim crnim paprom te poslužite."
       }
     ],
     "nutrition": {
@@ -103714,7 +103714,7 @@
       {
         "name": {
           "en": "jalapeño pepper",
-          "hr": "papar"
+          "hr": "jalapeño papričica"
         },
         "amount": 1,
         "unit": "",
@@ -106660,19 +106660,19 @@
     "steps": [
       {
         "en": "Prepare the quinoa: In a medium saucepan combine the quinoa, water and 1/4 t. salt. Bring to a boil, reduce heat to low, cover and simmer until the liquid is just absorbed, about 15 minutes.",
-        "hr": "Prepare the quinoa: In a medium saucepan combine the quinoa, water and 1/4 t. salt. Bring to a boil, reduce heat to low, cover and simmer until the liquid is just absorbed, about 15 minutes."
+        "hr": "Pripremite kvinoju: u srednjem loncu pomiješajte kvinoju, vodu i ¼ žličice soli. Zakuhajte, smanjite vatru na nisku, poklopite i kuhajte dok tekućina ne upije, oko 15 minuta."
       },
       {
         "en": "Spread the cooked quinoa out on a baking sheet to cool for about 20 minutes.In a large bowl whisk together lime juice, zest, honey, sour cream and olive oil.",
-        "hr": "Spread the cooked quinoa out on a baking sheet to cool for about 20 minutes.In a large bowl whisk together lime juice, zest, honey, sour cream and olive oil."
+        "hr": "Kuhanu kvinoju rasporedite na pleh da se hladi oko 20 minuta. U velikoj zdjeli umutite sok i koricu limete, med, kiselo vrhnje i maslinovo ulje."
       },
       {
         "en": "Add the cooled quinoa, strawberries, mango, cucumber and mint. Toss well to combine and season with salt &amp; pepper.",
-        "hr": "Add the cooled quinoa, strawberries, mango, cucumber and mint. Toss well to combine and season with salt &amp; pepper."
+        "hr": "Dodajte ohlađenu kvinoju, jagode, mango, krastavac i metvicu. Dobro promiješajte i začinite soli i paprom."
       },
       {
         "en": "Serve immediately.",
-        "hr": "Serve immediately."
+        "hr": "Poslužite odmah."
       }
     ],
     "nutrition": {
@@ -110262,35 +110262,35 @@
     "steps": [
       {
         "en": "Adjust an oven rack to the lower-middle position and heat the oven to 350F. Line an 8-inch square baking pan** with two pieces of foil and spray with vegetable oil spray.",
-        "hr": "Adjust an oven rack to the lower-middle position and heat the oven to 350F. Line an 8-inch square baking pan** with two pieces of foil and spray with vegetable oil spray."
+        "hr": "Namjestite rešetku pećnice na nižu srednju poziciju i zagrijte pećnicu na 180°C. Obložite kvadratni pleh (20 x 20 cm) s dva sloja aluminijske folije i poprskajte uljem."
       },
       {
         "en": "Melt the semi-sweet and unsweetened chocolate and butter in a large heatproof bowl set over a sauce plan of barely simmering water, stirring occasionally with a spatula (or wooden spoon) until smooth.",
-        "hr": "Melt the semi-sweet and unsweetened chocolate and butter in a large heatproof bowl set over a sauce plan of barely simmering water, stirring occasionally with a spatula (or wooden spoon) until smooth."
+        "hr": "Otopite polugorku i gorku čokoladu i maslac u velikoj zdjeli otpornoj na toplinu, postavljenoj nad loncem s vodom koja jedva lagano vrije, povremeno miješajući lopaticom ili drvenom kuhačom dok smjesa ne postane glatka."
       },
       {
         "en": "Remove bowl from heat and stir in the cocoa powder until smooth. Set aside to cool.",
-        "hr": "Remove bowl from heat and stir in the cocoa powder until smooth. Set aside to cool."
+        "hr": "Sklonite zdjelu s vatre i umiješajte kakao u prahu dok se ne sjedini. Ostavite sa strane da se ohladi."
       },
       {
         "en": "Once mixture has cooled, stir in the eggs, sugar, vanilla and salt until combined.",
-        "hr": "Once mixture has cooled, stir in the eggs, sugar, vanilla and salt until combined."
+        "hr": "Kad se smjesa ohladi, umiješajte jaja, šećer, vaniliju i sol dok se sve ne sjedini."
       },
       {
         "en": "Add flour, stirring until just combined.",
-        "hr": "Add flour, stirring until just combined."
+        "hr": "Dodajte brašno i miješajte samo dok se ne sjedini."
       },
       {
         "en": "Transfer the batter to the prepared pan; spread the batter into the corners and smooth the surface using your spatula.",
-        "hr": "Transfer the batter to the prepared pan; spread the batter into the corners and smooth the surface using your spatula."
+        "hr": "Prebacite smjesu u pripremljeni pleh; razmažite je do rubova i poravnajte površinu lopaticom."
       },
       {
         "en": "Bake until slightly puffed and a toothpick or wooden skewer inserted into the center of the brownies comes out with a few moist crumbs attached, 35  40 minutes. Cool the brownies on a wire rack to room temperature (I did not wait this long, I waited for about, 5 minutes  I needed chocolate). Looses the edges with a pairing knife and lift the brownies from the pan using the foil extensions.",
-        "hr": "Bake until slightly puffed and a toothpick or wooden skewer inserted into the center of the brownies comes out with a few moist crumbs attached, 35  40 minutes. Cool the brownies on a wire rack to room temperature (I did not wait this long, I waited for about, 5 minutes  I needed chocolate). Looses the edges with a pairing knife and lift the brownies from the pan using the foil extensions."
+        "hr": "Pecite dok tijesto lagano ne naraste i dok čačkalica ili drveni štapić uboden u sredinu ne izađe s tek nekoliko vlažnih mrvica, 35-40 minuta. Ohladite brownieje na rešetki do sobne temperature (ja nisam čekala toliko dugo, čekala sam oko 5 minuta - trebala mi je čokolada). Odvojite rubove nožićem i podignite brownieje iz pleha pomoću folije koja viri preko rubova."
       },
       {
         "en": "Cut the brownies into 1-inch squares and serve.",
-        "hr": "Cut the brownies into 1-inch squares and serve."
+        "hr": "Narežite brownieje na kocke od oko 2,5 cm i poslužite."
       }
     ],
     "nutrition": {
@@ -110441,23 +110441,23 @@
     "steps": [
       {
         "en": "Saut onion and garlic in olive oil for 5 minutes.",
-        "hr": "Saut onion and garlic in olive oil for 5 minutes."
+        "hr": "Popirjajte luk i češnjak na maslinovom ulju 5 minuta."
       },
       {
         "en": "Add the carrot, saut for another 2 minutes.",
-        "hr": "Add the carrot, saut for another 2 minutes."
+        "hr": "Dodajte mrkvu i pirjajte još 2 minute."
       },
       {
         "en": "Add tomatoes, bay leaf and water, stir and bring to the boil.",
-        "hr": "Add tomatoes, bay leaf and water, stir and bring to the boil."
+        "hr": "Dodajte rajčice, lovorov list i vodu, promiješajte i zakuhajte."
       },
       {
         "en": "Stir in lentils, season with salt and cook for 5 minutes.",
-        "hr": "Stir in lentils, season with salt and cook for 5 minutes."
+        "hr": "Umiješajte leću, začinite soli i kuhajte 5 minuta."
       },
       {
         "en": "Before serving sprinkle with chopped parsley.",
-        "hr": "Before serving sprinkle with chopped parsley."
+        "hr": "Prije posluživanja pospite sjeckanim peršinom."
       }
     ],
     "nutrition": {
@@ -111325,7 +111325,7 @@
       {
         "name": {
           "en": "ancho chile powder",
-          "hr": "ancho chile powder"
+          "hr": "čili"
         },
         "amount": 0.5,
         "unit": "tsps",
@@ -111567,19 +111567,19 @@
     "steps": [
       {
         "en": "In a medium-sized skillet, heat about two teaspoons of olive oil on medium heat.",
-        "hr": "In a medium-sized skillet, heat about two teaspoons of olive oil on medium heat."
+        "hr": "Zagrijte oko dvije žličice maslinovog ulja na srednjoj vatri u tavi srednje veličine."
       },
       {
         "en": "Add the chopped sweet potato and saut 3 or 4 minutes before adding a little liquid and covering. In about 2 minutes, check to see if the liquid has burned off. If it has, add a little more and cover again. Repeat this several times until the sweet potato is soften, but still al dente.",
-        "hr": "Add the chopped sweet potato and saut 3 or 4 minutes before adding a little liquid and covering. In about 2 minutes, check to see if the liquid has burned off. If it has, add a little more and cover again. Repeat this several times until the sweet potato is soften, but still al dente."
+        "hr": "Dodajte narezani batat i pirjajte 3-4 minute, zatim ulijte malo tekućine i poklopite. Nakon otprilike 2 minute provjerite je li tekućina ishlapila - ako jest, dolijte još malo i ponovno poklopite. Ponavljajte postupak dok batat ne omekša, ali i dalje ostane malo čvrst."
       },
       {
         "en": "Add the mushrooms and the chopped chard stems. Saut another 3 to 5 minutes and add additional liquid if necessary.Move the veggies to one side of the skillet with a wooden spoon and add the ground breakfast sausage. Brown the meat and using the wooden spoon break it apart. Continue sauting until the sausage is cooked all the way through.Immediately add the green onion and chard leaves. Allow to steam for about 30 seconds before pouring the scrambled egg mixture evenly over the meat and veggies. This is where the technique comes in. Avoid the temptation to stir. Simply allow the skillet to sit 2 to three minutes. Then, using a wooden spoon or spatula, begin flipping sections of egg and veggies (similar to how you would fold whipped egg whites into a cake batter, just gently fold the scramble onto itself). Once all sections have been flipped over, everything to sit and cook another 2 or 3 minutes. Repeat the flipping.  Continue doing this until the egg is no longer cooking to the skillet.",
-        "hr": "Add the mushrooms and the chopped chard stems. Saut another 3 to 5 minutes and add additional liquid if necessary.Move the veggies to one side of the skillet with a wooden spoon and add the ground breakfast sausage. Brown the meat and using the wooden spoon break it apart. Continue sauting until the sausage is cooked all the way through.Immediately add the green onion and chard leaves. Allow to steam for about 30 seconds before pouring the scrambled egg mixture evenly over the meat and veggies. This is where the technique comes in. Avoid the temptation to stir. Simply allow the skillet to sit 2 to three minutes. Then, using a wooden spoon or spatula, begin flipping sections of egg and veggies (similar to how you would fold whipped egg whites into a cake batter, just gently fold the scramble onto itself). Once all sections have been flipped over, everything to sit and cook another 2 or 3 minutes. Repeat the flipping.  Continue doing this until the egg is no longer cooking to the skillet."
+        "hr": "Dodajte gljive i narezane stabljike blitve. Pirjajte još 3-5 minuta i po potrebi dolijte još tekućine. Drvenom kuhačom pomaknite povrće na jednu stranu tave i dodajte mljevenu kobasicu za doručak. Zapecite meso i drvenom kuhačom ga usitnite dok se ne raspadne. Nastavite pirjati dok kobasica sasvim ne prokuha. Odmah zatim dodajte mladi luk i listove blitve. Ostavite da se otprilike 30 sekundi pare, pa ravnomjerno prelijte smjesom umućenih jaja preko mesa i povrća. Ovdje dolazi do izražaja tehnika - odolite iskušenju da miješate. Jednostavno ostavite tavu da miruje 2 do 3 minute. Zatim drvenom kuhačom ili lopaticom počnite okretati dijelove jaja i povrća (slično kao kad umiješate umućene bjelanjke u tijesto za kolač - nježno preklapajte smjesu samu na sebe). Kad su svi dijelovi okrenuti, ostavite da se sve peče još 2-3 minute. Ponavljajte okretanje. Nastavite dok se jaje više ne lijepi za tavu."
       },
       {
         "en": "Serve with your favorite toppings!",
-        "hr": "Serve with your favorite toppings!"
+        "hr": "Poslužite s omiljenim dodacima!"
       }
     ],
     "nutrition": {
@@ -111820,19 +111820,19 @@
     "steps": [
       {
         "en": "Rinse the beans thoroughly and place them in a 7-quart slow cooker along with the water, onion, garlic, and bay leaf. Cover and cook on LOW for about 8 hours, or until the beans are nice and tender.",
-        "hr": "Rinse the beans thoroughly and place them in a 7-quart slow cooker along with the water, onion, garlic, and bay leaf. Cover and cook on LOW for about 8 hours, or until the beans are nice and tender."
+        "hr": "Dobro isperite grah i stavite ga u veliku sporu kuhalicu (oko 6,5 l) zajedno s vodom, lukom, češnjakom i lovorovim listom. Poklopite i kuhajte na niskoj temperaturi oko 8 sati, dok grah ne omekša."
       },
       {
         "en": "Remove the bay leaf. Using a handheld immersion blender, puree the remaining ingredients to the desired texture.",
-        "hr": "Remove the bay leaf. Using a handheld immersion blender, puree the remaining ingredients to the desired texture."
+        "hr": "Uklonite lovorov list. Ručnim štapnim mikserom izmiksajte ostale sastojke do željene teksture."
       },
       {
         "en": "Add the salt to taste.Ladle the soup into bowls.",
-        "hr": "Add the salt to taste.Ladle the soup into bowls."
+        "hr": "Dodajte sol po ukusu. Juhu rasporedite u zdjelice."
       },
       {
         "en": "Drizzle with the olive oil, sprinkle with rosemary, and serve.",
-        "hr": "Drizzle with the olive oil, sprinkle with rosemary, and serve."
+        "hr": "Prelijte maslinovim uljem, pospite ružmarinom i poslužite."
       }
     ],
     "nutrition": {
@@ -112287,31 +112287,31 @@
     "steps": [
       {
         "en": "Heat the oil in a large stockpot set over medium-high heat, until it shimmers.",
-        "hr": "Heat the oil in a large stockpot set over medium-high heat, until it shimmers."
+        "hr": "Zagrijte ulje u velikom loncu na srednje jakoj vatri dok se ne počne caklit."
       },
       {
         "en": "Add the leeks, garlic, and celery, and cook, stirring frequently, for 3 to 4 minutes, until the edges are golden.",
-        "hr": "Add the leeks, garlic, and celery, and cook, stirring frequently, for 3 to 4 minutes, until the edges are golden."
+        "hr": "Dodajte poriluk, češnjak i celer te kuhajte, često miješajući, 3 do 4 minute, dok rubovi ne porumene."
       },
       {
         "en": "Add the parsnips, potatoes, cabbage, kale, stock, salt, and pepper and stir well. Reduce the heat to medium and cover.",
-        "hr": "Add the parsnips, potatoes, cabbage, kale, stock, salt, and pepper and stir well. Reduce the heat to medium and cover."
+        "hr": "Dodajte pastrnjak, krumpir, kupus, kelj, temeljac, sol i papar te dobro promiješajte. Smanjite vatru na srednju i poklopite."
       },
       {
         "en": "Bring the soup to a boil; then reduce the heat to a low simmer. Cook for 30 to 35 minutes, until the vegetables are tender and soft.",
-        "hr": "Bring the soup to a boil; then reduce the heat to a low simmer. Cook for 30 to 35 minutes, until the vegetables are tender and soft."
+        "hr": "Zakuhajte juhu, zatim smanjite vatru na lagano vrenje. Kuhajte 30 do 35 minuta, dok povrće ne omekša."
       },
       {
         "en": "Add the lemon juice.",
-        "hr": "Add the lemon juice."
+        "hr": "Dodajte sok limuna."
       },
       {
         "en": "Using an immersion blender (or working in batches in a blender), pure until completely smooth.",
-        "hr": "Using an immersion blender (or working in batches in a blender), pure until completely smooth."
+        "hr": "Štapnim mikserom (ili u obrocima u blenderu) izmiksajte dok juha ne postane potpuno glatka."
       },
       {
         "en": "Serve immediately or store in an airtight container for up to 3 days.",
-        "hr": "Serve immediately or store in an airtight container for up to 3 days."
+        "hr": "Poslužite odmah ili čuvajte u zatvorenoj posudi do 3 dana."
       }
     ],
     "nutrition": {
@@ -112800,31 +112800,31 @@
     "steps": [
       {
         "en": "In a deep sauce pan or pot, heat about 2 tsps of oil or butter.",
-        "hr": "In a deep sauce pan or pot, heat about 2 tsps of oil or butter."
+        "hr": "U dubljem loncu zagrijte oko 2 žličice ulja ili maslaca."
       },
       {
         "en": "Add bay leaf. When the bay leaf begins to splutter, add finely chopped onions and saute for a couple of mins until the onions are translucent.In the meanwhile, boil water with a pinch of salt in another pot.",
-        "hr": "Add bay leaf. When the bay leaf begins to splutter, add finely chopped onions and saute for a couple of mins until the onions are translucent.In the meanwhile, boil water with a pinch of salt in another pot."
+        "hr": "Dodajte lovorov list. Kad lovorov list počne pucketati, dodajte sitno sjeckani luk i pirjajte nekoliko minuta dok ne postane proziran. U međuvremenu u drugom loncu zakuhajte vodu s prstohvatom soli."
       },
       {
         "en": "Add pasta and cook for about 6 to 7 mins. When done, drain all the water and set the pasta aside.",
-        "hr": "Add pasta and cook for about 6 to 7 mins. When done, drain all the water and set the pasta aside."
+        "hr": "Dodajte tjesteninu i kuhajte oko 6 do 7 minuta. Kad je gotova, ocijedite svu vodu i odložite tjesteninu sa strane."
       },
       {
         "en": "Add the chopped zucchini and chopped carrots to the sauteed onions. Now, add salt and ground pepper and saute for a couple of mins. Empty the diced tomato cans into the sauce pan now.",
-        "hr": "Add the chopped zucchini and chopped carrots to the sauteed onions. Now, add salt and ground pepper and saute for a couple of mins. Empty the diced tomato cans into the sauce pan now."
+        "hr": "Dodajte narezanu tikvicu i narezanu mrkvu u popirjani luk. Sada dodajte sol i mljeveni papar te pirjajte nekoliko minuta. Zatim ulijte konzervirane sjeckane rajčice u lonac."
       },
       {
         "en": "Add the remaining spices  red chilli powder and dried basil to the tomatoes. Cover and let cook for at least 5 mins.Empty the cannellini beans into a bowl. Rinse under running water to drain out all the canned liquid and add the beans to the sauce pan. Also, add the cooked pasta now.",
-        "hr": "Add the remaining spices  red chilli powder and dried basil to the tomatoes. Cover and let cook for at least 5 mins.Empty the cannellini beans into a bowl. Rinse under running water to drain out all the canned liquid and add the beans to the sauce pan. Also, add the cooked pasta now."
+        "hr": "Dodajte preostale začine - crvenu čili papriku u prahu i sušeni bosiljak u rajčice. Poklopite i kuhajte barem 5 minuta. Ispraznite kanelini grah u zdjelu. Isperite pod tekućom vodom da se ocijedi tekućina iz konzerve i dodajte grah u lonac. Sada dodajte i kuhanu tjesteninu."
       },
       {
         "en": "Add about 2 cups of water, cover and let cook for about 15 mins. Give a taste test and adjust salt if needed.",
-        "hr": "Add about 2 cups of water, cover and let cook for about 15 mins. Give a taste test and adjust salt if needed."
+        "hr": "Dodajte oko 475 ml vode, poklopite i kuhajte oko 15 minuta. Probajte i po potrebi dodajte sol."
       },
       {
         "en": "Serve with a hint of grated Parmesan cheese as garnish and some bread to dip into it!",
-        "hr": "Serve with a hint of grated Parmesan cheese as garnish and some bread to dip into it!"
+        "hr": "Poslužite uz malo naribanog parmezana kao ukras i komad kruha za umakanje!"
       }
     ],
     "nutrition": {
@@ -115236,15 +115236,15 @@
     "steps": [
       {
         "en": "Toast the pita: Preheat the oven to 350F.",
-        "hr": "Toast the pita: Preheat the oven to 350F."
+        "hr": "Tostirajte pitu: zagrijte pećnicu na 180°C."
       },
       {
         "en": "Whisk the oil, zaatar and salt in a small bowl.",
-        "hr": "Whisk the oil, zaatar and salt in a small bowl."
+        "hr": "U manjoj zdjeli umutite ulje, zaatar i sol."
       },
       {
         "en": "Lay the pita bread on a baking sheet and brush both sides with the oil.",
-        "hr": "Lay the pita bread on a baking sheet and brush both sides with the oil."
+        "hr": "Poslažite pitu na pleh i premažite obje strane pripremljenim uljem."
       }
     ],
     "nutrition": {
@@ -117856,23 +117856,23 @@
     "steps": [
       {
         "en": "To a large dutch oven or soup pot, heat the olive oil over medium heat.",
-        "hr": "To a large dutch oven or soup pot, heat the olive oil over medium heat."
+        "hr": "U velikom loncu zagrijte maslinovo ulje na srednjoj vatri."
       },
       {
         "en": "Add the onion, carrots and celery and cook for 8-10 minutes or until tender, stirring occasionally.",
-        "hr": "Add the onion, carrots and celery and cook for 8-10 minutes or until tender, stirring occasionally."
+        "hr": "Dodajte luk, mrkvu i celer te kuhajte 8-10 minuta ili dok ne omekšaju, povremeno miješajući."
       },
       {
         "en": "Add the garlic and cook for an additional 2 minutes, or until fragrant. Season conservatively with a pinch of salt and black pepper.To the pot, add the tomatoes, turnip and red lentils. Stir to combine. Stir in the vegetable stock and increase the heat on the stove to high. Bring the soup to a boil and then reduce to a simmer. Simmer for 20 minutes or until the turnips are tender and the lentils are cooked through.",
-        "hr": "Add the garlic and cook for an additional 2 minutes, or until fragrant. Season conservatively with a pinch of salt and black pepper.To the pot, add the tomatoes, turnip and red lentils. Stir to combine. Stir in the vegetable stock and increase the heat on the stove to high. Bring the soup to a boil and then reduce to a simmer. Simmer for 20 minutes or until the turnips are tender and the lentils are cooked through."
+        "hr": "Dodajte češnjak i kuhajte još 2 minute, ili dok ne zamiriše. Oprezno začinite prstohvatom soli i crnog papra. Dodajte u lonac rajčice, postrni korijen i crvenu leću. Promiješajte. Umiješajte povrtni temeljac i pojačajte vatru na jaku. Zakuhajte juhu, pa smanjite na lagano vrenje. Kuhajte 20 minuta ili dok postrni korijen ne omekša, a leća se ne skuha."
       },
       {
         "en": "Add the chicken breast and parsley. Cook for an additional 5 minutes. Adjust seasoning to taste.",
-        "hr": "Add the chicken breast and parsley. Cook for an additional 5 minutes. Adjust seasoning to taste."
+        "hr": "Dodajte pileća prsa i peršin. Kuhajte još 5 minuta. Po potrebi dodatno začinite."
       },
       {
         "en": "Serve the soup immediately garnished with fresh parsley and any additional toppings. Enjoy!",
-        "hr": "Serve the soup immediately garnished with fresh parsley and any additional toppings. Enjoy!"
+        "hr": "Poslužite juhu odmah, ukrašenu svježim peršinom i dodatnim prilozima po želji. Uživajte!"
       }
     ],
     "nutrition": {
@@ -118011,7 +118011,7 @@
       {
         "name": {
           "en": "pecorino romano cheese",
-          "hr": "sir"
+          "hr": "pecorino sir"
         },
         "amount": 25,
         "unit": "g",
@@ -118075,51 +118075,51 @@
     "steps": [
       {
         "en": "In a shallow dish, whisk together the barbecue sauce, orange juice and soy sauce.",
-        "hr": "In a shallow dish, whisk together the barbecue sauce, orange juice and soy sauce."
+        "hr": "U plitkoj posudi umutite BBQ umak, sok od naranče i sojin umak."
       },
       {
         "en": "Add the chicken breasts and toss to fully coat. Set aside to marinate while you prepare the rest of your ingredients.",
-        "hr": "Add the chicken breasts and toss to fully coat. Set aside to marinate while you prepare the rest of your ingredients."
+        "hr": "Dodajte pileća prsa i dobro ih uvaljajte da se premažu marinadom. Ostavite sa strane da se maceriraju dok pripremate ostale sastojke."
       },
       {
         "en": "Add the cauliflower florets to the bowl of your food processor. Pulse 5-6 times are until the cauliflower takes on the texture of couscous. Set aside.",
-        "hr": "Add the cauliflower florets to the bowl of your food processor. Pulse 5-6 times are until the cauliflower takes on the texture of couscous. Set aside."
+        "hr": "Stavite cvjetiće cvjetače u multipraktik. Pulsirajte 5-6 puta, ili dok cvjetača ne dobije teksturu couscousa. Odložite sa strane."
       },
       {
         "en": "Heat the butter in a large saut pan over medium heat.",
-        "hr": "Heat the butter in a large saut pan over medium heat."
+        "hr": "Zagrijte maslac u velikoj tavi na srednjoj vatri."
       },
       {
         "en": "Add the onion and cook until tender, about 5-6 minutes.",
-        "hr": "Add the onion and cook until tender, about 5-6 minutes."
+        "hr": "Dodajte luk i pirjajte dok ne omekša, oko 5-6 minuta."
       },
       {
         "en": "Add the cauliflower, garlic powder and salt and black pepper to taste. Stir to combine. Cook for an additional 5 minutes.",
-        "hr": "Add the cauliflower, garlic powder and salt and black pepper to taste. Stir to combine. Cook for an additional 5 minutes."
+        "hr": "Dodajte cvjetaču, češnjak u prahu te sol i crni papar po ukusu. Promiješajte. Kuhajte još 5 minuta."
       },
       {
         "en": "Remove from heat and stir in the cheese and cilantro. Cover and set aside until you are ready to serve.Preheat your grill or grill pan over medium to medium-high heat. Grease the grill and then add the chicken. Cook, brushing occasionally with additional marinade, until cooked through, about 10-12 minutes. Flip the chicken about halfway through cooking time.",
-        "hr": "Remove from heat and stir in the cheese and cilantro. Cover and set aside until you are ready to serve.Preheat your grill or grill pan over medium to medium-high heat. Grease the grill and then add the chicken. Cook, brushing occasionally with additional marinade, until cooked through, about 10-12 minutes. Flip the chicken about halfway through cooking time."
+        "hr": "Sklonite s vatre i umiješajte sir i korijandar. Poklopite i ostavite sa strane do posluživanja. Zagrijte roštilj ili tavu za roštiljanje na srednje jaku vatru. Namastite roštilj i stavite piletinu. Pecite, povremeno premazujući preostalom marinadom, dok se sasvim ne pripremi, oko 10-12 minuta. Okrenite piletinu otprilike na pola vremena pečenja."
       },
       {
         "en": "Remove from heat and set aside to rest while you prepare your Swiss chard.",
-        "hr": "Remove from heat and set aside to rest while you prepare your Swiss chard."
+        "hr": "Sklonite s vatre i ostavite da se odmori dok pripremate blitvu."
       },
       {
         "en": "Heat the olive oil in a saut pan over medium heat.",
-        "hr": "Heat the olive oil in a saut pan over medium heat."
+        "hr": "Zagrijte maslinovo ulje u tavi na srednjoj vatri."
       },
       {
         "en": "Add the garlic and cook for 1 minutes, until fragrant.",
-        "hr": "Add the garlic and cook for 1 minutes, until fragrant."
+        "hr": "Dodajte češnjak i kuhajte oko 1 minutu, dok ne zamiriše."
       },
       {
         "en": "Add the Swiss chard and cook, stirring frequently, until wilted and warm. Season with salt and black pepper.Assemble your bowls, by layering sliced chicken breast and Swiss chard over a bed of cauliflower couscous.",
-        "hr": "Add the Swiss chard and cook, stirring frequently, until wilted and warm. Season with salt and black pepper.Assemble your bowls, by layering sliced chicken breast and Swiss chard over a bed of cauliflower couscous."
+        "hr": "Dodajte blitvu i kuhajte, često miješajući, dok ne omlitavi i ne zagrije se. Začinite soli i crnim paprom. Sastavite zdjelice slažući narezana pileća prsa i blitvu na podlogu od couscousa od cvjetače."
       },
       {
         "en": "Sprinkle with almonds and enjoy immediately!",
-        "hr": "Sprinkle with almonds and enjoy immediately!"
+        "hr": "Pospite bademima i odmah poslužite!"
       }
     ],
     "nutrition": {
@@ -120304,31 +120304,31 @@
     "steps": [
       {
         "en": "In a bowl mix the water with the yeast and honey, whisk and allow to sit for 15 minutes or until the mixture is foamy.",
-        "hr": "In a bowl mix the water with the yeast and honey, whisk and allow to sit for 15 minutes or until the mixture is foamy."
+        "hr": "U zdjeli pomiješajte vodu s kvascem i medom, promiješajte i ostavite 15 minuta da odstoji dok smjesa ne postane pjenasta."
       },
       {
         "en": "Mix the flour with the salt and powdered milk and pour the yeast mixture into the bowl.Knead the dough till its elastic and not sticky and cover and leave to double in size. This could take 1-2 hours.On a lightly floured surface, roll out your dough but not to thin so your doughnuts are not flat and cut the dough into circles. If You have a doughnut cutter use that, if not use a small round shaped cover or bowl to make your circles and a smaller container for the middle hole. You can improvise and use the mouth of a plastic bottle to make the hole in the middle.Leave to rise for another 45 minutes.",
-        "hr": "Mix the flour with the salt and powdered milk and pour the yeast mixture into the bowl.Knead the dough till its elastic and not sticky and cover and leave to double in size. This could take 1-2 hours.On a lightly floured surface, roll out your dough but not to thin so your doughnuts are not flat and cut the dough into circles. If You have a doughnut cutter use that, if not use a small round shaped cover or bowl to make your circles and a smaller container for the middle hole. You can improvise and use the mouth of a plastic bottle to make the hole in the middle.Leave to rise for another 45 minutes."
+        "hr": "Pomiješajte brašno sa soli i mlijekom u prahu, zatim ulijte smjesu s kvascem. Mijesite tijesto dok ne postane elastično i više se ne lijepi, pokrijte i ostavite da udvostruči volumen - to može potrajati 1-2 sata. Na lagano pobrašnjenoj podlozi razvaljajte tijesto, ali ne pretanko da uštipci ne ispadnu spljošteni, pa izrežite kolutove. Ako imate poseban kalup za uštipke, upotrijebite ga; ako ne, poslužite se manjom okruglom čašom ili zdjelicom za vanjski rub i manjom posudicom za rupu u sredini - može poslužiti i grlić plastične boce. Ostavite da još 45 minuta narastu."
       },
       {
         "en": "Heat up your oil and fry the doughnuts till they are brown on both sides.Vanilla Glaze",
-        "hr": "Heat up your oil and fry the doughnuts till they are brown on both sides.Vanilla Glaze"
+        "hr": "Zagrijte ulje i pržite uštipke dok ne porumene s obje strane. Vanilija glazura:"
       },
       {
         "en": "Mix 1 cup of powdered sugar with 30 ml of milk and 1 teaspoon of vanilla.",
-        "hr": "Mix 1 cup of powdered sugar with 30 ml of milk and 1 teaspoon of vanilla."
+        "hr": "Pomiješajte šalicu šećera u prahu s 30 ml mlijeka i žličicom vanilije."
       },
       {
         "en": "Whisk till its properly mixed and drizzle the doughnuts with it.",
-        "hr": "Whisk till its properly mixed and drizzle the doughnuts with it."
+        "hr": "Miješajte dok se dobro ne sjedini i prelijte uštipke glazurom."
       },
       {
         "en": "Add sprinkles for garnishing",
-        "hr": "Add sprinkles for garnishing"
+        "hr": "Ukrasite mrvicama za posipanje."
       },
       {
         "en": "Chocolate GlazeI used a chocolate sauce and drizzled over the doughnuts with sprinkles to top it.",
-        "hr": "Chocolate GlazeI used a chocolate sauce and drizzled over the doughnuts with sprinkles to top it."
+        "hr": "Čokoladna glazura: ja sam upotrijebila gotov čokoladni umak i prelila njime uštipke te ih na kraju pospila mrvicama."
       }
     ],
     "nutrition": {
@@ -120996,15 +120996,15 @@
     "steps": [
       {
         "en": "Melt your butter and set aside.Separate your egg yolk from the egg white and mix with the melted butter.",
-        "hr": "Melt your butter and set aside.Separate your egg yolk from the egg white and mix with the melted butter."
+        "hr": "Otopite maslac i odložite sa strane. Odvojite žumanjak od bjelanjka i umiješajte ga u otopljeni maslac."
       },
       {
         "en": "Mix all the ingredients in one bowl and place in the microwave for 90 seconds. (1 min 30 seconds)I did mine in bits so I did one minute first then 15 seconds and another 15 seconds and I enjoyed it with some tea. Hope you like it.        If you would like to donate to Food Clique, please click here",
-        "hr": "Mix all the ingredients in one bowl and place in the microwave for 90 seconds. (1 min 30 seconds)I did mine in bits so I did one minute first then 15 seconds and another 15 seconds and I enjoyed it with some tea. Hope you like it.        If you would like to donate to Food Clique, please click here"
+        "hr": "Pomiješajte sve sastojke u jednoj zdjeli i stavite u mikrovalnu pećnicu na 90 sekundi. Ja sam to radila u intervalima - prvo jednu minutu, pa 15 sekundi, pa još 15 sekundi - i uživala uz čaj. Nadam se da će vam prijati!"
       },
       {
         "en": "See Previous Post to learn about Food Clique",
-        "hr": "See Previous Post to learn about Food Clique"
+        "hr": "Poslužite odmah, dok je keks još topao."
       }
     ],
     "nutrition": {
@@ -122664,27 +122664,27 @@
     "steps": [
       {
         "en": "Rinse the kidney beans and brown rice separately. Cover the kidney beans with water and soak for 8 hours or overnight. In a separate bowl, cover the brown rice with water and soak for 8 hours or overnight.",
-        "hr": "Rinse the kidney beans and brown rice separately. Cover the kidney beans with water and soak for 8 hours or overnight. In a separate bowl, cover the brown rice with water and soak for 8 hours or overnight."
+        "hr": "Operite crveni grah i smeđu rižu odvojeno. Grah prelijte vodom i namačite 8 sati ili preko noći. U drugoj zdjeli prelijte rižu vodom i namačite također 8 sati ili preko noći."
       },
       {
         "en": "Drain and rinse the kidney beans, then transfer to a medium saucepan and cover with fresh water. Bring to a boil, reduce heat to medium-low, cover, and simmer for 1 hour or until just tender but not falling apart.",
-        "hr": "Drain and rinse the kidney beans, then transfer to a medium saucepan and cover with fresh water. Bring to a boil, reduce heat to medium-low, cover, and simmer for 1 hour or until just tender but not falling apart."
+        "hr": "Ocijedite i isperite grah, zatim ga prebacite u srednji lonac i prelijte svježom vodom. Zakuhajte, smanjite vatru na srednje nisku, poklopite i kuhajte 1 sat ili dok grah ne omekša, ali se ne raspadne."
       },
       {
         "en": "Drain and set aside.",
-        "hr": "Drain and set aside."
+        "hr": "Ocijedite i odložite sa strane."
       },
       {
         "en": "Heat the oil in a large saucepan over medium heat. When hot, add the onion and saut for 5 minutes. Now add the garlic, carrots, celery and green beans, and stir for another 5 minutes. Next add the tomatoes, red pepper, eggplant, sage, thyme, marjoram and celery seed, and continue to stir for another few minutes.",
-        "hr": "Heat the oil in a large saucepan over medium heat. When hot, add the onion and saut for 5 minutes. Now add the garlic, carrots, celery and green beans, and stir for another 5 minutes. Next add the tomatoes, red pepper, eggplant, sage, thyme, marjoram and celery seed, and continue to stir for another few minutes."
+        "hr": "Zagrijte ulje u velikom loncu na srednjoj vatri. Kad se zagrije, dodajte luk i pirjajte 5 minuta. Zatim dodajte češnjak, mrkvu, celer i mahune, pa miješajte još 5 minuta. Dodajte rajčice, crvenu papriku, patlidžan, kadulju, majčinu dušicu, mažuran i sjemenke celera te nastavite miješati još nekoliko minuta."
       },
       {
         "en": "Pour in the vegetable stock, liquid smoke, rice and the cooked kidney beans. Bring to a boil, reduce heat to medium low, cover, and cook, stirring occasionally, for 45 minutes or until the rice is tender.",
-        "hr": "Pour in the vegetable stock, liquid smoke, rice and the cooked kidney beans. Bring to a boil, reduce heat to medium low, cover, and cook, stirring occasionally, for 45 minutes or until the rice is tender."
+        "hr": "Ulijte povrtni temeljac, tekući dim, rižu i skuhani grah. Zakuhajte, smanjite vatru na srednje nisku, poklopite i kuhajte, povremeno miješajući, 45 minuta ili dok riža ne omekša."
       },
       {
         "en": "Add water as necessary if the stew becomes too dry.Season with sriracha, salt and pepper, and taste for seasoning  add more liquid smoke, sriracha, salt, pepper or herbs as desired.",
-        "hr": "Add water as necessary if the stew becomes too dry.Season with sriracha, salt and pepper, and taste for seasoning  add more liquid smoke, sriracha, salt, pepper or herbs as desired."
+        "hr": "Po potrebi dolijte vode ako varivo postane presuho. Začinite sriracha umakom, soli i paprom te probajte i po želji dodajte još tekućeg dima, sriracha umaka, soli, papra ili začinskog bilja."
       }
     ],
     "nutrition": {
@@ -123766,7 +123766,7 @@
       {
         "name": {
           "en": "butter flavor shortening",
-          "hr": "maslac"
+          "hr": "biljna mast"
         },
         "amount": 1,
         "unit": "tsp",
