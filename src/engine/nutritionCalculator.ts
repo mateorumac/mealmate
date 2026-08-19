@@ -8,6 +8,7 @@ interface TargetableProfile {
   weightKg: number;
   goal: Goal;
   dailyCalorieTarget: number;
+  activityLevel: ActivityLevel;
 }
 
 /** TDEE = BMR × activity multiplier — from sedentary (little/no exercise) to active (6-7x/week). */
@@ -74,9 +75,21 @@ const PROTEIN_G_PER_KG: Record<Goal, number> = {
   unsure: 0.8,
 };
 
-/** Daily protein target (grams) for a profile, scaled by bodyweight and goal. */
-export function calculateProteinTarget(profile: { weightKg: number; goal: Goal }): number {
-  return Math.round(profile.weightKg * PROTEIN_G_PER_KG[profile.goal]);
+/** Modest scale-up on top of the goal-based g/kg figure for more active profiles — training
+ * volume raises protein turnover on top of whatever the goal already calls for, so a sedentary
+ * and an active person at the same weight/goal shouldn't land on the same target. Kept gentle
+ * (5-15%) since the goal multiplier above is already doing most of the work; this isn't a second
+ * TDEE-style multiplier the way `ACTIVITY_MULTIPLIERS` is for calories. */
+const ACTIVITY_PROTEIN_MULTIPLIERS: Record<ActivityLevel, number> = {
+  sedentary: 1.0,
+  light: 1.05,
+  moderate: 1.1,
+  active: 1.15,
+};
+
+/** Daily protein target (grams) for a profile, scaled by bodyweight, goal, and activity level. */
+export function calculateProteinTarget(profile: { weightKg: number; goal: Goal; activityLevel: ActivityLevel }): number {
+  return Math.round(profile.weightKg * PROTEIN_G_PER_KG[profile.goal] * ACTIVITY_PROTEIN_MULTIPLIERS[profile.activityLevel]);
 }
 
 /** Average daily calorie target across the profiles sharing a plan (0 if there are none). */

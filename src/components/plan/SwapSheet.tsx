@@ -1,4 +1,4 @@
-import { Clock, Flame } from 'lucide-react';
+import { BicepsFlexed, Clock, Flame } from 'lucide-react';
 import { useMemo } from 'react';
 import { BottomSheet } from '../ui/BottomSheet';
 import {
@@ -9,6 +9,7 @@ import {
 } from '../../engine/nutritionCalculator';
 import { filterRecipes } from '../../engine/recipeFilter';
 import { scoreRecipe } from '../../engine/recipeScorer';
+import { preferSnackSized } from '../../engine/slotSizing';
 import { useLocalized } from '../../hooks/useLocalized';
 import { useMergedRecipes } from '../../hooks/useMergedRecipes';
 import { useTranslation } from '../../hooks/useTranslation';
@@ -58,8 +59,11 @@ export function SwapSheet({ isOpen, onClose, plan, meal, dayDate }: SwapSheetPro
         : undefined;
     const reintroducedFoods = [...new Set(profiles.flatMap((p) => p.reintroducedFoods ?? []))];
 
-    const pool = filterRecipes(allRecipes, profiles, recentRecipeIds, hashimotoMode, reintroducedFoods).filter(
-      (recipe) => recipe.mealType.includes(meal.mealType) && recipe.id !== meal.recipeId,
+    const pool = preferSnackSized(
+      filterRecipes(allRecipes, profiles, recentRecipeIds, hashimotoMode, reintroducedFoods).filter(
+        (recipe) => recipe.mealType.includes(meal.mealType) && recipe.id !== meal.recipeId,
+      ),
+      meal.mealType,
     );
 
     const dayIndex = plan.days.findIndex((day) => day.date === dayDate);
@@ -135,15 +139,23 @@ export function SwapSheet({ isOpen, onClose, plan, meal, dayDate }: SwapSheetPro
               </div>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-semibold text-text-primary">{loc(recipe.name)}</p>
-                <p className="flex items-center gap-1 text-xs text-text-secondary">
-                  <Clock size={12} className="shrink-0 text-sky-500" />
+                {/* Same value/label split, icon sizing, and "kcal" abbreviation as MealCard's meta
+                    row, so a swap option reads identically to the card it would replace. */}
+                <p className="mt-1 flex items-center gap-1.5 whitespace-nowrap text-[13px] text-text-secondary">
+                  <Clock size={14} strokeWidth={2.25} className="shrink-0 text-sky-500" />
                   <span>
-                    {recipe.prepTime + recipe.cookTime} {t.plan.minutes}
+                    <span className="font-semibold text-text-primary">{recipe.prepTime + recipe.cookTime}</span>{' '}
+                    {t.plan.minutes}
                   </span>
                   <span className="text-text-tertiary">·</span>
-                  <Flame size={12} className="shrink-0 text-orange-600" />
+                  <Flame size={14} strokeWidth={2.25} className="shrink-0 text-orange-600" />
                   <span>
-                    {Math.round(recipe.nutrition.calories)} {t.plan.calories}
+                    <span className="font-semibold text-text-primary">{Math.round(recipe.nutrition.calories)}</span> kcal
+                  </span>
+                  <span className="text-text-tertiary">·</span>
+                  <BicepsFlexed size={14} strokeWidth={2.25} className="shrink-0 text-rose-500" />
+                  <span>
+                    <span className="font-semibold text-text-primary">{Math.round(recipe.nutrition.protein)}</span> g
                   </span>
                 </p>
               </div>

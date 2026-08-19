@@ -13,6 +13,20 @@ const MACRO_ALIGNMENT_TOLERANCE = 0.25;
  * under-rewarded — this is what actually keeps a handful of big picks from pushing a whole
  * day well over target even when every individual pick looked "close enough". */
 const CALORIE_OVERSHOOT_RATIO = 1.5;
+/** A recipe landing well short of its slot's protein target is discouraged, not just
+ * under-rewarded — without this, a well-calorie-matched but protein-poor pick (a broth-y soup,
+ * a fruit smoothie) can still out-score a better-protein alternative on calorie alignment alone,
+ * since the reward for hitting the protein target tops out at +2 versus +4 for calories. Mirrors
+ * `CALORIE_OVERSHOOT_RATIO`'s "hard discourage past a point" treatment in the opposite direction. */
+const PROTEIN_SHORTFALL_RATIO = 0.4;
+/** Above this multiple of the slot's protein target, a pick still counts as "meeting the target"
+ * but stops earning the full reward for it — and past `PROTEIN_OVERSHOOT_RATIO` actively loses a
+ * little. Without an upper band, "protein >= target" was a flat pass/fail: a recipe barely at
+ * target and one at 3x it scored identically on this term, so nothing steered the day toward a
+ * consistent protein total — whichever big-protein pick happened to win on cuisine/calorie
+ * grounds could push that day's total far above a day that only ever cleared the bar narrowly. */
+const PROTEIN_IDEAL_UPPER_RATIO = 1.4;
+const PROTEIN_OVERSHOOT_RATIO = 2;
 
 function totalTime(recipe: Recipe): number {
   return recipe.prepTime + recipe.cookTime;
@@ -82,8 +96,12 @@ export function scoreRecipe(
   // rewarding closeness — under-shooting protein is worse than a little extra, so this isn't
   // symmetric the way the calorie-alignment check above is.
   if (proteinTarget > 0) {
-    if (recipe.nutrition.protein >= proteinTarget) score += 2;
-    else if (recipe.nutrition.protein >= proteinTarget * 0.75) score += 1;
+    const proteinRatio = recipe.nutrition.protein / proteinTarget;
+    if (proteinRatio >= 1 && proteinRatio <= PROTEIN_IDEAL_UPPER_RATIO) score += 2;
+    else if (proteinRatio > PROTEIN_IDEAL_UPPER_RATIO && proteinRatio <= PROTEIN_OVERSHOOT_RATIO) score += 1;
+    else if (proteinRatio >= 0.75) score += 1;
+    if (proteinRatio < PROTEIN_SHORTFALL_RATIO) score -= 1.5;
+    else if (proteinRatio > PROTEIN_OVERSHOOT_RATIO) score -= 0.5;
   }
 
   // Macro balance: once protein is accounted for, the remaining calories should land roughly on

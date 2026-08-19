@@ -4,6 +4,7 @@ import { getWeekDates } from '../utils/dates';
 import { toEngineRecipes } from './customRecipeAdapter';
 import { filterRecipes } from './recipeFilter';
 import { scoreRecipe } from './recipeScorer';
+import { preferSnackSized, SNACK_MAX_CALORIES } from './slotSizing';
 import { shouldRelaxHistory } from './varietyEngine';
 import {
   averageDailyCalorieCeiling,
@@ -102,12 +103,13 @@ function isHealthyBreakfast(recipe: Recipe): boolean {
 /**
  * Finds the candidate pool for one slot, falling back through progressively looser tiers rather
  * than ever leaving a slot unfilled. Within a tier, a breakfast slot prefers "healthy" candidates
- * (see `isHealthyBreakfast`) but falls back to an unhealthy one from the *same* tier before
- * giving up on the tier entirely — a less-than-ideal breakfast beats no breakfast at all. Only
- * once a tier has zero candidates matching the meal type does the next (more permissive) tier
- * get tried. `tiers[0]` is the profile's actual settings; later tiers relax Hashimoto/AIP
- * strictness one notch at a time (see `fallbackHashimotoModes`) — allergens and diet are never
- * relaxed, since every tier is still built from a `filterRecipes` pass that enforces them.
+ * (see `isHealthyBreakfast`) and a snack slot prefers realistically snack-sized candidates (see
+ * `SNACK_MAX_CALORIES`), but each falls back to the unfiltered set from the *same* tier before
+ * giving up on the tier entirely — an oversized snack beats no snack at all. Only once a tier has
+ * zero candidates matching the meal type does the next (more permissive) tier get tried. `tiers[0]`
+ * is the profile's actual settings; later tiers relax Hashimoto/AIP strictness one notch at a time
+ * (see `fallbackHashimotoModes`) — allergens and diet are never relaxed, since every tier is still
+ * built from a `filterRecipes` pass that enforces them.
  */
 function candidatesForSlot(
   tiers: Recipe[][],
@@ -121,6 +123,10 @@ function candidatesForSlot(
     if (mealType === 'breakfast' && !allowCalorieDenseBreakfasts) {
       const healthy = base.filter((r) => isHealthyBreakfast(r));
       if (healthy.length > 0) return healthy;
+    }
+    if (mealType === 'snack') {
+      const snackSized = base.filter((r) => r.nutrition.calories <= SNACK_MAX_CALORIES);
+      if (snackSized.length > 0) return snackSized;
     }
     return base;
   }
@@ -234,11 +240,14 @@ function enforceCuisineVariety(
       const count = cuisineCounts.get(recipe.cuisine) ?? 0;
       if (count <= MAX_CUISINE_REPEATS_PER_WEEK) continue;
 
-      const eligible = candidatePool.filter(
-        (candidate) =>
-          candidate.mealType.includes(meal.mealType) &&
-          !usedIds.has(candidate.id) &&
-          (cuisineCounts.get(candidate.cuisine) ?? 0) < MAX_CUISINE_REPEATS_PER_WEEK,
+      const eligible = preferSnackSized(
+        candidatePool.filter(
+          (candidate) =>
+            candidate.mealType.includes(meal.mealType) &&
+            !usedIds.has(candidate.id) &&
+            (cuisineCounts.get(candidate.cuisine) ?? 0) < MAX_CUISINE_REPEATS_PER_WEEK,
+        ),
+        meal.mealType,
       );
       if (eligible.length === 0) continue;
 
@@ -348,8 +357,9 @@ function repairDayCalorieDrift(
     const calorieTarget = remainingTargetPerSlot(dailyCalorieTarget, otherMealsTotals.calories, 1);
     const proteinTarget = remainingTargetPerSlot(dailyProteinTarget, otherMealsTotals.protein, 1);
 
-    const candidates = candidatePool.filter(
-      (r) => r.mealType.includes(worst!.mealType) && !usedThisDay.has(r.id),
+    const candidates = preferSnackSized(
+      candidatePool.filter((r) => r.mealType.includes(worst!.mealType) && !usedThisDay.has(r.id)),
+      worst.mealType,
     );
     if (candidates.length === 0) return;
 
@@ -370,6 +380,219 @@ function repairDayCalorieDrift(
     lastUsedDay.set(best.id, dayOfWeek);
     recipesById.set(best.id, best);
     worst.recipeId = best.id;
+  });
+}
+
+/** A day whose total protein falls below this fraction of the target gets repair attempts (see
+ * `repairDayProteinShortfall`). Looser than 1.0 since the generation-time scoring already biases
+ * toward hitting the target — this only catches days that ended up meaningfully short. */
+const PROTEIN_REPAIR_THRESHOLD = 0.85;
+/** Bounded so a pathological day can't loop indefinitely — matches the largest possible meal
+ * count (5), since there's never a reason to attempt more swaps than there are meals. */
+const MAX_PROTEIN_REPAIR_SWAPS_PER_DAY = 5;
+
+/**
+ * Protein's counterpart to `repairDayCalorieDrift`: for any day whose total protein is still
+ * below PROTEIN_REPAIR_THRESHOLD of the target after generation, repeatedly swaps out its worst
+ * protein-density unlocked meal (least protein per calorie — the meal contributing most bulk for
+ * least protein) for a higher-protein alternative, until the day clears the threshold or nothing
+ * more can be done. Without this, a day can end up protein-light even though every individual
+ * pick looked reasonable in isolation — the scorer's protein reward is real but modest next to
+ * calorie alignment (see `scoreRecipe`), so a few well-calorie-matched but protein-poor picks
+ * (a broth soup, a fruit smoothie) can slip through generation unnoticed. Runs before
+ * `enforceCalorieCeiling` so its hard calorie guarantee always has the final say — a protein swap
+ * that pushes a day over the ceiling gets corrected there.
+ */
+function repairDayProteinShortfall(
+  days: DayPlan[],
+  candidatePool: Recipe[],
+  recipesById: Map<string, Recipe>,
+  profiles: Profile[],
+  lastUsedDay: Map<string, number>,
+): void {
+  const dailyProteinTarget = averageDailyProteinTarget(profiles);
+  if (dailyProteinTarget <= 0) return;
+  const dailyCalorieTarget = averageDailyCalorieTarget(profiles);
+  const dailyCalorieCeiling = averageDailyCalorieCeiling(profiles);
+
+  days.forEach((day, dayOfWeek) => {
+    for (let attempt = 0; attempt < MAX_PROTEIN_REPAIR_SWAPS_PER_DAY; attempt++) {
+      if (day.meals.length === 0) return;
+      const totals = calculateDailyTotals(day.meals, [...recipesById.values()]);
+      if (totals.protein >= dailyProteinTarget * PROTEIN_REPAIR_THRESHOLD) return;
+
+      const unlockedMeals = day.meals.filter((m) => !m.locked);
+      if (unlockedMeals.length === 0) return;
+
+      // Worst protein density (grams of protein per calorie) — swapping this one out is the
+      // biggest single lever for closing the gap without spending extra calorie budget.
+      let worst: PlannedMeal | null = null;
+      let worstDensity = Infinity;
+      for (const meal of unlockedMeals) {
+        const recipe = recipesById.get(meal.recipeId);
+        if (!recipe) continue;
+        const density = recipe.nutrition.calories > 0 ? recipe.nutrition.protein / recipe.nutrition.calories : 0;
+        if (density < worstDensity) {
+          worstDensity = density;
+          worst = meal;
+        }
+      }
+      if (!worst) return;
+      const oldRecipe = recipesById.get(worst.recipeId);
+      if (!oldRecipe) return;
+
+      const usedThisDay = new Set(day.meals.map((m) => m.recipeId));
+      const otherMealsTotals = day.meals
+        .filter((m) => m.id !== worst!.id)
+        .reduce(
+          (acc, m) => {
+            const r = recipesById.get(m.recipeId);
+            if (!r) return acc;
+            return { calories: acc.calories + r.nutrition.calories, protein: acc.protein + r.nutrition.protein };
+          },
+          { calories: 0, protein: 0 },
+        );
+      const calorieTarget = remainingTargetPerSlot(dailyCalorieTarget, otherMealsTotals.calories, 1);
+      const proteinTarget = remainingTargetPerSlot(dailyProteinTarget, otherMealsTotals.protein, 1);
+      // Same hard ceiling generation respects: a protein swap shouldn't push the day over budget
+      // when a fitting higher-protein option exists.
+      const calorieBudget = dailyCalorieCeiling - otherMealsTotals.calories;
+
+      const candidates = preferSnackSized(
+        candidatePool.filter(
+          (r) =>
+            r.mealType.includes(worst!.mealType) &&
+            !usedThisDay.has(r.id) &&
+            r.nutrition.protein > oldRecipe.nutrition.protein &&
+            r.nutrition.calories <= calorieBudget,
+        ),
+        worst.mealType,
+      );
+      if (candidates.length === 0) return; // no higher-protein-and-fitting option exists
+
+      let best: Recipe | null = null;
+      let bestScore = -Infinity;
+      for (const candidate of candidates) {
+        const score = scoreRecipe(candidate, profiles, new Set(), worst.mealType, dayOfWeek, calorieTarget, proteinTarget);
+        if (score > bestScore) {
+          bestScore = score;
+          best = candidate;
+        }
+      }
+      if (!best) return;
+
+      lastUsedDay.set(best.id, dayOfWeek);
+      recipesById.set(best.id, best);
+      worst.recipeId = best.id;
+      // Loop again: this swap alone may not clear the threshold.
+    }
+  });
+}
+
+/** A day whose total protein climbs above this multiple of the target gets repair attempts (see
+ * `repairDayProteinExcess`) — matches the scorer's `PROTEIN_IDEAL_UPPER_RATIO`, so this repair
+ * pass is fixing exactly the cases the scorer no longer rewards reaching for. */
+const PROTEIN_EXCESS_THRESHOLD = 1.4;
+/** Bounded so a pathological day can't loop indefinitely — matches the largest possible meal
+ * count (5), since there's never a reason to attempt more swaps than there are meals. */
+const MAX_PROTEIN_EXCESS_REPAIR_SWAPS_PER_DAY = 5;
+
+/**
+ * The other half of protein balance: for any day whose total protein is still above
+ * PROTEIN_EXCESS_THRESHOLD of the target after generation, repeatedly swaps out its single
+ * highest-protein unlocked meal for a lower-protein alternative, until the day is back under the
+ * threshold or nothing more can be done. Without this, a day can swing far past target even
+ * though every individual pick looked reasonable — a handful of naturally high-protein recipes
+ * (grilled meats, legume-heavy mains) can each look like the best-scoring option for their own
+ * slot without anything accounting for how they add up across the day. Pairs with
+ * `repairDayProteinShortfall` so protein settles into a consistent day-to-day range instead of
+ * swinging between "barely enough" and "well over" depending on which recipes generation happened
+ * to reach for.
+ */
+function repairDayProteinExcess(
+  days: DayPlan[],
+  candidatePool: Recipe[],
+  recipesById: Map<string, Recipe>,
+  profiles: Profile[],
+  lastUsedDay: Map<string, number>,
+): void {
+  const dailyProteinTarget = averageDailyProteinTarget(profiles);
+  if (dailyProteinTarget <= 0) return;
+  const dailyCalorieTarget = averageDailyCalorieTarget(profiles);
+  const dailyCalorieCeiling = averageDailyCalorieCeiling(profiles);
+
+  days.forEach((day, dayOfWeek) => {
+    for (let attempt = 0; attempt < MAX_PROTEIN_EXCESS_REPAIR_SWAPS_PER_DAY; attempt++) {
+      if (day.meals.length === 0) return;
+      const totals = calculateDailyTotals(day.meals, [...recipesById.values()]);
+      if (totals.protein <= dailyProteinTarget * PROTEIN_EXCESS_THRESHOLD) return;
+
+      const unlockedMeals = day.meals.filter((m) => !m.locked);
+      if (unlockedMeals.length === 0) return;
+
+      // The single biggest contributor is the biggest lever for bringing the day's total down.
+      let worst: PlannedMeal | null = null;
+      let worstProtein = -Infinity;
+      for (const meal of unlockedMeals) {
+        const protein = recipesById.get(meal.recipeId)?.nutrition.protein ?? -Infinity;
+        if (protein > worstProtein) {
+          worstProtein = protein;
+          worst = meal;
+        }
+      }
+      if (!worst || worstProtein === -Infinity) return;
+      const oldRecipe = recipesById.get(worst.recipeId);
+      if (!oldRecipe) return;
+
+      const usedThisDay = new Set(day.meals.map((m) => m.recipeId));
+      const otherMealsTotals = day.meals
+        .filter((m) => m.id !== worst!.id)
+        .reduce(
+          (acc, m) => {
+            const r = recipesById.get(m.recipeId);
+            if (!r) return acc;
+            return { calories: acc.calories + r.nutrition.calories, protein: acc.protein + r.nutrition.protein };
+          },
+          { calories: 0, protein: 0 },
+        );
+      const calorieTarget = remainingTargetPerSlot(dailyCalorieTarget, otherMealsTotals.calories, 1);
+      const proteinTarget = remainingTargetPerSlot(dailyProteinTarget, otherMealsTotals.protein, 1);
+      const calorieBudget = dailyCalorieCeiling - otherMealsTotals.calories;
+
+      // Must be both lower-protein than what it's replacing (or the swap accomplishes nothing)
+      // and not itself undershoot the slot's own target too badly, so bringing the day down
+      // doesn't just trade an excess-protein day for a shortfall one.
+      const candidates = preferSnackSized(
+        candidatePool.filter(
+          (r) =>
+            r.mealType.includes(worst!.mealType) &&
+            !usedThisDay.has(r.id) &&
+            r.nutrition.protein < oldRecipe.nutrition.protein &&
+            // Don't trade an excess-protein day for a shortfall one — stay within reach of this
+            // slot's own target rather than picking the lowest-protein option available.
+            r.nutrition.protein >= proteinTarget * 0.6 &&
+            r.nutrition.calories <= calorieBudget,
+        ),
+        worst.mealType,
+      );
+      if (candidates.length === 0) return; // no lower-protein-and-fitting option exists
+
+      let best: Recipe | null = null;
+      let bestScore = -Infinity;
+      for (const candidate of candidates) {
+        const score = scoreRecipe(candidate, profiles, new Set(), worst.mealType, dayOfWeek, calorieTarget, proteinTarget);
+        if (score > bestScore) {
+          bestScore = score;
+          best = candidate;
+        }
+      }
+      if (!best) return;
+
+      lastUsedDay.set(best.id, dayOfWeek);
+      recipesById.set(best.id, best);
+      worst.recipeId = best.id;
+      // Loop again: this swap alone may not clear the threshold.
+    }
   });
 }
 
@@ -615,6 +838,8 @@ export function generateWeeklyPlan(
 
   enforceCuisineVariety(days, candidatePool, recipesById, profiles);
   repairDayCalorieDrift(days, candidatePool, recipesById, profiles, lastUsedDay);
+  repairDayProteinShortfall(days, candidatePool, recipesById, profiles, lastUsedDay);
+  repairDayProteinExcess(days, candidatePool, recipesById, profiles, lastUsedDay);
   enforceCalorieCeiling(days, candidatePool, recipesById, profiles, lastUsedDay);
 
   const allRecipesForNutrition = [...recipesById.values()];
