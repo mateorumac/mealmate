@@ -24,6 +24,20 @@ function RequireAccount({ children }: { children: ReactNode }) {
   return <>{children}</>;
 }
 
+/** Guards `/`: a device that's already logged in (login persists across sessions) skips the
+ * welcome screen and lands straight back where `RequireAccount` would otherwise send it. */
+function RedirectIfLoggedIn({ children }: { children: ReactNode }) {
+  const activeEmail = useAccountStore((state) => state.activeEmail);
+  const account = useAccountStore((state) => state.getActiveAccount());
+
+  if (activeEmail) {
+    const hasOnboardedProfile = account?.profiles.some((profile) => profile.name.trim() !== '');
+    return <Navigate to={hasOnboardedProfile ? '/app/plan' : '/onboarding'} replace />;
+  }
+
+  return <>{children}</>;
+}
+
 function App() {
   const location = useLocation();
   // When a link opens the recipe modal, it stashes the page it was opened from as
@@ -36,7 +50,14 @@ function App() {
   return (
     <>
       <Routes location={backgroundLocation ?? location}>
-        <Route path="/" element={<WelcomePage />} />
+        <Route
+          path="/"
+          element={
+            <RedirectIfLoggedIn>
+              <WelcomePage />
+            </RedirectIfLoggedIn>
+          }
+        />
         <Route path="/onboarding" element={<OnboardingPage />} />
         <Route path="/swipe-intro" element={<SwipeOnboardingPage />} />
         {!backgroundLocation && <Route path="/recipe/:id" element={<RecipeDetailPage />} />}

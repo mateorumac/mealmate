@@ -5,6 +5,7 @@ import {
   Clock,
   Download,
   Globe2,
+  LogOut,
   Pencil,
   Plus,
   RotateCcw,
@@ -137,6 +138,7 @@ export function ProfilePage() {
   const updateProfile = useAccountStore((state) => state.updateProfile);
   const deleteProfile = useAccountStore((state) => state.deleteProfile);
   const updateSettings = useAccountStore((state) => state.updateSettings);
+  const logout = useAccountStore((state) => state.logout);
   const historyEntries = useHistoryStore((state) => state.entries);
 
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -144,6 +146,7 @@ export function ProfilePage() {
   const [deleteTarget, setDeleteTarget] = useState<Profile | null>(null);
   const [redoConfirmOpen, setRedoConfirmOpen] = useState(false);
   const [clearConfirmOpen, setClearConfirmOpen] = useState(false);
+  const [logoutConfirmOpen, setLogoutConfirmOpen] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
 
   if (!account) return null;
@@ -207,6 +210,12 @@ export function ProfilePage() {
 
   const handleClearData = () => {
     localStorage.clear();
+    navigate('/');
+  };
+
+  const handleLogout = () => {
+    logout();
+    setLogoutConfirmOpen(false);
     navigate('/');
   };
 
@@ -438,6 +447,20 @@ export function ProfilePage() {
           </Button>
         </section>
 
+        {/* Account */}
+        <section className="flex flex-col gap-3">
+          <SectionLabel>{t.profile.accountSection}</SectionLabel>
+          <Button
+            variant="secondary"
+            fullWidth
+            className="bg-surface! shadow-sm"
+            onClick={() => setLogoutConfirmOpen(true)}
+          >
+            <LogOut size={16} />
+            {t.profile.logout}
+          </Button>
+        </section>
+
         {/* Danger zone */}
         <section className="flex flex-col gap-3">
           <SectionLabel>{t.profile.dangerZone}</SectionLabel>
@@ -513,6 +536,27 @@ export function ProfilePage() {
         }
       >
         {t.profile.redoSwipeConfirm}
+      </Modal>
+
+      <Modal
+        isOpen={logoutConfirmOpen}
+        onClose={() => setLogoutConfirmOpen(false)}
+        title={t.profile.logout}
+        icon={<LogOut size={22} strokeWidth={2.25} />}
+        actions={
+          <>
+            <Button
+              variant="secondary"
+              className="bg-surface! shadow-sm"
+              onClick={() => setLogoutConfirmOpen(false)}
+            >
+              {t.common.cancel}
+            </Button>
+            <Button onClick={handleLogout}>{t.common.confirm}</Button>
+          </>
+        }
+      >
+        {t.profile.logoutConfirm}
       </Modal>
 
       <Modal

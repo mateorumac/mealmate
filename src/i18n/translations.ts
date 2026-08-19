@@ -264,6 +264,9 @@ export interface Translations {
     profilesSection: string;
     preferencesSection: string;
     activitySection: string;
+    accountSection: string;
+    logout: string;
+    logoutConfirm: string;
     dangerZone: string;
   };
   common: {
@@ -581,6 +584,9 @@ export const translations: Record<'hr' | 'en', Translations> = {
       exportData: 'Izvezi podatke',
       clearData: 'Obriši podatke',
       clearConfirm: 'Jesi li siguran/na da želiš obrisati sve podatke?',
+      accountSection: 'Račun',
+      logout: 'Odjava',
+      logoutConfirm: 'Jesi li siguran/na da se želiš odjaviti?',
       numberOfPeople: 'Broj osoba',
       mealsPerDay: 'Broj obroka',
       startDay: 'Početak tjedna',
@@ -905,6 +911,9 @@ export const translations: Record<'hr' | 'en', Translations> = {
       exportData: 'Export Data',
       clearData: 'Clear Data',
       clearConfirm: 'Are you sure you want to clear all data?',
+      accountSection: 'Account',
+      logout: 'Log Out',
+      logoutConfirm: 'Are you sure you want to log out?',
       numberOfPeople: 'Number of People',
       mealsPerDay: 'Meals per Day',
       startDay: 'Week Start Day',
