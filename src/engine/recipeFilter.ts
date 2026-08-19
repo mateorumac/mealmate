@@ -45,9 +45,55 @@ function recipeHasNightshade(recipe: Recipe): boolean {
 }
 
 /**
- * Filters the recipe pool against every active profile's constraints (allergies,
- * dislikes, dietary preference, Hashimoto mode, other health conditions) and the
- * recently-used recipe history.
+ * The subset of filterRecipes' checks that the spec calls "hard constraints" — allergens, diet,
+ * Hashimoto/AIP mode, and other health conditions. Deliberately excludes disliked
+ * recipes/ingredients and history, which are preference/variety concerns, not safety ones. Used
+ * both by filterRecipes (candidate generation) and by planGenerator's locked-meal validation and
+ * PlanPage's stale-plan conflict badges (both need exactly the safety subset, nothing else).
+ */
+export function passesHardConstraints(
+  recipe: Recipe,
+  profiles: Profile[],
+  hashimotoMode?: 'strict' | 'moderate',
+  reintroducedFoods: string[] = [],
+): boolean {
+  const allergenUnion = new Set(profiles.flatMap((p) => [...p.allergies, ...p.intolerances]));
+  const requiredDiet = mostRestrictiveDiet(profiles);
+  const activeHealthConditions = new Set(
+    profiles.flatMap((p) => p.healthConditions).filter((c) => c !== 'hashimoto'),
+  );
+  const reintroduced = new Set(reintroducedFoods.map((f) => f.toLowerCase()));
+
+  if (recipe.allergens.some((allergen) => allergenUnion.has(allergen))) return false;
+
+  if (requiredDiet && requiredDiet !== 'omnivore') {
+    const satisfyingTags = DIET_SATISFIES[requiredDiet] ?? [];
+    if (!satisfyingTags.some((tag) => recipe.dietaryTags.includes(tag))) return false;
+  }
+
+  if (hashimotoMode === 'strict') {
+    if (!recipe.aipCompatible) return false;
+  } else if (hashimotoMode === 'moderate') {
+    if (recipe.allergens.includes('gluten')) return false;
+    if (recipeHasNightshade(recipe)) {
+      const allReintroduced = recipe.nightshadeIngredients.length
+        ? recipe.nightshadeIngredients.every((ing) => reintroduced.has(ing.toLowerCase()))
+        : false;
+      if (!allReintroduced) return false;
+    }
+  }
+
+  for (const condition of activeHealthConditions) {
+    if (!healthFilters[condition](recipe)) return false;
+  }
+
+  return true;
+}
+
+/**
+ * Filters the recipe pool against every active profile's constraints (hard constraints — see
+ * passesHardConstraints — plus dislikes) and the recently-used recipe history. Callers pass
+ * `household.all` so no caller can accidentally filter against a partial household.
  */
 export function filterRecipes(
   allRecipes: Recipe[],
@@ -56,45 +102,14 @@ export function filterRecipes(
   hashimotoMode?: 'strict' | 'moderate',
   reintroducedFoods: string[] = [],
 ): Recipe[] {
-  const allergenUnion = new Set(profiles.flatMap((p) => [...p.allergies, ...p.intolerances]));
   const dislikedRecipeIds = new Set(profiles.flatMap((p) => p.dislikedRecipeIds));
   const dislikedIngredientKeys = new Set(profiles.flatMap((p) => p.dislikedIngredients));
-  const requiredDiet = mostRestrictiveDiet(profiles);
-  const activeHealthConditions = new Set(
-    profiles.flatMap((p) => p.healthConditions).filter((c) => c !== 'hashimoto'),
-  );
-  const reintroduced = new Set(reintroducedFoods.map((f) => f.toLowerCase()));
 
   return allRecipes.filter((recipe) => {
-    if (recipe.allergens.some((allergen) => allergenUnion.has(allergen))) return false;
+    if (!passesHardConstraints(recipe, profiles, hashimotoMode, reintroducedFoods)) return false;
     if (dislikedRecipeIds.has(recipe.id)) return false;
-    if ([...dislikedIngredientKeys].some((key) => recipeContainsIngredient(recipe, key))) {
-      return false;
-    }
-
-    if (requiredDiet && requiredDiet !== 'omnivore') {
-      const satisfyingTags = DIET_SATISFIES[requiredDiet] ?? [];
-      if (!satisfyingTags.some((tag) => recipe.dietaryTags.includes(tag))) return false;
-    }
-
-    if (hashimotoMode === 'strict') {
-      if (!recipe.aipCompatible) return false;
-    } else if (hashimotoMode === 'moderate') {
-      if (recipe.allergens.includes('gluten')) return false;
-      if (recipeHasNightshade(recipe)) {
-        const allReintroduced = recipe.nightshadeIngredients.length
-          ? recipe.nightshadeIngredients.every((ing) => reintroduced.has(ing.toLowerCase()))
-          : false;
-        if (!allReintroduced) return false;
-      }
-    }
-
-    for (const condition of activeHealthConditions) {
-      if (!healthFilters[condition](recipe)) return false;
-    }
-
+    if ([...dislikedIngredientKeys].some((key) => recipeContainsIngredient(recipe, key))) return false;
     if (historyRecipeIds.has(recipe.id)) return false;
-
     return true;
   });
 }

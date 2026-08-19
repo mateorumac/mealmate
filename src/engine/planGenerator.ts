@@ -2,18 +2,20 @@ import { format } from 'date-fns';
 import { nanoid } from 'nanoid';
 import { getWeekDates } from '../utils/dates';
 import { toEngineRecipes } from './customRecipeAdapter';
-import { filterRecipes } from './recipeFilter';
+import { householdSignature } from './household';
+import { filterRecipes, passesHardConstraints } from './recipeFilter';
 import { scoreRecipe } from './recipeScorer';
 import { preferSnackSized, SNACK_MAX_CALORIES } from './slotSizing';
 import { shouldRelaxHistory } from './varietyEngine';
 import {
-  averageDailyCalorieCeiling,
-  averageDailyCalorieTarget,
-  averageDailyProteinTarget,
+  dailyCalorieCeiling,
+  dailyCalorieTarget,
+  dailyProteinTarget,
   calculateDailyTotals,
   remainingTargetPerSlot,
 } from './nutritionCalculator';
-import type { Account, Profile } from '../types/account';
+import type { Household } from './household';
+import type { Profile } from '../types/account';
 import type { Cuisine, MealType } from '../types/common';
 import type { CustomRecipe } from '../types/customRecipe';
 import type { DayPlan, MealPlan, PlannedMeal } from '../types/plan';
@@ -81,10 +83,10 @@ function cuisinesUsedInLastDays(days: DayPlan[], recipesById: Map<string, Recipe
   return cuisines;
 }
 
-/** True if any active profile is trying to gain weight/muscle — in that case calorie-dense
- * breakfasts are left in rather than filtered, since that profile needs the extra calories. */
-function shouldAllowCalorieDenseBreakfasts(profiles: Profile[]): boolean {
-  return profiles.some((p) => p.goal === 'gain-muscle');
+/** Owner-only, matching the calorie-ceiling surplus rule above: only the owner's own goal grants
+ * calorie-dense breakfasts, not "any household member is gaining". */
+function shouldAllowCalorieDenseBreakfasts(household: Household): boolean {
+  return household.owner.nutrition.goal === 'gain-muscle';
 }
 
 /** A breakfast recipe is "healthy" when it isn't pro-inflammatory, isn't high-sugar, and isn't
@@ -209,7 +211,7 @@ function enforceCuisineVariety(
   days: DayPlan[],
   candidatePool: Recipe[],
   recipesById: Map<string, Recipe>,
-  profiles: Profile[],
+  household: Household,
 ): void {
   const cuisineCounts = new Map<Cuisine, number>();
   const usedIds = new Set<string>();
@@ -222,9 +224,9 @@ function enforceCuisineVariety(
     }
   }
 
-  const dailyCalorieTarget = averageDailyCalorieTarget(profiles);
-  const dailyProteinTarget = averageDailyProteinTarget(profiles);
-  const dailyCalorieCeiling = averageDailyCalorieCeiling(profiles);
+  const dailyCalTarget = dailyCalorieTarget(household);
+  const dailyProtTarget = dailyProteinTarget(household);
+  const dailyCalCeiling = dailyCalorieCeiling(household);
 
   days.forEach((day, dayOfWeek) => {
     const usedCuisinesLast3Days = cuisinesUsedInLastDays(days.slice(0, dayOfWeek), recipesById, 3);
@@ -263,18 +265,18 @@ function enforceCuisineVariety(
           },
           { calories: 0, protein: 0 },
         );
-      const calorieTarget = remainingTargetPerSlot(dailyCalorieTarget, otherMealsTotals.calories, 1);
-      const proteinTarget = remainingTargetPerSlot(dailyProteinTarget, otherMealsTotals.protein, 1);
+      const calorieTarget = remainingTargetPerSlot(dailyCalTarget, otherMealsTotals.calories, 1);
+      const proteinTarget = remainingTargetPerSlot(dailyProtTarget, otherMealsTotals.protein, 1);
       // Same hard ceiling as generation: don't let a cuisine-variety swap push the day over
       // budget when an eligible option exists that wouldn't.
-      const calorieBudget = dailyCalorieCeiling - otherMealsTotals.calories;
+      const calorieBudget = dailyCalCeiling - otherMealsTotals.calories;
       const withinBudget = eligible.filter((r) => r.nutrition.calories <= calorieBudget);
       const scoringPool = withinBudget.length > 0 ? withinBudget : eligible;
 
       let replacement: Recipe | null = null;
       let bestScore = -Infinity;
       for (const candidate of scoringPool) {
-        const score = scoreRecipe(candidate, profiles, usedCuisinesLast3Days, meal.mealType, dayOfWeek, calorieTarget, proteinTarget);
+        const score = scoreRecipe(candidate, household.all, usedCuisinesLast3Days, meal.mealType, dayOfWeek, calorieTarget, proteinTarget);
         if (score > bestScore) {
           bestScore = score;
           replacement = candidate;
@@ -311,23 +313,23 @@ function repairDayCalorieDrift(
   days: DayPlan[],
   candidatePool: Recipe[],
   recipesById: Map<string, Recipe>,
-  profiles: Profile[],
+  household: Household,
   lastUsedDay: Map<string, number>,
 ): void {
-  const dailyCalorieTarget = averageDailyCalorieTarget(profiles);
-  if (dailyCalorieTarget <= 0) return;
-  const dailyProteinTarget = averageDailyProteinTarget(profiles);
+  const dailyCalTarget = dailyCalorieTarget(household);
+  if (dailyCalTarget <= 0) return;
+  const dailyProtTarget = dailyProteinTarget(household);
 
   days.forEach((day, dayOfWeek) => {
     if (day.meals.length === 0) return;
     const totals = calculateDailyTotals(day.meals, [...recipesById.values()]);
-    const diff = Math.abs(totals.calories - dailyCalorieTarget) / dailyCalorieTarget;
+    const diff = Math.abs(totals.calories - dailyCalTarget) / dailyCalTarget;
     if (diff <= REPAIR_THRESHOLD) return;
 
     const unlockedMeals = day.meals.filter((m) => !m.locked);
     if (unlockedMeals.length === 0) return;
 
-    const perMealShare = dailyCalorieTarget / day.meals.length;
+    const perMealShare = dailyCalTarget / day.meals.length;
     let worst: PlannedMeal | null = null;
     let worstGap = -Infinity;
     for (const meal of unlockedMeals) {
@@ -354,8 +356,8 @@ function repairDayCalorieDrift(
         },
         { calories: 0, protein: 0 },
       );
-    const calorieTarget = remainingTargetPerSlot(dailyCalorieTarget, otherMealsTotals.calories, 1);
-    const proteinTarget = remainingTargetPerSlot(dailyProteinTarget, otherMealsTotals.protein, 1);
+    const calorieTarget = remainingTargetPerSlot(dailyCalTarget, otherMealsTotals.calories, 1);
+    const proteinTarget = remainingTargetPerSlot(dailyProtTarget, otherMealsTotals.protein, 1);
 
     const candidates = preferSnackSized(
       candidatePool.filter((r) => r.mealType.includes(worst!.mealType) && !usedThisDay.has(r.id)),
@@ -366,7 +368,7 @@ function repairDayCalorieDrift(
     let best: Recipe | null = null;
     let bestScore = -Infinity;
     for (const candidate of candidates) {
-      const score = scoreRecipe(candidate, profiles, new Set(), worst.mealType, dayOfWeek, calorieTarget, proteinTarget);
+      const score = scoreRecipe(candidate, household.all, new Set(), worst.mealType, dayOfWeek, calorieTarget, proteinTarget);
       if (score > bestScore) {
         bestScore = score;
         best = candidate;
@@ -375,7 +377,7 @@ function repairDayCalorieDrift(
     if (!best) return;
 
     const newTotal = totals.calories - oldRecipe.nutrition.calories + best.nutrition.calories;
-    if (Math.abs(newTotal - dailyCalorieTarget) >= Math.abs(totals.calories - dailyCalorieTarget)) return;
+    if (Math.abs(newTotal - dailyCalTarget) >= Math.abs(totals.calories - dailyCalTarget)) return;
 
     lastUsedDay.set(best.id, dayOfWeek);
     recipesById.set(best.id, best);
@@ -407,19 +409,19 @@ function repairDayProteinShortfall(
   days: DayPlan[],
   candidatePool: Recipe[],
   recipesById: Map<string, Recipe>,
-  profiles: Profile[],
+  household: Household,
   lastUsedDay: Map<string, number>,
 ): void {
-  const dailyProteinTarget = averageDailyProteinTarget(profiles);
-  if (dailyProteinTarget <= 0) return;
-  const dailyCalorieTarget = averageDailyCalorieTarget(profiles);
-  const dailyCalorieCeiling = averageDailyCalorieCeiling(profiles);
+  const dailyProtTarget = dailyProteinTarget(household);
+  if (dailyProtTarget <= 0) return;
+  const dailyCalTarget = dailyCalorieTarget(household);
+  const dailyCalCeiling = dailyCalorieCeiling(household);
 
   days.forEach((day, dayOfWeek) => {
     for (let attempt = 0; attempt < MAX_PROTEIN_REPAIR_SWAPS_PER_DAY; attempt++) {
       if (day.meals.length === 0) return;
       const totals = calculateDailyTotals(day.meals, [...recipesById.values()]);
-      if (totals.protein >= dailyProteinTarget * PROTEIN_REPAIR_THRESHOLD) return;
+      if (totals.protein >= dailyProtTarget * PROTEIN_REPAIR_THRESHOLD) return;
 
       const unlockedMeals = day.meals.filter((m) => !m.locked);
       if (unlockedMeals.length === 0) return;
@@ -452,11 +454,11 @@ function repairDayProteinShortfall(
           },
           { calories: 0, protein: 0 },
         );
-      const calorieTarget = remainingTargetPerSlot(dailyCalorieTarget, otherMealsTotals.calories, 1);
-      const proteinTarget = remainingTargetPerSlot(dailyProteinTarget, otherMealsTotals.protein, 1);
+      const calorieTarget = remainingTargetPerSlot(dailyCalTarget, otherMealsTotals.calories, 1);
+      const proteinTarget = remainingTargetPerSlot(dailyProtTarget, otherMealsTotals.protein, 1);
       // Same hard ceiling generation respects: a protein swap shouldn't push the day over budget
       // when a fitting higher-protein option exists.
-      const calorieBudget = dailyCalorieCeiling - otherMealsTotals.calories;
+      const calorieBudget = dailyCalCeiling - otherMealsTotals.calories;
 
       const candidates = preferSnackSized(
         candidatePool.filter(
@@ -473,7 +475,7 @@ function repairDayProteinShortfall(
       let best: Recipe | null = null;
       let bestScore = -Infinity;
       for (const candidate of candidates) {
-        const score = scoreRecipe(candidate, profiles, new Set(), worst.mealType, dayOfWeek, calorieTarget, proteinTarget);
+        const score = scoreRecipe(candidate, household.all, new Set(), worst.mealType, dayOfWeek, calorieTarget, proteinTarget);
         if (score > bestScore) {
           bestScore = score;
           best = candidate;
@@ -513,19 +515,19 @@ function repairDayProteinExcess(
   days: DayPlan[],
   candidatePool: Recipe[],
   recipesById: Map<string, Recipe>,
-  profiles: Profile[],
+  household: Household,
   lastUsedDay: Map<string, number>,
 ): void {
-  const dailyProteinTarget = averageDailyProteinTarget(profiles);
-  if (dailyProteinTarget <= 0) return;
-  const dailyCalorieTarget = averageDailyCalorieTarget(profiles);
-  const dailyCalorieCeiling = averageDailyCalorieCeiling(profiles);
+  const dailyProtTarget = dailyProteinTarget(household);
+  if (dailyProtTarget <= 0) return;
+  const dailyCalTarget = dailyCalorieTarget(household);
+  const dailyCalCeiling = dailyCalorieCeiling(household);
 
   days.forEach((day, dayOfWeek) => {
     for (let attempt = 0; attempt < MAX_PROTEIN_EXCESS_REPAIR_SWAPS_PER_DAY; attempt++) {
       if (day.meals.length === 0) return;
       const totals = calculateDailyTotals(day.meals, [...recipesById.values()]);
-      if (totals.protein <= dailyProteinTarget * PROTEIN_EXCESS_THRESHOLD) return;
+      if (totals.protein <= dailyProtTarget * PROTEIN_EXCESS_THRESHOLD) return;
 
       const unlockedMeals = day.meals.filter((m) => !m.locked);
       if (unlockedMeals.length === 0) return;
@@ -555,9 +557,9 @@ function repairDayProteinExcess(
           },
           { calories: 0, protein: 0 },
         );
-      const calorieTarget = remainingTargetPerSlot(dailyCalorieTarget, otherMealsTotals.calories, 1);
-      const proteinTarget = remainingTargetPerSlot(dailyProteinTarget, otherMealsTotals.protein, 1);
-      const calorieBudget = dailyCalorieCeiling - otherMealsTotals.calories;
+      const calorieTarget = remainingTargetPerSlot(dailyCalTarget, otherMealsTotals.calories, 1);
+      const proteinTarget = remainingTargetPerSlot(dailyProtTarget, otherMealsTotals.protein, 1);
+      const calorieBudget = dailyCalCeiling - otherMealsTotals.calories;
 
       // Must be both lower-protein than what it's replacing (or the swap accomplishes nothing)
       // and not itself undershoot the slot's own target too badly, so bringing the day down
@@ -580,7 +582,7 @@ function repairDayProteinExcess(
       let best: Recipe | null = null;
       let bestScore = -Infinity;
       for (const candidate of candidates) {
-        const score = scoreRecipe(candidate, profiles, new Set(), worst.mealType, dayOfWeek, calorieTarget, proteinTarget);
+        const score = scoreRecipe(candidate, household.all, new Set(), worst.mealType, dayOfWeek, calorieTarget, proteinTarget);
         if (score > bestScore) {
           bestScore = score;
           best = candidate;
@@ -614,17 +616,17 @@ function enforceCalorieCeiling(
   days: DayPlan[],
   candidatePool: Recipe[],
   recipesById: Map<string, Recipe>,
-  profiles: Profile[],
+  household: Household,
   lastUsedDay: Map<string, number>,
 ): void {
-  const dailyCalorieCeiling = averageDailyCalorieCeiling(profiles);
-  if (dailyCalorieCeiling <= 0) return;
-  const dailyProteinTarget = averageDailyProteinTarget(profiles);
+  const dailyCalCeiling = dailyCalorieCeiling(household);
+  if (dailyCalCeiling <= 0) return;
+  const dailyProtTarget = dailyProteinTarget(household);
 
   days.forEach((day, dayOfWeek) => {
     for (let attempt = 0; attempt < MAX_CEILING_REPAIR_SWAPS_PER_DAY; attempt++) {
       const totals = calculateDailyTotals(day.meals, [...recipesById.values()]);
-      if (totals.calories <= dailyCalorieCeiling) return;
+      if (totals.calories <= dailyCalCeiling) return;
 
       const unlockedMeals = day.meals.filter((m) => !m.locked);
       if (unlockedMeals.length === 0) return; // every meal is locked — nothing left to swap
@@ -648,8 +650,8 @@ function enforceCalorieCeiling(
       const otherMealsProtein = day.meals
         .filter((m) => m.id !== worst!.id)
         .reduce((sum, m) => sum + (recipesById.get(m.recipeId)?.nutrition.protein ?? 0), 0);
-      const calorieBudget = dailyCalorieCeiling - otherMealsCalories;
-      const proteinTarget = remainingTargetPerSlot(dailyProteinTarget, otherMealsProtein, 1);
+      const calorieBudget = dailyCalCeiling - otherMealsCalories;
+      const proteinTarget = remainingTargetPerSlot(dailyProtTarget, otherMealsProtein, 1);
 
       // Must be both smaller than what it's replacing (or the swap accomplishes nothing) and
       // fit under what's left of the ceiling once this slot is filled.
@@ -665,7 +667,7 @@ function enforceCalorieCeiling(
       let best: Recipe | null = null;
       let bestScore = -Infinity;
       for (const candidate of candidates) {
-        const score = scoreRecipe(candidate, profiles, new Set(), worst.mealType, dayOfWeek, calorieBudget, proteinTarget);
+        const score = scoreRecipe(candidate, household.all, new Set(), worst.mealType, dayOfWeek, calorieBudget, proteinTarget);
         if (score > bestScore) {
           bestScore = score;
           best = candidate;
@@ -682,8 +684,8 @@ function enforceCalorieCeiling(
 }
 
 /** Warns (does not block) when a day's calorie total drifts too far from the group's target. */
-function warnOnCalorieDrift(days: DayPlan[], profiles: Profile[], recipes: Recipe[]): void {
-  const target = averageDailyCalorieTarget(profiles);
+function warnOnCalorieDrift(days: DayPlan[], household: Household, recipes: Recipe[]): void {
+  const target = dailyCalorieTarget(household);
   if (target <= 0) return;
 
   for (const day of days) {
@@ -712,54 +714,49 @@ function lockedMealQueueForDay(previousPlan: MealPlan | undefined, date: string)
 }
 
 /**
- * Generates a full 7-day meal plan for the given profiles, respecting their
- * combined dietary/health constraints, scoring candidates for preference and
- * variety, and avoiding recent history and within-week repeats.
+ * Generates a full 7-day meal plan for the given household, respecting the union of every
+ * member's hard constraints, scoring candidates against the owner's targets and every profile's
+ * tastes, and avoiding recent history and within-week repeats.
  *
- * `profiles[0]` is treated as the plan's owning profile (`MealPlan.profileId`).
- *
- * `weekStart` pins the first day of the generated window — callers resolve
- * the anchor (e.g. today vs. the account's configured start day) via
- * `resolveWeekStart` before calling in.
+ * `weekStart` pins the first day of the generated window — callers resolve the anchor (e.g.
+ * today vs. the account's configured start day) via `resolveWeekStart` before calling in.
  *
  * `customRecipes` (nutrition + mealType already filled in — see customRecipeAdapter) are mixed
  * into the candidate pool like any other recipe, just weighted heavily by the scorer.
  *
- * `previousPlan`, when given, supplies the locked meals to keep: each locked meal is placed into
- * its day/slot directly (skipping generation for that slot) and seeds the same-day/repeat-cooldown
- * bookkeeping, so newly generated meals never duplicate a meal the user locked in.
+ * `previousPlan`, when given, supplies the locked meals to keep: each locked meal is
+ * hard-constraint-validated against the current household (see the locked-meal safety block
+ * above) and, if still safe, placed into its day/slot directly (skipping generation for that
+ * slot) and seeds the same-day/repeat-cooldown bookkeeping, so newly generated meals never
+ * duplicate a meal the user locked in. A locked meal that's no longer safe is dropped and its
+ * slot regenerated normally.
  */
 export function generateWeeklyPlan(
-  account: Account,
-  profiles: Profile[],
+  household: Household,
   allRecipes: Recipe[],
   recentRecipeIds: Set<string>,
   weekStart: Date,
   customRecipes: CustomRecipe[] = [],
   previousPlan?: MealPlan,
 ): MealPlan {
-  if (profiles.length === 0) {
-    throw new Error('generateWeeklyPlan requires at least one profile');
-  }
-
-  const hashimotoMode = resolveHashimotoMode(profiles);
-  const reintroducedFoods = resolveReintroducedFoods(profiles);
-  const mealSlots = getMealSlots(account.settings.mealsPerDay);
-  const allowCalorieDenseBreakfasts = shouldAllowCalorieDenseBreakfasts(profiles);
+  const hashimotoMode = resolveHashimotoMode(household.all);
+  const reintroducedFoods = resolveReintroducedFoods(household.all);
+  const mealSlots = getMealSlots(household.settings.mealsPerDay);
+  const allowCalorieDenseBreakfasts = shouldAllowCalorieDenseBreakfasts(household);
   const recipePoolWithCustom = [...allRecipes, ...toEngineRecipes(customRecipes)];
 
-  let candidatePool = filterRecipes(recipePoolWithCustom, profiles, recentRecipeIds, hashimotoMode, reintroducedFoods);
+  let candidatePool = filterRecipes(recipePoolWithCustom, household.all, recentRecipeIds, hashimotoMode, reintroducedFoods);
   if (shouldRelaxHistory(candidatePool, mealSlots)) {
     // Relax the history exclusion entirely (equivalent to shrinking the lookback window)
     // rather than re-deriving a 7-day set here, since only the pre-filtered ID set is available.
-    candidatePool = filterRecipes(recipePoolWithCustom, profiles, new Set(), hashimotoMode, reintroducedFoods);
+    candidatePool = filterRecipes(recipePoolWithCustom, household.all, new Set(), hashimotoMode, reintroducedFoods);
   }
   // Emergency-only fallback pools for a slot that comes up completely empty under the profile's
   // real settings (e.g. vegan + strict AIP + a small mealType leaves too few candidates) — see
   // candidatesForSlot. History is already fully relaxed here since these only get used when the
   // primary tier has nothing to offer at all.
   const fallbackTiers = fallbackHashimotoModes(hashimotoMode).map((mode) =>
-    filterRecipes(recipePoolWithCustom, profiles, new Set(), mode, reintroducedFoods),
+    filterRecipes(recipePoolWithCustom, household.all, new Set(), mode, reintroducedFoods),
   );
   const slotTiers = [candidatePool, ...fallbackTiers];
 
@@ -770,9 +767,9 @@ export function generateWeeklyPlan(
   // exclude (e.g. a profile's diet changed after the meal was locked) — fall back to the full
   // pool rather than only the freshly-filtered candidatePool.
   const fullRecipesById = new Map(recipePoolWithCustom.map((r) => [r.id, r]));
-  const dailyCalorieTarget = averageDailyCalorieTarget(profiles);
-  const dailyProteinTarget = averageDailyProteinTarget(profiles);
-  const dailyCalorieCeiling = averageDailyCalorieCeiling(profiles);
+  const dailyCalTarget = dailyCalorieTarget(household);
+  const dailyProtTarget = dailyProteinTarget(household);
+  const dailyCalCeiling = dailyCalorieCeiling(household);
   const weekDates = getWeekDates(weekStart);
   const lastUsedDay = new Map<string, number>();
   const days: DayPlan[] = [];
@@ -790,27 +787,40 @@ export function generateWeeklyPlan(
       const remainingSlots = mealSlots.length - slotIndex;
       const lockedForSlot = lockedQueue.get(mealType)?.shift();
       if (lockedForSlot) {
-        usedThisDay.add(lockedForSlot.recipeId);
-        lastUsedDay.set(lockedForSlot.recipeId, dayOfWeek);
         const lockedRecipe = recipesById.get(lockedForSlot.recipeId) ?? fullRecipesById.get(lockedForSlot.recipeId);
-        if (lockedRecipe) {
-          dayCalories += lockedRecipe.nutrition.calories;
-          dayProtein += lockedRecipe.nutrition.protein;
+        const isSafe = lockedRecipe
+          ? passesHardConstraints(lockedRecipe, household.all, hashimotoMode, reintroducedFoods)
+          : false;
+        if (isSafe) {
+          usedThisDay.add(lockedForSlot.recipeId);
+          lastUsedDay.set(lockedForSlot.recipeId, dayOfWeek);
+          if (lockedRecipe) {
+            dayCalories += lockedRecipe.nutrition.calories;
+            dayProtein += lockedRecipe.nutrition.protein;
+          }
+          meals.push({ ...lockedForSlot });
+          return;
         }
-        meals.push({ ...lockedForSlot });
-        return;
+        // A household change (new member, edited constraint) made this locked meal unsafe.
+        // Drop the lock and fall through to normal generation for this slot — see the
+        // "locked-meal safety override" rule in profile-redesign.md §5. PlanPage separately
+        // pre-scans and toasts this before calling generateWeeklyPlan (see its regenerate
+        // handler); this warning is the engine-level, always-on guarantee.
+        console.warn(
+          `[planGenerator] Dropped locked meal ${lockedForSlot.recipeId} on ${isoDate} (${mealType}) — no longer satisfies the household's hard constraints. Regenerating this slot.`,
+        );
       }
 
-      const calorieTarget = remainingTargetPerSlot(dailyCalorieTarget, dayCalories, remainingSlots);
-      const proteinTarget = remainingTargetPerSlot(dailyProteinTarget, dayProtein, remainingSlots);
-      const calorieBudget = dailyCalorieCeiling - dayCalories;
+      const calorieTarget = remainingTargetPerSlot(dailyCalTarget, dayCalories, remainingSlots);
+      const proteinTarget = remainingTargetPerSlot(dailyProtTarget, dayProtein, remainingSlots);
+      const calorieBudget = dailyCalCeiling - dayCalories;
 
       const recipe = pickBestCandidate(
         slotTiers,
         mealType,
         usedThisDay,
         lastUsedDay,
-        profiles,
+        household.all,
         usedCuisinesLast3Days,
         dayOfWeek,
         calorieTarget,
@@ -828,7 +838,7 @@ export function generateWeeklyPlan(
         id: nanoid(),
         recipeId: recipe.id,
         mealType,
-        servings: account.settings.numberOfPeople,
+        servings: household.settings.numberOfPeople,
         locked: false,
       });
     });
@@ -836,20 +846,21 @@ export function generateWeeklyPlan(
     days.push({ date: isoDate, meals });
   });
 
-  enforceCuisineVariety(days, candidatePool, recipesById, profiles);
-  repairDayCalorieDrift(days, candidatePool, recipesById, profiles, lastUsedDay);
-  repairDayProteinShortfall(days, candidatePool, recipesById, profiles, lastUsedDay);
-  repairDayProteinExcess(days, candidatePool, recipesById, profiles, lastUsedDay);
-  enforceCalorieCeiling(days, candidatePool, recipesById, profiles, lastUsedDay);
+  enforceCuisineVariety(days, candidatePool, recipesById, household);
+  repairDayCalorieDrift(days, candidatePool, recipesById, household, lastUsedDay);
+  repairDayProteinShortfall(days, candidatePool, recipesById, household, lastUsedDay);
+  repairDayProteinExcess(days, candidatePool, recipesById, household, lastUsedDay);
+  enforceCalorieCeiling(days, candidatePool, recipesById, household, lastUsedDay);
 
   const allRecipesForNutrition = [...recipesById.values()];
-  warnOnCalorieDrift(days, profiles, allRecipesForNutrition);
+  warnOnCalorieDrift(days, household, allRecipesForNutrition);
 
   return {
     id: nanoid(),
-    profileId: profiles[0].id,
+    ownerProfileId: household.owner.id,
     weekStartDate: format(weekDates[0], 'yyyy-MM-dd'),
     days,
     createdAt: new Date().toISOString(),
+    householdSignature: householdSignature(household),
   };
 }

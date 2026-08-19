@@ -32,11 +32,14 @@ function totalTime(recipe: Recipe): number {
   return recipe.prepTime + recipe.cookTime;
 }
 
-/** Average of profiles' liking for this recipe's cuisine (0..1.5). */
+/** Fraction of profiles *with any cuisine preference at all* who like this recipe's cuisine
+ * (0..1.5). Mirrors flavorPreferenceScore's guard just below: a member who declined the swipe
+ * deck (empty cuisinePreferences) must not dilute the household's actual signal. */
 function cuisinePreferenceScore(recipe: Recipe, profiles: Profile[]): number {
-  if (profiles.length === 0) return 0;
-  const matches = profiles.filter((p) => p.cuisinePreferences.includes(recipe.cuisine)).length;
-  return (matches / profiles.length) * 1.5;
+  const withPrefs = profiles.filter((p) => p.cuisinePreferences.length > 0);
+  if (withPrefs.length === 0) return 0;
+  const matches = withPrefs.filter((p) => p.cuisinePreferences.includes(recipe.cuisine)).length;
+  return (matches / withPrefs.length) * 1.5;
 }
 
 /** Average fraction of a profile's preferred flavors present on the recipe (0..1). */

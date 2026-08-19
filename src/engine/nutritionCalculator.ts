@@ -1,6 +1,7 @@
 import type { ActivityLevel, Goal, Sex } from '../types/common';
 import type { NutritionInfo, Recipe } from '../types/recipe';
 import type { PlannedMeal } from '../types/plan';
+import type { Household } from './household';
 
 /** A profile shape minimal enough to reuse for both the real `Profile` type and lightweight
  * targets elsewhere — only what calorie/protein target math actually needs. */
@@ -92,13 +93,14 @@ export function calculateProteinTarget(profile: { weightKg: number; goal: Goal; 
   return Math.round(profile.weightKg * PROTEIN_G_PER_KG[profile.goal] * ACTIVITY_PROTEIN_MULTIPLIERS[profile.activityLevel]);
 }
 
-/** Average daily calorie target across the profiles sharing a plan (0 if there are none). */
+/** @deprecated Use dailyCalorieTarget(household) — averaging across the household was the bug
+ * this model replaces. Removed once every caller has moved to Household (see Task 9). */
 export function averageDailyCalorieTarget(profiles: TargetableProfile[]): number {
   if (profiles.length === 0) return 0;
   return profiles.reduce((sum, p) => sum + p.dailyCalorieTarget, 0) / profiles.length;
 }
 
-/** Average daily protein target across the profiles sharing a plan (0 if there are none). */
+/** @deprecated Use dailyProteinTarget(household). */
 export function averageDailyProteinTarget(profiles: TargetableProfile[]): number {
   if (profiles.length === 0) return 0;
   return profiles.reduce((sum, p) => sum + calculateProteinTarget(p), 0) / profiles.length;
@@ -109,17 +111,31 @@ export function averageDailyProteinTarget(profiles: TargetableProfile[]): number
  * doesn't become "no ceiling at all". */
 const GAIN_WEIGHT_SURPLUS_CAP = 200;
 
-/**
- * Hard daily calorie ceiling for the plan: the average target, plus a capped surplus if any
- * profile sharing the plan is trying to gain weight/muscle. Generation treats this as a real
- * upper bound (see planGenerator's calorie-budget filtering), not just a scoring preference —
- * everywhere else in the engine aims *near* `averageDailyCalorieTarget`, but this is the number
- * a day's total must never cross.
- */
+/** @deprecated Use dailyCalorieCeiling(household). */
 export function averageDailyCalorieCeiling(profiles: TargetableProfile[]): number {
   const target = averageDailyCalorieTarget(profiles);
   if (target <= 0) return 0;
   const allowsSurplus = profiles.some((p) => p.goal === 'gain-muscle');
+  return target + (allowsSurplus ? GAIN_WEIGHT_SURPLUS_CAP : 0);
+}
+
+/** The plan's daily calorie target: the owner's target, full stop — members never dilute it. */
+export function dailyCalorieTarget(household: Household): number {
+  return household.owner.nutrition.dailyCalorieTarget;
+}
+
+/** The plan's daily protein target, computed from the owner's biometrics/goal alone. */
+export function dailyProteinTarget(household: Household): number {
+  return calculateProteinTarget(household.owner.nutrition);
+}
+
+/** Hard daily calorie ceiling: the owner's target, plus a capped surplus if — and only if — the
+ * owner (not any member) is trying to gain weight/muscle. See averageDailyCalorieCeiling's older
+ * "any profile" behavior, which this deliberately changes. */
+export function dailyCalorieCeiling(household: Household): number {
+  const target = dailyCalorieTarget(household);
+  if (target <= 0) return 0;
+  const allowsSurplus = household.owner.nutrition.goal === 'gain-muscle';
   return target + (allowsSurplus ? GAIN_WEIGHT_SURPLUS_CAP : 0);
 }
 
