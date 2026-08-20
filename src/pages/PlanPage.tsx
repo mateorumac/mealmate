@@ -251,11 +251,11 @@ export function PlanPage() {
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.95, y: -4 }}
                   transition={{ duration: 0.15, ease: [0.32, 0.72, 0, 1] }}
-                  className="absolute right-1 top-full z-20 mt-2 w-max max-w-56 origin-top-right rounded-2xl border border-border bg-surface p-1 shadow-xl"
+                  className="absolute right-1 top-full z-20 mt-2 w-max max-w-56 origin-top-right rounded-2xl border border-border bg-surface p-1.5 shadow-xl"
                 >
                   {household.all.map((profile) => (
-                    <div key={profile.id} className="flex items-center gap-1.5 whitespace-nowrap rounded-full py-0.5 pl-0.5 pr-2.5 text-[13px] font-semibold text-text-primary">
-                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-surface-secondary text-xs leading-none">
+                    <div key={profile.id} className="flex items-center gap-1.5 whitespace-nowrap rounded-full py-1.5 pl-1.5 pr-3 text-sm font-semibold text-text-primary">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-surface-secondary text-base leading-none">
                         {profile.avatar}
                       </span>
                       <span className="truncate">{profile.name || '—'}</span>
