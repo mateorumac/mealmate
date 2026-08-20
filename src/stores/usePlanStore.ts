@@ -14,6 +14,15 @@ interface PlanState {
   unlockMeal: (planId: string, mealId: string) => void;
 }
 
+interface LegacyMealPlanV1 {
+  id: string;
+  profileId?: string;
+  ownerProfileId?: string;
+  weekStartDate: string;
+  days: MealPlan['days'];
+  createdAt: string;
+}
+
 export const usePlanStore = create<PlanState>()(
   persist(
     (set, get) => ({
@@ -100,6 +109,23 @@ export const usePlanStore = create<PlanState>()(
         }));
       },
     }),
-    { name: 'mealmate_plans' },
+    {
+      name: 'mealmate_plans',
+      version: 2,
+      migrate: (persistedState, version) => {
+        if (version >= 2) return persistedState as PlanState;
+        const state = persistedState as { plans: LegacyMealPlanV1[]; activePlanId: string | null };
+        return {
+          ...state,
+          plans: state.plans.map((plan) => {
+            const { profileId, ownerProfileId, ...rest } = plan;
+            // No householdSignature is written here — absent reads as stale (see MealPlan type),
+            // which is the correct one-time prompt: every pre-migration plan was built from a
+            // single profile, not the household.
+            return { ...rest, ownerProfileId: ownerProfileId ?? profileId ?? '' } as MealPlan;
+          }),
+        } as PlanState;
+      },
+    },
   ),
 );

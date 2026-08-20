@@ -13,6 +13,10 @@ interface HistoryState {
   getAllEntries: () => HistoryEntry[];
 }
 
+interface LegacyHistoryEntryV1 extends HistoryEntry {
+  profileId?: string;
+}
+
 export const useHistoryStore = create<HistoryState>()(
   persist(
     (set, get) => ({
@@ -39,6 +43,17 @@ export const useHistoryStore = create<HistoryState>()(
 
       getAllEntries: () => get().entries,
     }),
-    { name: 'mealmate_history' },
+    {
+      name: 'mealmate_history',
+      version: 2,
+      migrate: (persistedState, version) => {
+        if (version >= 2) return persistedState as HistoryState;
+        const state = persistedState as { entries: LegacyHistoryEntryV1[] };
+        return {
+          ...state,
+          entries: state.entries.map(({ profileId: _profileId, ...rest }) => rest),
+        } as HistoryState;
+      },
+    },
   ),
 );
