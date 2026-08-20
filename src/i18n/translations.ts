@@ -278,6 +278,15 @@ export interface Translations {
     logout: string;
     logoutConfirm: string;
     dangerZone: string;
+    youSection: string;
+    householdSection: string;
+    addMember: string;
+    pickFavorites: string;
+    pickFavoritesHint: string;
+    makeMainProfile: string;
+    makeMainProfileConfirmTitle: string;
+    makeMainProfileConfirmBody: string;
+    makeMainProfileNeedsInfo: string;
   };
   common: {
     save: string;
@@ -621,6 +630,15 @@ export const translations: Record<'hr' | 'en', Translations> = {
       preferencesSection: 'Postavke',
       activitySection: 'Aktivnost i podaci',
       dangerZone: 'Opasna zona',
+      youSection: 'Ti',
+      householdSection: 'Domaćinstvo',
+      addMember: 'Dodaj člana',
+      pickFavorites: 'Odaberi omiljene okuse',
+      pickFavoritesHint: 'Želiš da {name} odabere svoje omiljene okuse?',
+      makeMainProfile: 'Postavi kao glavni profil',
+      makeMainProfileConfirmTitle: 'Postavi kao glavni profil',
+      makeMainProfileConfirmBody: 'Prije prijenosa trebamo {name} cilj i osnovne podatke za izračun kalorija.',
+      makeMainProfileNeedsInfo: 'Unesi cilj i osnovne podatke',
     },
     common: {
       save: 'Spremi',
@@ -958,6 +976,15 @@ export const translations: Record<'hr' | 'en', Translations> = {
       preferencesSection: 'Preferences',
       activitySection: 'Activity & Data',
       dangerZone: 'Danger Zone',
+      youSection: 'You',
+      householdSection: 'Household',
+      addMember: 'Add member',
+      pickFavorites: 'Pick favorite flavors',
+      pickFavoritesHint: 'Want {name} to pick some favorites?',
+      makeMainProfile: 'Make this the main profile',
+      makeMainProfileConfirmTitle: 'Make this the main profile',
+      makeMainProfileConfirmBody: "Before the transfer, we need {name}'s goal and basic biometrics to calculate calories.",
+      makeMainProfileNeedsInfo: 'Enter goal and biometrics',
     },
     common: {
       save: 'Save',

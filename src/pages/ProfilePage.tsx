@@ -26,7 +26,8 @@ import {
   StepHealth,
   StepName,
   StepPickiness,
-  type OnboardingData,
+  type MemberOnboardingData,
+  type OwnerOnboardingData,
 } from '../components/profile/OnboardingSteps';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
@@ -36,6 +37,7 @@ import { Modal } from '../components/ui/Modal';
 import { NumberStepper } from '../components/ui/NumberStepper';
 import { SectionLabel } from '../components/ui/SectionLabel';
 import { recipesById } from '../data/allRecipes';
+import { resolveHousehold } from '../engine/household';
 import { useLocalized } from '../hooks/useLocalized';
 import { useTranslation } from '../hooks/useTranslation';
 import type { Translations } from '../i18n/translations';
@@ -56,7 +58,7 @@ const CONDITION_LABEL_KEY: Record<HealthCondition, keyof Translations['condition
   'kidney-disease': 'kidneyDisease',
 };
 
-function profileToOnboardingData(profile: Profile): OnboardingData {
+function profileToMemberOnboardingData(profile: Profile): MemberOnboardingData {
   return {
     name: profile.name,
     avatar: profile.avatar,
@@ -68,13 +70,19 @@ function profileToOnboardingData(profile: Profile): OnboardingData {
     reintroducedFoods: profile.reintroducedFoods ?? [],
     pickiness: profile.pickiness,
     dislikedIngredients: profile.dislikedIngredients,
-    goal: profile.goal,
-    sex: profile.sex,
-    age: profile.age,
-    heightCm: profile.heightCm,
-    weightKg: profile.weightKg,
-    activityLevel: profile.activityLevel,
-    dailyCalorieTarget: profile.dailyCalorieTarget,
+  };
+}
+
+function ownerProfileToOnboardingData(profile: Profile & { nutrition: NonNullable<Profile['nutrition']> }): OwnerOnboardingData {
+  return {
+    ...profileToMemberOnboardingData(profile),
+    goal: profile.nutrition.goal,
+    sex: profile.nutrition.sex,
+    age: profile.nutrition.age,
+    heightCm: profile.nutrition.heightCm,
+    weightKg: profile.nutrition.weightKg,
+    activityLevel: profile.nutrition.activityLevel,
+    dailyCalorieTarget: profile.nutrition.dailyCalorieTarget,
     numberOfPeople: 2,
     mealsPerDay: 3,
   };
@@ -128,13 +136,164 @@ function exportBackup() {
   URL.revokeObjectURL(url);
 }
 
+interface ProfileCardProps {
+  profile: Profile;
+  isOwner: boolean;
+  isEditing: boolean;
+  editData: OwnerOnboardingData | MemberOnboardingData | null;
+  onStartEdit: () => void;
+  onCancelEdit: () => void;
+  onSaveEdit: () => void;
+  onUpdateEditData: (patch: Partial<OwnerOnboardingData> | Partial<MemberOnboardingData>) => void;
+  onDelete?: () => void;
+  onMakeMain?: () => void;
+  onPickFavorites?: () => void;
+  t: Translations;
+  loc: ReturnType<typeof useLocalized>;
+}
+
+function ProfileCard({
+  profile,
+  isOwner,
+  isEditing,
+  editData,
+  onStartEdit,
+  onCancelEdit,
+  onSaveEdit,
+  onUpdateEditData,
+  onDelete,
+  onMakeMain,
+  onPickFavorites,
+  t,
+}: ProfileCardProps) {
+  return (
+    <div
+      className={`rounded-2xl border-2 p-4 shadow-sm transition-colors ${
+        isOwner ? 'border-brand-primary bg-brand-primary-light/40' : 'border-transparent bg-surface'
+      }`}
+    >
+      <div className="flex items-center gap-2">
+        <div className="flex flex-1 items-center gap-3 text-left">
+          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-brand-primary-light text-2xl shadow-sm ring-2 ring-white/70">
+            {profile.avatar}
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-semibold text-text-primary">
+              {profile.name.trim() || t.profile.noProfileName}
+            </p>
+            <p className="text-xs text-text-secondary">{t.dietOptions[profile.dietaryPreference]}</p>
+            {(profile.allergies.length > 0 || profile.healthConditions.length > 0) && (
+              <div className="mt-1.5 flex flex-wrap gap-1">
+                {profile.allergies.length > 0 && (
+                  <span className="rounded-full bg-surface-secondary px-2 py-0.5 text-[11px] font-medium text-text-secondary">
+                    ⚠️ {profile.allergies.length} {t.profile.allergiesCount}
+                  </span>
+                )}
+                {profile.healthConditions.map((condition) => (
+                  <span
+                    key={condition}
+                    className="rounded-full bg-brand-secondary-light px-2 py-0.5 text-[11px] font-medium text-brand-secondary"
+                  >
+                    {t.conditionLabels[CONDITION_LABEL_KEY[condition]]}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => (isEditing ? onCancelEdit() : onStartEdit())}
+          aria-label={t.profile.edit}
+          aria-pressed={isEditing}
+          className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors ${
+            isEditing ? 'bg-brand-primary-light text-brand-primary' : 'text-text-secondary hover:bg-surface-secondary'
+          }`}
+        >
+          <Pencil size={18} />
+        </button>
+        {onDelete && (
+          <button
+            type="button"
+            onClick={onDelete}
+            aria-label={t.profile.deleteProfile}
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-danger transition-colors hover:bg-danger/10"
+          >
+            <Trash2 size={18} />
+          </button>
+        )}
+      </div>
+
+      {!isOwner && (onMakeMain || onPickFavorites) && (
+        <div className="mt-3 flex flex-wrap gap-2">
+          {onPickFavorites && (
+            <button
+              type="button"
+              onClick={onPickFavorites}
+              className="rounded-full bg-surface-secondary px-3 py-1.5 text-xs font-semibold text-text-primary"
+            >
+              {t.profile.pickFavorites}
+            </button>
+          )}
+          {onMakeMain && (
+            <button
+              type="button"
+              onClick={onMakeMain}
+              className="rounded-full bg-surface-secondary px-3 py-1.5 text-xs font-semibold text-text-primary"
+            >
+              {t.profile.makeMainProfile}
+            </button>
+          )}
+        </div>
+      )}
+
+      <AnimatePresence>
+        {isEditing && editData && (
+          <motion.div
+            initial={{ height: 0, opacity: 0 }}
+            animate={{ height: 'auto', opacity: 1 }}
+            exit={{ height: 0, opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="overflow-hidden"
+          >
+            <div className="mt-4 flex flex-col gap-6 border-t border-border pt-4">
+              <StepName data={editData} update={onUpdateEditData} />
+              <StepDiet data={editData} update={onUpdateEditData} />
+              <StepAllergies data={editData} update={onUpdateEditData} />
+              <StepHealth data={editData} update={onUpdateEditData} />
+              <StepPickiness data={editData} update={onUpdateEditData} />
+              {needsDislikedIngredientsStep(editData) && (
+                <StepDislikedIngredients data={editData} update={onUpdateEditData} />
+              )}
+              {isOwner && 'goal' in editData && (
+                <>
+                  <StepGoal data={editData} update={onUpdateEditData} />
+                  <StepBiometrics data={editData} update={onUpdateEditData} />
+                </>
+              )}
+              <div className="flex gap-3">
+                <Button variant="secondary" className="flex-1 bg-surface! shadow-sm" onClick={onCancelEdit}>
+                  {t.common.cancel}
+                </Button>
+                <Button className="flex-1" onClick={onSaveEdit}>
+                  {t.common.save}
+                </Button>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
 export function ProfilePage() {
   const { t, locale } = useTranslation();
   const loc = useLocalized();
   const navigate = useNavigate();
 
   const account = useAccountStore((state) => state.getActiveAccount());
-  const setActiveProfile = useAccountStore((state) => state.setActiveProfile);
   const updateProfile = useAccountStore((state) => state.updateProfile);
   const deleteProfile = useAccountStore((state) => state.deleteProfile);
   const updateSettings = useAccountStore((state) => state.updateSettings);
@@ -142,7 +301,9 @@ export function ProfilePage() {
   const historyEntries = useHistoryStore((state) => state.entries);
 
   const [editingId, setEditingId] = useState<string | null>(null);
-  const [editData, setEditData] = useState<OnboardingData | null>(null);
+  const [editData, setEditData] = useState<OwnerOnboardingData | MemberOnboardingData | null>(null);
+  const [editingIsOwner, setEditingIsOwner] = useState(false);
+  const [transferTarget, setTransferTarget] = useState<Profile | null>(null);
   const [deleteTarget, setDeleteTarget] = useState<Profile | null>(null);
   const [redoConfirmOpen, setRedoConfirmOpen] = useState(false);
   const [clearConfirmOpen, setClearConfirmOpen] = useState(false);
@@ -153,9 +314,21 @@ export function ProfilePage() {
 
   const activeProfile = account.profiles.find((p) => p.id === account.activeProfileId) ?? null;
 
+  let household: ReturnType<typeof resolveHousehold> | null = null;
+  try {
+    household = account ? resolveHousehold(account) : null;
+  } catch {
+    household = null; // a broken owner is surfaced as "no household" rather than crashing the page
+  }
+
   const startEdit = (profile: Profile) => {
     setEditingId(profile.id);
-    setEditData(profileToOnboardingData(profile));
+    setEditingIsOwner(profile.role === 'owner');
+    setEditData(
+      profile.role === 'owner' && profile.nutrition
+        ? ownerProfileToOnboardingData(profile as Profile & { nutrition: NonNullable<Profile['nutrition']> })
+        : profileToMemberOnboardingData(profile),
+    );
   };
   const cancelEdit = () => {
     setEditingId(null);
@@ -163,7 +336,7 @@ export function ProfilePage() {
   };
   const saveEdit = () => {
     if (!editingId || !editData) return;
-    updateProfile(editingId, {
+    const memberFields = {
       name: editData.name.trim(),
       avatar: editData.avatar,
       dietaryPreference: editData.dietaryPreference,
@@ -173,17 +346,37 @@ export function ProfilePage() {
       reintroducedFoods: editData.reintroducedFoods,
       pickiness: editData.pickiness,
       dislikedIngredients: editData.dislikedIngredients,
-      goal: editData.goal,
-      sex: editData.sex,
-      age: editData.age,
-      heightCm: editData.heightCm,
-      weightKg: editData.weightKg,
-      activityLevel: editData.activityLevel,
-      dailyCalorieTarget: editData.dailyCalorieTarget,
-    });
+    };
+    if (editingIsOwner && 'goal' in editData) {
+      const isRoleTransfer = household?.owner.id !== editingId;
+      updateProfile(editingId, {
+        ...memberFields,
+        role: 'owner',
+        nutrition: {
+          goal: editData.goal,
+          sex: editData.sex,
+          age: editData.age,
+          heightCm: editData.heightCm,
+          weightKg: editData.weightKg,
+          activityLevel: editData.activityLevel,
+          dailyCalorieTarget: editData.dailyCalorieTarget,
+          macroTargets: { protein: 120, carbs: 220, fat: 70 },
+        },
+      });
+      if (isRoleTransfer && household) {
+        updateProfile(household.owner.id, { role: 'member', nutrition: undefined });
+        useAccountStore.setState((state) => ({
+          accounts: state.accounts.map((acc) =>
+            acc.email === account!.email ? { ...acc, ownerProfileId: editingId } : acc,
+          ),
+        }));
+      }
+    } else {
+      updateProfile(editingId, memberFields);
+    }
     cancelEdit();
   };
-  const updateEditData = (patch: Partial<OnboardingData>) =>
+  const updateEditData = (patch: Partial<OwnerOnboardingData> | Partial<MemberOnboardingData>) =>
     setEditData((prev) => (prev ? { ...prev, ...patch } : prev));
 
   const confirmDelete = () => {
@@ -219,9 +412,9 @@ export function ProfilePage() {
     navigate('/');
   };
 
-  const recentHistory = [...historyEntries]
-    .filter((entry) => entry.profileId === activeProfile?.id)
-    .sort((a, b) => b.date.localeCompare(a.date));
+  // History is household-wide (HistoryEntry no longer carries a profileId — see
+  // types/plan.ts#HistoryEntry and useHistoryStore's v2 migration), so it's shown unfiltered.
+  const recentHistory = [...historyEntries].sort((a, b) => b.date.localeCompare(a.date));
 
   return (
     <div className="relative flex min-h-svh flex-col pb-8">
@@ -248,114 +441,55 @@ export function ProfilePage() {
       <div className="mx-auto flex w-full max-w-md flex-col gap-8 px-4 pt-6">
         {/* Profiles */}
         <section className="flex flex-col gap-3">
-          <SectionLabel>{t.profile.profilesSection}</SectionLabel>
+          <SectionLabel>{t.profile.youSection}</SectionLabel>
+          {household && (
+            <ProfileCard
+              key={household.owner.id}
+              profile={household.owner}
+              isOwner
+              isEditing={editingId === household.owner.id}
+              editData={editingId === household.owner.id ? editData : null}
+              onStartEdit={() => startEdit(household!.owner)}
+              onCancelEdit={cancelEdit}
+              onSaveEdit={saveEdit}
+              onUpdateEditData={updateEditData}
+              onDelete={undefined}
+              t={t}
+              loc={loc}
+            />
+          )}
+        </section>
 
-          {account.profiles.map((profile) => {
-            const isActive = profile.id === account.activeProfileId;
-            const isEditing = editingId === profile.id;
-
-            return (
-              <div
-                key={profile.id}
-                className={`rounded-2xl border-2 p-4 shadow-sm transition-colors ${
-                  isActive ? 'border-brand-primary bg-brand-primary-light/40' : 'border-transparent bg-surface'
-                }`}
-              >
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setActiveProfile(profile.id)}
-                    className="flex flex-1 items-center gap-3 text-left"
-                  >
-                    <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-brand-primary-light text-2xl shadow-sm ring-2 ring-white/70">
-                      {profile.avatar}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-sm font-semibold text-text-primary">
-                        {profile.name.trim() || t.profile.noProfileName}
-                      </p>
-                      <p className="text-xs text-text-secondary">{t.dietOptions[profile.dietaryPreference]}</p>
-                      {(profile.allergies.length > 0 || profile.healthConditions.length > 0) && (
-                        <div className="mt-1.5 flex flex-wrap gap-1">
-                          {profile.allergies.length > 0 && (
-                            <span className="rounded-full bg-surface-secondary px-2 py-0.5 text-[11px] font-medium text-text-secondary">
-                              ⚠️ {profile.allergies.length} {t.profile.allergiesCount}
-                            </span>
-                          )}
-                          {profile.healthConditions.map((condition) => (
-                            <span
-                              key={condition}
-                              className="rounded-full bg-brand-secondary-light px-2 py-0.5 text-[11px] font-medium text-brand-secondary"
-                            >
-                              {t.conditionLabels[CONDITION_LABEL_KEY[condition]]}
-                            </span>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => (isEditing ? cancelEdit() : startEdit(profile))}
-                    aria-label={t.profile.edit}
-                    aria-pressed={isEditing}
-                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full transition-colors ${
-                      isEditing ? 'bg-brand-primary-light text-brand-primary' : 'text-text-secondary hover:bg-surface-secondary'
-                    }`}
-                  >
-                    <Pencil size={18} />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setDeleteTarget(profile)}
-                    aria-label={t.profile.deleteProfile}
-                    disabled={account.profiles.length <= 1}
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-danger transition-colors hover:bg-danger/10 disabled:cursor-not-allowed disabled:opacity-30"
-                  >
-                    <Trash2 size={18} />
-                  </button>
-                </div>
-
-                <AnimatePresence>
-                  {isEditing && editData && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.2 }}
-                      className="overflow-hidden"
-                    >
-                      <div className="mt-4 flex flex-col gap-6 border-t border-border pt-4">
-                        <StepName data={editData} update={updateEditData} />
-                        <StepDiet data={editData} update={updateEditData} />
-                        <StepAllergies data={editData} update={updateEditData} />
-                        <StepHealth data={editData} update={updateEditData} />
-                        <StepPickiness data={editData} update={updateEditData} />
-                        {needsDislikedIngredientsStep(editData) && (
-                          <StepDislikedIngredients data={editData} update={updateEditData} />
-                        )}
-                        <StepGoal data={editData} update={updateEditData} />
-                        <StepBiometrics data={editData} update={updateEditData} />
-                        <div className="flex gap-3">
-                          <Button
-                            variant="secondary"
-                            className="flex-1 bg-surface! shadow-sm"
-                            onClick={cancelEdit}
-                          >
-                            {t.common.cancel}
-                          </Button>
-                          <Button className="flex-1" onClick={saveEdit}>
-                            {t.common.save}
-                          </Button>
-                        </div>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-            );
-          })}
+        <section className="flex flex-col gap-3">
+          <div className="flex items-center justify-between">
+            <SectionLabel>{t.profile.householdSection}</SectionLabel>
+            <button
+              type="button"
+              onClick={() => navigate('/onboarding/member')}
+              className="flex items-center gap-1 text-xs font-semibold text-brand-primary"
+            >
+              <Plus size={14} strokeWidth={2.5} />
+              {t.profile.addMember}
+            </button>
+          </div>
+          {(household?.members ?? []).map((profile) => (
+            <ProfileCard
+              key={profile.id}
+              profile={profile}
+              isOwner={false}
+              isEditing={editingId === profile.id}
+              editData={editingId === profile.id ? editData : null}
+              onStartEdit={() => startEdit(profile)}
+              onCancelEdit={cancelEdit}
+              onSaveEdit={saveEdit}
+              onUpdateEditData={updateEditData}
+              onDelete={() => setDeleteTarget(profile)}
+              onMakeMain={() => setTransferTarget(profile)}
+              onPickFavorites={() => navigate(`/swipe-intro?member=${profile.id}`)}
+              t={t}
+              loc={loc}
+            />
+          ))}
         </section>
 
         {/* Preferences */}
@@ -588,6 +722,47 @@ export function ProfilePage() {
         }
       >
         {t.profile.clearConfirm}
+      </Modal>
+
+      <Modal
+        isOpen={transferTarget !== null}
+        onClose={() => setTransferTarget(null)}
+        title={t.profile.makeMainProfileConfirmTitle}
+        actions={
+          <>
+            <Button variant="secondary" className="bg-surface! shadow-sm" onClick={() => setTransferTarget(null)}>
+              {t.common.cancel}
+            </Button>
+            <Button
+              onClick={() => {
+                if (!transferTarget) return;
+                startEdit(transferTarget);
+                setEditingIsOwner(true); // opens the edit form with the owner fields (goal/biometrics) required
+                setEditData((prev) =>
+                  prev
+                    ? ({
+                        ...prev,
+                        goal: 'maintain',
+                        sex: 'other',
+                        age: 30,
+                        heightCm: 170,
+                        weightKg: 70,
+                        activityLevel: 'moderate',
+                        dailyCalorieTarget: 2000,
+                        numberOfPeople: 2,
+                        mealsPerDay: 3,
+                      } as OwnerOnboardingData)
+                    : prev,
+                );
+                setTransferTarget(null);
+              }}
+            >
+              {t.profile.makeMainProfileNeedsInfo}
+            </Button>
+          </>
+        }
+      >
+        {t.profile.makeMainProfileConfirmBody.replace('{name}', transferTarget?.name || '')}
       </Modal>
     </div>
   );
