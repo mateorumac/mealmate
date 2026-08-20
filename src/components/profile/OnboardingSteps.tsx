@@ -70,8 +70,9 @@ const DEFAULT_HEIGHT_CM = 170;
 const DEFAULT_WEIGHT_KG = 70;
 const DEFAULT_ACTIVITY_LEVEL: ActivityLevel = 'moderate';
 
-/** The profile + account-settings fields collected across the onboarding wizard. */
-export interface OnboardingData {
+/** Constraint fields every profile (owner or member) collects — the shorter member wizard stops
+ * here. */
+export interface MemberOnboardingData {
   name: string;
   avatar: string;
   avatarColor: string;
@@ -82,6 +83,11 @@ export interface OnboardingData {
   reintroducedFoods: string[];
   pickiness: Pickiness;
   dislikedIngredients: string[];
+}
+
+/** Adds the goal/biometrics/household fields only the owner wizard collects — nutrition lives
+ * only on the owner (see types/account.ts#Profile.nutrition). */
+export interface OwnerOnboardingData extends MemberOnboardingData {
   goal: Goal;
   sex: Sex;
   age: number;
@@ -93,7 +99,7 @@ export interface OnboardingData {
   mealsPerDay: number;
 }
 
-export const DEFAULT_ONBOARDING_DATA: OnboardingData = {
+export const DEFAULT_MEMBER_ONBOARDING_DATA: MemberOnboardingData = {
   name: '',
   avatar: '🙂',
   avatarColor: '#2d9f6f',
@@ -104,6 +110,10 @@ export const DEFAULT_ONBOARDING_DATA: OnboardingData = {
   reintroducedFoods: [],
   pickiness: 'normal',
   dislikedIngredients: [],
+};
+
+export const DEFAULT_OWNER_ONBOARDING_DATA: OwnerOnboardingData = {
+  ...DEFAULT_MEMBER_ONBOARDING_DATA,
   goal: 'maintain',
   sex: DEFAULT_SEX,
   age: DEFAULT_AGE,
@@ -122,9 +132,14 @@ export const DEFAULT_ONBOARDING_DATA: OnboardingData = {
   mealsPerDay: 3,
 };
 
-export interface StepProps {
-  data: OnboardingData;
-  update: (patch: Partial<OnboardingData>) => void;
+export interface MemberStepProps {
+  data: MemberOnboardingData;
+  update: (patch: Partial<MemberOnboardingData>) => void;
+}
+
+export interface OwnerStepProps {
+  data: OwnerOnboardingData;
+  update: (patch: Partial<OwnerOnboardingData>) => void;
 }
 
 function toggleInArray<T>(list: T[], value: T): T[] {
@@ -142,7 +157,7 @@ const COLOR_OPTIONS = [
   '#14b8a6', '#ec4899', '#6366f1', '#b45309', '#06b6d4', '#65a30d',
 ];
 
-export function StepName({ data, update }: StepProps) {
+export function StepName({ data, update }: MemberStepProps) {
   const { t } = useTranslation();
 
   return (
@@ -249,7 +264,7 @@ const DIET_BORDER: Record<DietaryPreference, string> = {
   paleo: 'rgba(220, 38, 38, 0.28)',
 };
 
-export function StepDiet({ data, update }: StepProps) {
+export function StepDiet({ data, update }: MemberStepProps) {
   const { t } = useTranslation();
   const diets: DietaryPreference[] = ['omnivore', 'vegetarian', 'vegan', 'pescatarian', 'keto', 'paleo'];
 
@@ -356,7 +371,7 @@ const ALLERGEN_GRADIENT: Record<Allergen, string> = {
   sesame: 'linear-gradient(155deg, #f3e8cf, #dcc48f)',
 };
 
-export function StepAllergies({ data, update }: StepProps) {
+export function StepAllergies({ data, update }: MemberStepProps) {
   const { t } = useTranslation();
   const allAllergens = Object.keys(allergens) as Allergen[];
   const noAllergies = data.allergies.length === 0;
@@ -554,7 +569,7 @@ function HealthConditionTile({
   );
 }
 
-export function StepHealth({ data, update }: StepProps) {
+export function StepHealth({ data, update }: MemberStepProps) {
   const { t } = useTranslation();
   const loc = useLocalized();
   const allConditions: HealthCondition[] = [
@@ -572,7 +587,7 @@ export function StepHealth({ data, update }: StepProps) {
 
   const toggleCondition = (condition: HealthCondition) => {
     const next = toggleInArray(data.healthConditions, condition);
-    const patch: Partial<OnboardingData> = { healthConditions: next };
+    const patch: Partial<MemberOnboardingData> = { healthConditions: next };
     if (condition === 'hashimoto' && !next.includes('hashimoto')) {
       patch.hashimotoMode = undefined;
       patch.reintroducedFoods = [];
@@ -719,7 +734,7 @@ const PICKINESS_LEVELS: {
   },
 ];
 
-export function StepPickiness({ data, update }: StepProps) {
+export function StepPickiness({ data, update }: MemberStepProps) {
   const { t } = useTranslation();
 
   return (
@@ -785,11 +800,11 @@ export function StepPickiness({ data, update }: StepProps) {
 // --- Step 5b: Disliked ingredients (shown only when the user isn't "not picky") --------
 
 /** Whether the disliked-ingredients step applies and shouldn't be skipped during navigation. */
-export function needsDislikedIngredientsStep(data: OnboardingData): boolean {
+export function needsDislikedIngredientsStep(data: MemberOnboardingData): boolean {
   return data.pickiness !== 'normal';
 }
 
-export function StepDislikedIngredients({ data, update }: StepProps) {
+export function StepDislikedIngredients({ data, update }: MemberStepProps) {
   const { t } = useTranslation();
   const loc = useLocalized();
 
@@ -892,7 +907,7 @@ const GOAL_OPTIONS: {
   },
 ];
 
-export function StepGoal({ data, update }: StepProps) {
+export function StepGoal({ data, update }: OwnerStepProps) {
   const { t } = useTranslation();
 
   return (
@@ -981,7 +996,7 @@ const ACTIVITY_LEVEL_META: {
   },
 ];
 
-export function StepBiometrics({ data, update }: StepProps) {
+export function StepBiometrics({ data, update }: OwnerStepProps) {
   const { t } = useTranslation();
 
   // The calorie target auto-recomputes as biometrics/goal change, unless the user has
@@ -1133,7 +1148,7 @@ const HOUSEHOLD_BORDER = 'rgba(2, 90, 57, 0.22)';
 
 const MEAL_COUNTS = [3, 4, 5];
 
-export function StepHousehold({ data, update }: StepProps) {
+export function StepHousehold({ data, update }: OwnerStepProps) {
   const { t } = useTranslation();
 
   return (
