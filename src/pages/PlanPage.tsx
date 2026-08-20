@@ -226,20 +226,20 @@ export function PlanPage() {
             <button
               type="button"
               onClick={() => setProfileMenuOpen((open) => !open)}
-              className="flex items-center gap-1 rounded-full bg-surface py-1 pl-1 pr-2 shadow-sm ring-1 ring-border/70 transition-shadow hover:shadow-md"
+              className="flex items-center gap-1.5 rounded-full bg-surface py-1.5 pl-1.5 pr-3 shadow-sm ring-1 ring-border/70 transition-shadow hover:shadow-md"
               aria-label={t.plan.cookingFor}
             >
-              <div className="flex -space-x-1.5">
+              <div className="flex -space-x-2">
                 {(household?.all ?? []).slice(0, 4).map((profile) => (
                   <span
                     key={profile.id}
-                    className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-primary-light text-sm leading-none ring-2 ring-surface"
+                    className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-primary-light text-base leading-none ring-2 ring-surface"
                   >
                     {profile.avatar}
                   </span>
                 ))}
               </div>
-              <span className="max-w-20 truncate text-[13px] font-semibold text-text-primary">
+              <span className="max-w-24 truncate text-sm font-semibold text-text-primary">
                 {household?.owner.name}
               </span>
             </button>
@@ -251,11 +251,11 @@ export function PlanPage() {
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.95, y: -4 }}
                   transition={{ duration: 0.15, ease: [0.32, 0.72, 0, 1] }}
-                  className="absolute right-1 top-full z-20 mt-2 w-max max-w-56 origin-top-right rounded-2xl border border-border bg-surface p-1.5 shadow-xl"
+                  className="absolute right-1 top-full z-20 mt-2 w-max max-w-56 origin-top-right rounded-2xl border border-border bg-surface p-1 shadow-xl"
                 >
                   {household.all.map((profile) => (
-                    <div key={profile.id} className="flex items-center gap-2 whitespace-nowrap rounded-full py-1 pl-1 pr-3 text-sm font-semibold text-text-primary">
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-surface-secondary text-base leading-none">
+                    <div key={profile.id} className="flex items-center gap-1.5 whitespace-nowrap rounded-full py-0.5 pl-0.5 pr-2.5 text-[13px] font-semibold text-text-primary">
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-surface-secondary text-xs leading-none">
                         {profile.avatar}
                       </span>
                       <span className="truncate">{profile.name || '—'}</span>
