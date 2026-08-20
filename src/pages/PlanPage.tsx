@@ -14,9 +14,8 @@ import { Toast } from '../components/ui/Toast';
 import { resolveHousehold, householdSignature } from '../engine/household';
 import type { Household } from '../engine/household';
 import { dailyCalorieTarget } from '../engine/nutritionCalculator';
-import { generateWeeklyPlan } from '../engine/planGenerator';
-import { passesHardConstraints } from '../engine/recipeFilter';
-import { healthFilters } from '../data/healthFilters';
+import { generateWeeklyPlan, resolveHashimotoMode, resolveReintroducedFoods } from '../engine/planGenerator';
+import { diagnoseHardConstraintFailure } from '../engine/recipeFilter';
 import { useLocalized } from '../hooks/useLocalized';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useMergedRecipes } from '../hooks/useMergedRecipes';
@@ -26,26 +25,18 @@ import { useCustomRecipeStore } from '../stores/useCustomRecipeStore';
 import { useHistoryStore } from '../stores/useHistoryStore';
 import { usePlanStore } from '../stores/usePlanStore';
 import type { Translations } from '../i18n/translations';
-import type { DietaryPreference } from '../types/common';
 import type { MealPlan, PlannedMeal } from '../types/plan';
 import type { Recipe } from '../types/recipe';
 import { resolveWeekStart } from '../utils/dates';
 
-/** Same restrictiveness ladder as recipeFilter.ts#DIET_RANK/DIET_SATISFIES — duplicated here
- * (rather than exported from recipeFilter.ts, which is out of scope for this fix) purely to
- * diagnose *which* hard-constraint check a recipe failed, for the conflict badge/toast. */
-const DIET_RANK: DietaryPreference[] = ['vegan', 'vegetarian', 'pescatarian', 'omnivore'];
-const DIET_SATISFIES: Partial<Record<DietaryPreference, DietaryPreference[]>> = {
-  vegan: ['vegan'],
-  vegetarian: ['vegan', 'vegetarian'],
-  pescatarian: ['vegan', 'vegetarian', 'pescatarian'],
-};
-
 /**
- * Finds the reason a recipe fails the household's hard constraints, naming both the offending
- * allergen and the household member it belongs to — shared by the per-render conflict badge
- * (`conflictFor`) and the locked-meal pre-scan toast in `handleRegenerate` so both surfaces name
- * the same real allergen/member instead of leaving the `{allergen}` template token unsubstituted.
+ * Finds the reason a recipe fails the household's hard constraints, naming both the specific
+ * reason and the household member responsible where one is determinable — shared by the
+ * per-render conflict badge (`conflictFor`) and the locked-meal pre-scan toast in
+ * `handleRegenerate` so both surfaces agree. Delegates the actual diagnosis to
+ * `diagnoseHardConstraintFailure` (the engine's own hard-constraint gate) rather than keeping a
+ * second copy of that logic here, so this can never silently diverge from what actually got the
+ * recipe excluded.
  */
 function findConflict(
   recipe: Recipe,
@@ -54,73 +45,34 @@ function findConflict(
   reintroducedFoods: string[],
   t: Translations,
 ): { reason: string; profileName: string } | undefined {
-  if (passesHardConstraints(recipe, household.all, hashimotoMode, reintroducedFoods)) {
-    return undefined;
-  }
+  const failure = diagnoseHardConstraintFailure(recipe, household.all, hashimotoMode, reintroducedFoods);
+  if (!failure) return undefined;
 
-  // 1. Allergen — recipe contains an allergen matching some profile's allergies/intolerances.
-  const offendingAllergen = recipe.allergens.find((allergen) =>
-    household.all.some((p) => p.allergies.includes(allergen) || p.intolerances.includes(allergen)),
-  );
-  if (offendingAllergen) {
-    const offendingProfile = household.all.find(
-      (p) => p.allergies.includes(offendingAllergen) || p.intolerances.includes(offendingAllergen),
-    );
-    return {
-      reason: t.plan.conflictBadge.split(' — ')[0].replace('{allergen}', offendingAllergen),
-      profileName: offendingProfile?.name ?? '',
-    };
-  }
-
-  // 2. Diet — recipe's dietaryTags don't satisfy the household's most-restrictive dietaryPreference
-  // (mirrors recipeFilter.ts#mostRestrictiveDiet/DIET_SATISFIES). This is a household-wide
-  // constraint, not one person's alone, but we still name whichever profile set that requirement
-  // when there's exactly one such profile, cheaply, rather than re-deriving true attribution.
-  const requiredDiet = DIET_RANK.find((diet) => household.all.some((p) => p.dietaryPreference === diet)) ?? null;
-  if (requiredDiet && requiredDiet !== 'omnivore') {
-    const satisfyingTags = DIET_SATISFIES[requiredDiet] ?? [];
-    if (!satisfyingTags.some((tag) => recipe.dietaryTags.includes(tag))) {
-      const dietProfile = household.all.find((p) => p.dietaryPreference === requiredDiet);
+  switch (failure.type) {
+    case 'allergen': {
+      const offendingProfile = household.all.find(
+        (p) => p.allergies.includes(failure.allergen) || p.intolerances.includes(failure.allergen),
+      );
       return {
-        reason: t.plan.conflictDiet,
-        profileName: dietProfile?.name ?? '',
+        reason: t.plan.conflictBadge.split(' — ')[0].replace('{allergen}', failure.allergen),
+        profileName: offendingProfile?.name ?? '',
       };
     }
-  }
-
-  // 3. Hashimoto/AIP — recipe fails the strict/moderate Hashimoto filter (mirrors
-  // recipeFilter.ts's hashimotoMode branch). Name whichever profile actually has hashimoto.
-  if (hashimotoMode === 'strict') {
-    if (!recipe.aipCompatible) {
+    case 'diet': {
+      // A household-wide constraint (the most restrictive diet across everyone), not one
+      // person's alone — name whichever non-omnivore profile set it, if there's one to point to.
+      const dietProfile = household.all.find((p) => p.dietaryPreference !== 'omnivore');
+      return { reason: t.plan.conflictDiet, profileName: dietProfile?.name ?? '' };
+    }
+    case 'hashimoto': {
       const hashimotoProfile = household.all.find((p) => p.healthConditions.includes('hashimoto'));
       return { reason: t.plan.conflictHashimoto, profileName: hashimotoProfile?.name ?? '' };
     }
-  } else if (hashimotoMode === 'moderate') {
-    const failsModerate =
-      recipe.allergens.includes('gluten') ||
-      (recipe.nightshadeIngredients.length > 0 &&
-        !recipe.nightshadeIngredients.every((ing) => reintroducedFoods.map((f) => f.toLowerCase()).includes(ing.toLowerCase())));
-    if (failsModerate) {
-      const hashimotoProfile = household.all.find((p) => p.healthConditions.includes('hashimoto'));
-      return { reason: t.plan.conflictHashimoto, profileName: hashimotoProfile?.name ?? '' };
-    }
-  }
-
-  // 4. Other health condition — recipe fails some healthFilters[condition] check. Name whichever
-  // profile has that condition, if exactly determinable; otherwise a generic, profile-less reason.
-  const activeHealthConditions = new Set(
-    household.all.flatMap((p) => p.healthConditions).filter((c) => c !== 'hashimoto'),
-  );
-  for (const condition of activeHealthConditions) {
-    if (!healthFilters[condition](recipe)) {
-      const conditionProfile = household.all.find((p) => p.healthConditions.includes(condition));
+    case 'health': {
+      const conditionProfile = household.all.find((p) => p.healthConditions.includes(failure.condition));
       return { reason: t.plan.conflictHealth, profileName: conditionProfile?.name ?? '' };
     }
   }
-
-  // Fell through every diagnosable case (shouldn't normally happen since
-  // passesHardConstraints already failed) — report generically rather than guessing a profile.
-  return { reason: t.plan.conflictHealth, profileName: '' };
 }
 
 /** Rebuilds a fresh plan for the same week but keeps every meal the user had locked. */
@@ -198,13 +150,11 @@ export function PlanPage() {
     const customRecipes = useCustomRecipeStore.getState().recipes;
 
     // Locked-meal safety pre-scan: name any lock the current household will force generateWeeklyPlan
-    // to drop, before regenerating — see Global Constraints' "Ruling (locked-meal toast)".
-    const hashimotoMode = household.all.some((p) => p.hashimotoMode === 'strict')
-      ? 'strict'
-      : household.all.some((p) => p.hashimotoMode === 'moderate')
-        ? 'moderate'
-        : undefined;
-    const reintroducedFoods = [...new Set(household.all.flatMap((p) => p.reintroducedFoods ?? []))];
+    // to drop, before regenerating — see Global Constraints' "Ruling (locked-meal toast)". Uses
+    // the same resolveHashimotoMode/resolveReintroducedFoods generateWeeklyPlan itself derives
+    // from, so this pre-scan can never disagree with what the engine actually does moments later.
+    const hashimotoMode = resolveHashimotoMode(household.all);
+    const reintroducedFoods = resolveReintroducedFoods(household.all);
     const droppedMeals: { name: string; reason: string; profileName: string }[] = [];
     for (const day of plan.days) {
       for (const meal of day.meals) {
@@ -244,12 +194,8 @@ export function PlanPage() {
     pageRef.current?.closest('main')?.scrollTo({ top: 0, left: 0 });
   };
 
-  const hashimotoModeForConflicts = household?.all.some((p) => p.hashimotoMode === 'strict')
-    ? 'strict'
-    : household?.all.some((p) => p.hashimotoMode === 'moderate')
-      ? 'moderate'
-      : undefined;
-  const reintroducedFoodsForConflicts = household ? [...new Set(household.all.flatMap((p) => p.reintroducedFoods ?? []))] : [];
+  const hashimotoModeForConflicts = household ? resolveHashimotoMode(household.all) : undefined;
+  const reintroducedFoodsForConflicts = household ? resolveReintroducedFoods(household.all) : [];
 
   function conflictFor(meal: PlannedMeal): { reason: string; profileName: string } | undefined {
     if (!household) return undefined;

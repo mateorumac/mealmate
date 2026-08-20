@@ -48,8 +48,11 @@ function getMealSlots(mealsPerDay: number): MealType[] {
   return ['breakfast', 'snack', 'lunch', 'snack', 'dinner'];
 }
 
-/** Most restrictive Hashimoto mode across profiles: strict beats moderate beats none. */
-function resolveHashimotoMode(profiles: Profile[]): 'strict' | 'moderate' | undefined {
+/** Most restrictive Hashimoto mode across profiles: strict beats moderate beats none. Exported so
+ * UI code needing the same household-wide mode (PlanPage's conflict diagnosis, SwapSheet's
+ * candidate filtering) shares this single definition instead of each keeping its own copy that
+ * can silently drift from the engine's actual behavior. */
+export function resolveHashimotoMode(profiles: Profile[]): 'strict' | 'moderate' | undefined {
   if (profiles.some((p) => p.hashimotoMode === 'strict')) return 'strict';
   if (profiles.some((p) => p.hashimotoMode === 'moderate')) return 'moderate';
   return undefined;
@@ -66,7 +69,9 @@ function fallbackHashimotoModes(mode: 'strict' | 'moderate' | undefined): ('stri
   return [];
 }
 
-function resolveReintroducedFoods(profiles: Profile[]): string[] {
+/** Union of every reintroduced food across profiles — exported for the same reason as
+ * `resolveHashimotoMode` above. */
+export function resolveReintroducedFoods(profiles: Profile[]): string[] {
   return [...new Set(profiles.flatMap((p) => p.reintroducedFoods ?? []))];
 }
 

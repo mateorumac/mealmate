@@ -4,6 +4,7 @@ import { BottomSheet } from '../ui/BottomSheet';
 import { dailyCalorieCeiling, dailyCalorieTarget, dailyProteinTarget, remainingTargetPerSlot } from '../../engine/nutritionCalculator';
 import { filterRecipes } from '../../engine/recipeFilter';
 import { resolveHousehold } from '../../engine/household';
+import { resolveHashimotoMode, resolveReintroducedFoods } from '../../engine/planGenerator';
 import { scoreRecipe } from '../../engine/recipeScorer';
 import { preferSnackSized } from '../../engine/slotSizing';
 import { useLocalized } from '../../hooks/useLocalized';
@@ -54,14 +55,11 @@ export function SwapSheet({ isOpen, onClose, plan, meal, dayDate }: SwapSheetPro
     if (!plan || !meal || !dayDate || !household) return [];
 
     const profiles = household.all;
-    const hashimotoMode = profiles.some(
-      (p) => p.healthConditions.includes('hashimoto') && p.hashimotoMode === 'strict',
-    )
-      ? 'strict'
-      : profiles.some((p) => p.healthConditions.includes('hashimoto') && p.hashimotoMode === 'moderate')
-        ? 'moderate'
-        : undefined;
-    const reintroducedFoods = [...new Set(profiles.flatMap((p) => p.reintroducedFoods ?? []))];
+    // Same resolveHashimotoMode/resolveReintroducedFoods generateWeeklyPlan itself uses — this
+    // used to be a hand-rolled copy that additionally required healthConditions to include
+    // 'hashimoto', which could disagree with the engine's actual (hashimotoMode-only) behavior.
+    const hashimotoMode = resolveHashimotoMode(profiles);
+    const reintroducedFoods = resolveReintroducedFoods(profiles);
 
     const pool = preferSnackSized(
       filterRecipes(allRecipes, profiles, recentRecipeIds, hashimotoMode, reintroducedFoods).filter(

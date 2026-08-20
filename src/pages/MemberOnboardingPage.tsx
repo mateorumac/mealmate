@@ -62,7 +62,7 @@ export function MemberOnboardingPage() {
   };
 
   const handleFinish = () => {
-    const { createProfile } = useAccountStore.getState();
+    const { createProfile, getActiveAccount, updateSettings } = useAccountStore.getState();
     const newProfileId = nanoid();
     createProfile({
       id: newProfileId,
@@ -79,6 +79,15 @@ export function MemberOnboardingPage() {
       // No `nutrition` — createDefaultProfile()'s member shape already omits it, and this task
       // must not add one (see types/account.ts#Profile.nutrition).
     });
+
+    // numberOfPeople defaults to profiles.length on each household change but stays
+    // user-overridable — only ever bumped *up* to cover the new member, never forced down, so an
+    // owner who already raised it for a non-profiled child (etc.) never gets overridden.
+    const account = getActiveAccount();
+    if (account) {
+      updateSettings({ numberOfPeople: Math.max(account.settings.numberOfPeople, account.profiles.length) });
+    }
+
     navigate('/app/profile');
   };
 

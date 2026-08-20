@@ -2,7 +2,7 @@ import { healthFilters } from '../data/healthFilters';
 import { AIP_NIGHTSHADES } from '../data/aip-exclusions';
 import { pickyIngredients } from '../data/pickyIngredients';
 import type { Profile } from '../types/account';
-import type { DietaryPreference } from '../types/common';
+import type { DietaryPreference, HealthCondition } from '../types/common';
 import type { Recipe } from '../types/recipe';
 
 /** Restrictiveness ranking, most restrictive first. Keto/paleo are not part of this ladder. */
@@ -44,11 +44,66 @@ function recipeHasNightshade(recipe: Recipe): boolean {
   );
 }
 
+/** Which hard constraint a recipe fails, and enough detail to name the responsible household
+ * member — the single source of truth for both `passesHardConstraints` (a yes/no gate) and any
+ * UI that needs to explain *why* a recipe was excluded (conflict badges, locked-meal-dropped
+ * toasts). Keeping one function that both derive from means the gate and its explanation can
+ * never quietly diverge, the way two independent copies of this logic eventually would. */
+export type HardConstraintFailure =
+  | { type: 'allergen'; allergen: Recipe['allergens'][number] }
+  | { type: 'diet' }
+  | { type: 'hashimoto' }
+  | { type: 'health'; condition: HealthCondition };
+
 /**
- * The subset of filterRecipes' checks that the spec calls "hard constraints" — allergens, diet,
- * Hashimoto/AIP mode, and other health conditions. Deliberately excludes disliked
- * recipes/ingredients and history, which are preference/variety concerns, not safety ones. Used
- * both by filterRecipes (candidate generation) and by planGenerator's locked-meal validation and
+ * Diagnoses which hard constraint (if any) a recipe fails against a household — allergens, diet,
+ * Hashimoto/AIP mode, and other health conditions, in that priority order. Deliberately excludes
+ * disliked recipes/ingredients and history, which are preference/variety concerns, not safety
+ * ones. Returns `null` when the recipe passes every check.
+ */
+export function diagnoseHardConstraintFailure(
+  recipe: Recipe,
+  profiles: Profile[],
+  hashimotoMode?: 'strict' | 'moderate',
+  reintroducedFoods: string[] = [],
+): HardConstraintFailure | null {
+  const allergenUnion = new Set(profiles.flatMap((p) => [...p.allergies, ...p.intolerances]));
+  const offendingAllergen = recipe.allergens.find((allergen) => allergenUnion.has(allergen));
+  if (offendingAllergen) return { type: 'allergen', allergen: offendingAllergen };
+
+  const requiredDiet = mostRestrictiveDiet(profiles);
+  if (requiredDiet && requiredDiet !== 'omnivore') {
+    const satisfyingTags = DIET_SATISFIES[requiredDiet] ?? [];
+    if (!satisfyingTags.some((tag) => recipe.dietaryTags.includes(tag))) return { type: 'diet' };
+  }
+
+  if (hashimotoMode === 'strict') {
+    if (!recipe.aipCompatible) return { type: 'hashimoto' };
+  } else if (hashimotoMode === 'moderate') {
+    if (recipe.allergens.includes('gluten')) return { type: 'hashimoto' };
+    if (recipeHasNightshade(recipe)) {
+      const reintroduced = new Set(reintroducedFoods.map((f) => f.toLowerCase()));
+      const allReintroduced = recipe.nightshadeIngredients.length
+        ? recipe.nightshadeIngredients.every((ing) => reintroduced.has(ing.toLowerCase()))
+        : false;
+      if (!allReintroduced) return { type: 'hashimoto' };
+    }
+  }
+
+  const activeHealthConditions = new Set(
+    profiles.flatMap((p) => p.healthConditions).filter((c) => c !== 'hashimoto'),
+  );
+  for (const condition of activeHealthConditions) {
+    if (!healthFilters[condition](recipe)) return { type: 'health', condition };
+  }
+
+  return null;
+}
+
+/**
+ * The subset of filterRecipes' checks that the spec calls "hard constraints" — see
+ * `diagnoseHardConstraintFailure`, which this is a thin yes/no wrapper around. Used both by
+ * filterRecipes (candidate generation) and by planGenerator's locked-meal validation and
  * PlanPage's stale-plan conflict badges (both need exactly the safety subset, nothing else).
  */
 export function passesHardConstraints(
@@ -57,37 +112,7 @@ export function passesHardConstraints(
   hashimotoMode?: 'strict' | 'moderate',
   reintroducedFoods: string[] = [],
 ): boolean {
-  const allergenUnion = new Set(profiles.flatMap((p) => [...p.allergies, ...p.intolerances]));
-  const requiredDiet = mostRestrictiveDiet(profiles);
-  const activeHealthConditions = new Set(
-    profiles.flatMap((p) => p.healthConditions).filter((c) => c !== 'hashimoto'),
-  );
-  const reintroduced = new Set(reintroducedFoods.map((f) => f.toLowerCase()));
-
-  if (recipe.allergens.some((allergen) => allergenUnion.has(allergen))) return false;
-
-  if (requiredDiet && requiredDiet !== 'omnivore') {
-    const satisfyingTags = DIET_SATISFIES[requiredDiet] ?? [];
-    if (!satisfyingTags.some((tag) => recipe.dietaryTags.includes(tag))) return false;
-  }
-
-  if (hashimotoMode === 'strict') {
-    if (!recipe.aipCompatible) return false;
-  } else if (hashimotoMode === 'moderate') {
-    if (recipe.allergens.includes('gluten')) return false;
-    if (recipeHasNightshade(recipe)) {
-      const allReintroduced = recipe.nightshadeIngredients.length
-        ? recipe.nightshadeIngredients.every((ing) => reintroduced.has(ing.toLowerCase()))
-        : false;
-      if (!allReintroduced) return false;
-    }
-  }
-
-  for (const condition of activeHealthConditions) {
-    if (!healthFilters[condition](recipe)) return false;
-  }
-
-  return true;
+  return diagnoseHardConstraintFailure(recipe, profiles, hashimotoMode, reintroducedFoods) === null;
 }
 
 /**

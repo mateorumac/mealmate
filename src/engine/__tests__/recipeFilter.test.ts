@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { filterRecipes } from '../recipeFilter';
+import { diagnoseHardConstraintFailure, filterRecipes, passesHardConstraints } from '../recipeFilter';
 import type { Profile } from '../../types/account';
 import type { Recipe } from '../../types/recipe';
 
@@ -81,5 +81,64 @@ describe('filterRecipes (household)', () => {
     const result = filterRecipes([omnivoreRecipe, veganRecipe], [owner, veganMember], new Set());
 
     expect(result.map((r) => r.id)).toEqual(['vegan']);
+  });
+});
+
+describe('diagnoseHardConstraintFailure', () => {
+  it('agrees with passesHardConstraints on every check (single source of truth)', () => {
+    const profiles = [makeProfile({ id: 'owner1', role: 'owner', allergies: ['dairy'] })];
+    const recipe = makeRecipe({ allergens: ['dairy'] });
+    expect(diagnoseHardConstraintFailure(recipe, profiles)).toEqual({ type: 'allergen', allergen: 'dairy' });
+    expect(passesHardConstraints(recipe, profiles)).toBe(false);
+  });
+
+  it('returns null for a recipe that passes every check', () => {
+    const profiles = [makeProfile()];
+    expect(diagnoseHardConstraintFailure(makeRecipe(), profiles)).toBeNull();
+  });
+
+  it('diagnoses a moderate-Hashimoto nightshade failure detected only via ingredient-text matching (not the nightshadeIngredients array)', () => {
+    // This is the exact case that used to slip through a hand-duplicated diagnostic in
+    // PlanPage.tsx: a recipe whose `nightshadeIngredients` array is empty (so a naive check
+    // based only on that array's length sees "no nightshades"), but whose ingredient list
+    // contains a real nightshade the AIP_NIGHTSHADES regex catches via text matching (mirroring
+    // recipeHasNightshade's fallback path). passesHardConstraints must fail it, and
+    // diagnoseHardConstraintFailure must report it as a 'hashimoto' failure, not silently pass
+    // or report the wrong reason.
+    const profiles = [
+      makeProfile({ id: 'owner1', role: 'owner', healthConditions: ['hashimoto'], hashimotoMode: 'moderate' }),
+    ];
+    const recipe = makeRecipe({
+      nightshadeIngredients: [], // empty — the array-based check alone would miss this
+      ingredients: [{ name: { hr: 'rajčica', en: 'tomato' }, amount: 2, unit: 'pcs' }],
+    });
+
+    expect(passesHardConstraints(recipe, profiles, 'moderate', [])).toBe(false);
+    expect(diagnoseHardConstraintFailure(recipe, profiles, 'moderate', [])).toEqual({ type: 'hashimoto' });
+  });
+
+  it('passes a moderate-Hashimoto nightshade recipe once every text-matched nightshade is reintroduced', () => {
+    const profiles = [
+      makeProfile({ id: 'owner1', role: 'owner', healthConditions: ['hashimoto'], hashimotoMode: 'moderate' }),
+    ];
+    const recipe = makeRecipe({
+      nightshadeIngredients: ['tomato'],
+      ingredients: [{ name: { hr: 'rajčica', en: 'tomato' }, amount: 2, unit: 'pcs' }],
+    });
+
+    expect(diagnoseHardConstraintFailure(recipe, profiles, 'moderate', ['tomato'])).toBeNull();
+  });
+
+  it('diagnoses a diet failure', () => {
+    const profiles = [makeProfile({ id: 'owner1', role: 'owner', dietaryPreference: 'vegan' })];
+    const recipe = makeRecipe({ dietaryTags: ['omnivore'] });
+    expect(diagnoseHardConstraintFailure(recipe, profiles)).toEqual({ type: 'diet' });
+  });
+
+  it('diagnoses a non-Hashimoto health-condition failure', () => {
+    const profiles = [makeProfile({ id: 'owner1', role: 'owner', healthConditions: ['celiac'] })];
+    const glutenRecipe = makeRecipe({ allergens: ['gluten'] });
+    const failure = diagnoseHardConstraintFailure(glutenRecipe, profiles);
+    expect(failure).toEqual({ type: 'health', condition: 'celiac' });
   });
 });
