@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { Heart, PartyPopper, X } from 'lucide-react';
 import { nanoid } from 'nanoid';
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { SwipeStack } from '../components/swipe/SwipeStack';
 import type { SwipeDirection } from '../components/swipe/SwipeCard';
 import { SwipeProgress } from '../components/swipe/SwipeProgress';
@@ -75,7 +75,16 @@ function buildSwipeQueue(profile: Profile | null): Recipe[] {
 export function SwipeOnboardingPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
-  const profile = useAccountStore((state) => state.getActiveProfile());
+  const [searchParams] = useSearchParams();
+  const memberProfileId = searchParams.get('member');
+  // Member mode swipes for a specific household member (reached from ProfilePage's "pick
+  // favorites" card); owner mode (no ?member=) swipes for the account's active profile during
+  // first-time onboarding, exactly as before.
+  const profile = useAccountStore((state) =>
+    memberProfileId
+      ? (state.getActiveAccount()?.profiles.find((p) => p.id === memberProfileId) ?? null)
+      : state.getActiveProfile(),
+  );
   const [queue] = useState<Recipe[]>(() => buildSwipeQueue(profile));
   const [swipeCount, setSwipeCount] = useState(0);
   const [pendingDirection, setPendingDirection] = useState<SwipeDirection | null>(null);
@@ -95,8 +104,10 @@ export function SwipeOnboardingPage() {
 
   const handleDecision = (recipe: Recipe, direction: SwipeDirection) => {
     const liked = direction === 'like';
-    const { getActiveProfile, updateProfile } = useAccountStore.getState();
-    const current = getActiveProfile();
+    const { getActiveAccount, updateProfile } = useAccountStore.getState();
+    const current = memberProfileId
+      ? (getActiveAccount()?.profiles.find((p) => p.id === memberProfileId) ?? null)
+      : useAccountStore.getState().getActiveProfile();
     if (!current) return;
 
     const swipeHistory = [
@@ -127,36 +138,30 @@ export function SwipeOnboardingPage() {
     setSwipeCount((count) => count + 1);
   };
 
-  /** Builds and stores the plan for the given week-start, then hands off to the plan screen. */
+  /** Builds and stores the plan for the given week-start, then hands off to the plan screen.
+   * Member mode never reaches this — see handleGeneratePlan. */
   const finalizePlan = (weekStart: Date) => {
-    const { getActiveAccount, getActiveProfile, updateProfile } = useAccountStore.getState();
+    const { getActiveAccount, updateProfile, getHousehold } = useAccountStore.getState();
     const account = getActiveAccount();
-    const currentProfile = getActiveProfile();
-    if (!account || !currentProfile) return;
+    const ownerProfile = useAccountStore.getState().getOwnerProfile();
+    if (!account || !ownerProfile) return;
 
-    updateProfile(currentProfile.id, {
+    updateProfile(ownerProfile.id, {
       hasCompletedSwipeOnboarding: true,
       swipeOnboardingCount: swipeCount,
     });
 
-    const refreshedProfile = useAccountStore.getState().getActiveProfile()!;
+    const household = getHousehold();
+    if (!household) return;
     const recentRecipeIds = useHistoryStore.getState().getRecentRecipeIds(14);
     const customRecipes = useCustomRecipeStore.getState().recipes;
-    const plan = generateWeeklyPlan(
-      account,
-      [refreshedProfile],
-      allRecipes,
-      recentRecipeIds,
-      weekStart,
-      customRecipes,
-    );
+    const plan = generateWeeklyPlan(household, allRecipes, recentRecipeIds, weekStart, customRecipes);
 
     usePlanStore.getState().setPlan(plan);
 
     const entries = plan.days.flatMap((day) =>
       day.meals.map((meal) => ({
         id: nanoid(),
-        profileId: refreshedProfile.id,
         recipeId: meal.recipeId,
         mealType: meal.mealType,
         date: day.date,
@@ -167,12 +172,29 @@ export function SwipeOnboardingPage() {
     navigate('/app/plan');
   };
 
+  /** Member mode's finish: mark this member's swipe deck complete and go straight back to
+   * ProfilePage. Deliberately does not call generateWeeklyPlan or write history entries — the
+   * plan is account-scoped now, and a member's tastes are a scoring input for the *next*
+   * generation, not a reason to regenerate immediately. */
+  const finishMemberSwipes = () => {
+    if (!memberProfileId) return;
+    useAccountStore.getState().updateProfile(memberProfileId, {
+      hasCompletedSwipeOnboarding: true,
+      swipeOnboardingCount: swipeCount,
+    });
+    navigate('/app/profile');
+  };
+
   /**
    * If today already is the account's configured start day, the "start today" and "start on
    * the start day" anchors are the same date — just generate. Otherwise ask which one to use,
    * since starting on the start day means jumping ahead to its *next* occurrence, not today.
    */
   const handleGeneratePlan = () => {
+    if (memberProfileId) {
+      finishMemberSwipes();
+      return;
+    }
     const account = useAccountStore.getState().getActiveAccount();
     if (!account) return;
 

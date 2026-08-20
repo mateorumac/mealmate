@@ -142,6 +142,7 @@ export interface Translations {
     addRecipe: string;
     noCustomRecipes: string;
     discoverTitle: string;
+    memberModeDone: string;
   };
   plan: {
     weeklyPlan: string;
@@ -475,6 +476,7 @@ export const translations: Record<'hr' | 'en', Translations> = {
       addRecipe: 'Dodaj recept',
       noCustomRecipes: 'Još nemaš vlastitih recepata. Dodirni + da dodaš svoj prvi.',
       discoverTitle: 'Otkrij recepte',
+      memberModeDone: 'Spremljeno! {name} ima svoje omiljene okuse.',
     },
     plan: {
       weeklyPlan: 'Tjedni plan',
@@ -806,6 +808,7 @@ export const translations: Record<'hr' | 'en', Translations> = {
       addRecipe: 'Add Recipe',
       noCustomRecipes: "You haven't added any recipes yet. Tap + to add your first.",
       discoverTitle: 'Discover Recipes',
+      memberModeDone: "Saved! {name} now has their own flavor picks.",
     },
     plan: {
       weeklyPlan: 'Weekly Plan',
