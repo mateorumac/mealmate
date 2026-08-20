@@ -168,6 +168,12 @@ export interface Translations {
     cookTime: string;
     noSwapOptions: string;
     swapTitle: string;
+    cookingFor: string;
+    staleTitle: string;
+    staleBody: string;
+    staleRegenerate: string;
+    conflictBadge: string;
+    lockDropped: string;
   };
   recipe: {
     ingredients: string;
@@ -503,6 +509,12 @@ export const translations: Record<'hr' | 'en', Translations> = {
       cookTime: 'Kuhanje',
       noSwapOptions: 'Nema dostupnih zamjena',
       swapTitle: 'Zamijeni obrok',
+      cookingFor: 'Kuhamo za',
+      staleTitle: 'Domaćinstvo se promijenilo',
+      staleBody: 'Regeneriraj plan za ovaj tjedan da odgovara trenutnom domaćinstvu?',
+      staleRegenerate: 'Regeneriraj',
+      conflictBadge: 'sadrži {allergen} — {name}',
+      lockDropped: 'Zaključani obrok "{name}" uklonjen ({reason}) i zamijenjen novim.',
     },
     recipe: {
       ingredients: 'Sastojci',
@@ -835,6 +847,12 @@ export const translations: Record<'hr' | 'en', Translations> = {
       cookTime: 'Cook Time',
       noSwapOptions: 'No swap options available',
       swapTitle: 'Swap Meal',
+      cookingFor: 'Cooking for',
+      staleTitle: 'Your household changed',
+      staleBody: "Regenerate this week's plan to match your current household?",
+      staleRegenerate: 'Regenerate',
+      conflictBadge: 'contains {allergen} — {name}',
+      lockDropped: 'Locked meal "{name}" removed ({reason}) and replaced.',
     },
     recipe: {
       ingredients: 'Ingredients',

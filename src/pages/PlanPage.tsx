@@ -1,6 +1,6 @@
 import { format } from 'date-fns';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronDown, RefreshCw } from 'lucide-react';
+import { AlertTriangle, RefreshCw } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { DaySelector } from '../components/plan/DaySelector';
@@ -10,7 +10,11 @@ import { SwapSheet } from '../components/plan/SwapSheet';
 import { WeeklyPlanDesktop } from '../components/plan/WeeklyPlanDesktop';
 import { Button } from '../components/ui/Button';
 import { Modal } from '../components/ui/Modal';
+import { Toast } from '../components/ui/Toast';
+import { resolveHousehold, householdSignature } from '../engine/household';
+import { dailyCalorieTarget } from '../engine/nutritionCalculator';
 import { generateWeeklyPlan } from '../engine/planGenerator';
+import { passesHardConstraints } from '../engine/recipeFilter';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useMergedRecipes } from '../hooks/useMergedRecipes';
 import { useTranslation } from '../hooks/useTranslation';
@@ -47,7 +51,6 @@ export function PlanPage() {
 
   const account = useAccountStore((state) => state.getActiveAccount());
   const activeProfile = useAccountStore((state) => state.getActiveProfile());
-  const setActiveProfile = useAccountStore((state) => state.setActiveProfile);
   const plan = usePlanStore((state) => state.getActivePlan());
   const lockMeal = usePlanStore((state) => state.lockMeal);
   const unlockMeal = usePlanStore((state) => state.unlockMeal);
@@ -58,6 +61,10 @@ export function PlanPage() {
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [regenerateOpen, setRegenerateOpen] = useState(false);
   const pageRef = useRef<HTMLDivElement>(null);
+
+  const household = useMemo(() => (account ? resolveHousehold(account) : null), [account]);
+  const [lockDroppedToastMessage, setLockDroppedToastMessage] = useState('');
+  const [lockDroppedToastVisible, setLockDroppedToastVisible] = useState(false);
 
   const today = format(new Date(), 'yyyy-MM-dd');
   const activeDate = selectedDate ?? (plan?.days.some((d) => d.date === today) ? today : plan?.days[0]?.date ?? null);
@@ -73,23 +80,41 @@ export function PlanPage() {
   };
 
   const handleRegenerate = () => {
-    if (!account || !plan) return;
-    const profiles = useAccountStore.getState().getAllActiveProfiles();
+    if (!account || !plan || !household) return;
     const recentRecipeIds = useHistoryStore.getState().getRecentRecipeIds(14);
     const customRecipes = useCustomRecipeStore.getState().recipes;
+
+    // Locked-meal safety pre-scan: name any lock the current household will force generateWeeklyPlan
+    // to drop, before regenerating — see Global Constraints' "Ruling (locked-meal toast)".
+    const hashimotoMode = household.all.some((p) => p.hashimotoMode === 'strict')
+      ? 'strict'
+      : household.all.some((p) => p.hashimotoMode === 'moderate')
+        ? 'moderate'
+        : undefined;
+    const reintroducedFoods = [...new Set(household.all.flatMap((p) => p.reintroducedFoods ?? []))];
+    const droppedNames: string[] = [];
+    for (const day of plan.days) {
+      for (const meal of day.meals) {
+        if (!meal.locked) continue;
+        const recipe = recipesById.get(meal.recipeId);
+        if (recipe && !passesHardConstraints(recipe, household.all, hashimotoMode, reintroducedFoods)) {
+          droppedNames.push(recipe.name.en);
+        }
+      }
+    }
+    if (droppedNames.length > 0) {
+      setLockDroppedToastMessage(
+        t.plan.lockDropped.replace('{name}', droppedNames[0]).replace('{reason}', t.plan.conflictBadge.split(' — ')[0]),
+      );
+      setLockDroppedToastVisible(true);
+      setTimeout(() => setLockDroppedToastVisible(false), 3500);
+    }
+
     // Anchored to today, not the old plan.weekStartDate — regenerating mid-week should produce a
     // full fresh 7-day window starting from the day the button was pressed, not re-roll days
     // that have already elapsed.
     const weekStart = resolveWeekStart(account.settings.planStartDay, { startFromToday: true });
-    const fresh = generateWeeklyPlan(
-      account,
-      profiles,
-      allRecipes,
-      recentRecipeIds,
-      weekStart,
-      customRecipes,
-      plan,
-    );
+    const fresh = generateWeeklyPlan(household, allRecipes, recentRecipeIds, weekStart, customRecipes, plan);
     usePlanStore.getState().setPlan(applyLockedMeals(plan, fresh));
     setRegenerateOpen(false);
     // The fresh week now starts today, so drop any stale day selection (it may point past the
@@ -99,6 +124,32 @@ export function PlanPage() {
     setSelectedDate(null);
     pageRef.current?.closest('main')?.scrollTo({ top: 0, left: 0 });
   };
+
+  const hashimotoModeForConflicts = household?.all.some((p) => p.hashimotoMode === 'strict')
+    ? 'strict'
+    : household?.all.some((p) => p.hashimotoMode === 'moderate')
+      ? 'moderate'
+      : undefined;
+  const reintroducedFoodsForConflicts = household ? [...new Set(household.all.flatMap((p) => p.reintroducedFoods ?? []))] : [];
+
+  function conflictFor(meal: PlannedMeal): { reason: string; profileName: string } | undefined {
+    if (!household) return undefined;
+    const recipe = recipesById.get(meal.recipeId);
+    if (!recipe) return undefined;
+    if (passesHardConstraints(recipe, household.all, hashimotoModeForConflicts, reintroducedFoodsForConflicts)) {
+      return undefined;
+    }
+    const offendingAllergen = recipe.allergens.find((allergen) =>
+      household.all.some((p) => p.allergies.includes(allergen) || p.intolerances.includes(allergen)),
+    );
+    const offendingProfile = offendingAllergen
+      ? household.all.find((p) => p.allergies.includes(offendingAllergen) || p.intolerances.includes(offendingAllergen))
+      : household.all[0];
+    return {
+      reason: t.plan.conflictBadge.split(' — ')[0].replace('{allergen}', offendingAllergen ?? ''),
+      profileName: offendingProfile?.name ?? '',
+    };
+  }
 
   if (!account || !activeProfile) return null;
 
@@ -122,48 +173,41 @@ export function PlanPage() {
             <button
               type="button"
               onClick={() => setProfileMenuOpen((open) => !open)}
-              className="flex items-center gap-2 rounded-full bg-surface py-1 pl-1 pr-3 shadow-sm ring-1 ring-border/70 transition-shadow hover:shadow-md"
+              className="flex items-center gap-1.5 rounded-full bg-surface py-1 pl-1 pr-3 shadow-sm ring-1 ring-border/70 transition-shadow hover:shadow-md"
+              aria-label={t.plan.cookingFor}
             >
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-primary-light text-base leading-none">
-                {activeProfile.avatar}
+              <div className="flex -space-x-2">
+                {(household?.all ?? []).slice(0, 4).map((profile) => (
+                  <span
+                    key={profile.id}
+                    className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-primary-light text-base leading-none ring-2 ring-surface"
+                  >
+                    {profile.avatar}
+                  </span>
+                ))}
+              </div>
+              <span className="max-w-32 truncate text-sm font-semibold text-text-primary">
+                {t.plan.cookingFor} {household?.owner.name}
+                {household && household.members.length > 0 ? ` · ${household.members.length + 1}` : ''}
               </span>
-              <span className="max-w-24 truncate text-sm font-semibold text-text-primary">
-                {activeProfile.name}
-              </span>
-              <ChevronDown
-                size={14}
-                className={`text-text-tertiary transition-transform duration-200 ${profileMenuOpen ? 'rotate-180' : ''}`}
-              />
             </button>
 
             <AnimatePresence>
-              {profileMenuOpen && (
+              {profileMenuOpen && household && (
                 <motion.div
                   initial={{ opacity: 0, scale: 0.95, y: -4 }}
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.95, y: -4 }}
                   transition={{ duration: 0.15, ease: [0.32, 0.72, 0, 1] }}
-                  className="absolute right-0 top-full z-20 mt-2 w-max max-w-56 origin-top-right rounded-2xl border border-border bg-surface p-1.5 shadow-xl"
+                  className="absolute right-4 top-full z-20 mt-2 w-max max-w-56 origin-top-right rounded-2xl border border-border bg-surface p-1.5 shadow-xl"
                 >
-                  {account.profiles.map((profile) => (
-                    <button
-                      key={profile.id}
-                      type="button"
-                      onClick={() => {
-                        setActiveProfile(profile.id);
-                        setProfileMenuOpen(false);
-                      }}
-                      className={`flex w-full items-center gap-2 whitespace-nowrap rounded-full py-1 pl-1 pr-3 text-sm font-semibold ${
-                        profile.id === account.activeProfileId
-                          ? 'bg-brand-primary-light text-brand-primary'
-                          : 'text-text-primary hover:bg-surface-secondary'
-                      }`}
-                    >
+                  {household.all.map((profile) => (
+                    <div key={profile.id} className="flex items-center gap-2 whitespace-nowrap rounded-full py-1 pl-1 pr-3 text-sm font-semibold text-text-primary">
                       <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-surface-secondary text-base leading-none">
                         {profile.avatar}
                       </span>
                       <span className="truncate">{profile.name || '—'}</span>
-                    </button>
+                    </div>
                   ))}
                 </motion.div>
               )}
@@ -179,6 +223,20 @@ export function PlanPage() {
           />
         )}
       </header>
+
+      {household &&
+        (plan.householdSignature === undefined || plan.householdSignature !== householdSignature(household)) && (
+          <div className="mx-4 mt-4 flex items-start gap-3 rounded-2xl border border-amber-300/60 bg-amber-50 p-4 text-sm text-amber-900">
+            <AlertTriangle size={18} strokeWidth={2.25} className="mt-0.5 shrink-0" />
+            <div className="flex-1">
+              <p className="font-semibold">{t.plan.staleTitle}</p>
+              <p className="mt-0.5 text-amber-800">{t.plan.staleBody}</p>
+            </div>
+            <Button size="sm" onClick={() => setRegenerateOpen(true)}>
+              {t.plan.staleRegenerate}
+            </Button>
+          </div>
+        )}
 
       {isDesktop ? (
         <WeeklyPlanDesktop
@@ -206,6 +264,7 @@ export function PlanPage() {
                   recipe={recipesById.get(meal.recipeId)}
                   onSwap={() => setSwapTarget({ meal, dayDate: selectedDay.date })}
                   onToggleLock={() => handleToggleLock(meal)}
+                  conflict={conflictFor(meal)}
                 />
               </motion.div>
             ))}
@@ -216,7 +275,7 @@ export function PlanPage() {
               <NutritionSummary
                 meals={selectedDay.meals}
                 recipes={allRecipes}
-                goalCalories={activeProfile.dailyCalorieTarget || undefined}
+                goalCalories={household ? dailyCalorieTarget(household) || undefined : undefined}
               />
             </div>
           )}
@@ -259,6 +318,8 @@ export function PlanPage() {
       >
         {t.plan.regenerateWarning}
       </Modal>
+
+      <Toast message={lockDroppedToastMessage} visible={lockDroppedToastVisible} />
     </div>
   );
 }

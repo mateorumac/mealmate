@@ -1,4 +1,4 @@
-import { BicepsFlexed, Clock, Flame, Lock, RefreshCw, Unlock } from 'lucide-react';
+import { AlertTriangle, BicepsFlexed, Clock, Flame, Lock, RefreshCw, Unlock } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { RecipeThumb } from '../recipe/RecipeThumb';
 import { useLocalized } from '../../hooks/useLocalized';
@@ -11,9 +11,12 @@ interface MealCardProps {
   recipe: Recipe | undefined;
   onSwap: () => void;
   onToggleLock: () => void;
+  /** Set when this meal now fails a household hard constraint (see PlanPage's per-render
+   * conflict scan) — surfaced as a red badge naming the reason and the member. */
+  conflict?: { reason: string; profileName: string };
 }
 
-export function MealCard({ meal, recipe, onSwap, onToggleLock }: MealCardProps) {
+export function MealCard({ meal, recipe, onSwap, onToggleLock, conflict }: MealCardProps) {
   const loc = useLocalized();
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -26,7 +29,14 @@ export function MealCard({ meal, recipe, onSwap, onToggleLock }: MealCardProps) 
   return (
     // Same layered-shadow + hairline-ring depth language as the rest of the plan screen
     // (NutritionSummary's card, the sticky header) instead of the flat default shadow-sm.
-    <div className="flex items-center gap-3 rounded-2xl bg-surface p-3 shadow-[0_10px_20px_-14px_rgba(15,23,42,0.35)] ring-1 ring-border/60">
+    <div className="flex flex-col gap-2 rounded-2xl bg-surface p-3 shadow-[0_10px_20px_-14px_rgba(15,23,42,0.35)] ring-1 ring-border/60">
+      {conflict && (
+        <div className="flex items-center gap-1.5 rounded-full bg-danger/10 px-2.5 py-1 text-[11px] font-semibold text-danger">
+          <AlertTriangle size={12} strokeWidth={2.5} className="shrink-0" />
+          <span className="truncate">{conflict.reason} — {conflict.profileName}</span>
+        </div>
+      )}
+      <div className="flex items-center gap-3">
       <button
         type="button"
         onClick={() => navigate(`/recipe/${recipe.id}`, { state: { backgroundLocation: location } })}
@@ -83,6 +93,7 @@ export function MealCard({ meal, recipe, onSwap, onToggleLock }: MealCardProps) 
         >
           {meal.locked ? <Lock size={16} /> : <Unlock size={16} />}
         </button>
+      </div>
       </div>
     </div>
   );

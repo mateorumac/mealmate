@@ -1,13 +1,9 @@
 import { BicepsFlexed, Clock, Flame } from 'lucide-react';
 import { useMemo } from 'react';
 import { BottomSheet } from '../ui/BottomSheet';
-import {
-  averageDailyCalorieCeiling,
-  averageDailyCalorieTarget,
-  averageDailyProteinTarget,
-  remainingTargetPerSlot,
-} from '../../engine/nutritionCalculator';
+import { dailyCalorieCeiling, dailyCalorieTarget, dailyProteinTarget, remainingTargetPerSlot } from '../../engine/nutritionCalculator';
 import { filterRecipes } from '../../engine/recipeFilter';
+import { resolveHousehold } from '../../engine/household';
 import { scoreRecipe } from '../../engine/recipeScorer';
 import { preferSnackSized } from '../../engine/slotSizing';
 import { useLocalized } from '../../hooks/useLocalized';
@@ -35,7 +31,7 @@ export function SwapSheet({ isOpen, onClose, plan, meal, dayDate }: SwapSheetPro
   const { t } = useTranslation();
   const loc = useLocalized();
   const account = useAccountStore((state) => state.getActiveAccount());
-  const profiles = useAccountStore((state) => state.getAllActiveProfiles());
+  const household = useMemo(() => (account ? resolveHousehold(account) : null), [account]);
   const swapMeal = usePlanStore((state) => state.swapMeal);
   const { recipes: allRecipes, recipesById } = useMergedRecipes();
   // Subscribe to the raw entries array (stable reference) rather than calling
@@ -48,8 +44,9 @@ export function SwapSheet({ isOpen, onClose, plan, meal, dayDate }: SwapSheetPro
   );
 
   const alternatives = useMemo<Recipe[]>(() => {
-    if (!plan || !meal || !dayDate || !account || profiles.length === 0) return [];
+    if (!plan || !meal || !dayDate || !household) return [];
 
+    const profiles = household.all;
     const hashimotoMode = profiles.some(
       (p) => p.healthConditions.includes('hashimoto') && p.hashimotoMode === 'strict',
     )
@@ -91,14 +88,14 @@ export function SwapSheet({ isOpen, onClose, plan, meal, dayDate }: SwapSheetPro
         },
         { calories: 0, protein: 0 },
       );
-    const calorieTarget = remainingTargetPerSlot(averageDailyCalorieTarget(profiles), otherMealsTotals.calories, 1);
-    const proteinTarget = remainingTargetPerSlot(averageDailyProteinTarget(profiles), otherMealsTotals.protein, 1);
+    const calorieTarget = remainingTargetPerSlot(dailyCalorieTarget(household), otherMealsTotals.calories, 1);
+    const proteinTarget = remainingTargetPerSlot(dailyProteinTarget(household), otherMealsTotals.protein, 1);
 
     // Never suggest a swap that would push the day over its calorie ceiling when an option
-    // exists that wouldn't — same hard rule generation follows (see averageDailyCalorieCeiling).
+    // exists that wouldn't — same hard rule generation follows (see dailyCalorieCeiling).
     // Only fall back to over-ceiling options if literally nothing in the pool fits, so the
     // sheet doesn't end up with nothing to offer.
-    const calorieBudget = averageDailyCalorieCeiling(profiles) - otherMealsTotals.calories;
+    const calorieBudget = dailyCalorieCeiling(household) - otherMealsTotals.calories;
     const withinBudget = pool.filter((recipe) => recipe.nutrition.calories <= calorieBudget);
     const scoringPool = withinBudget.length > 0 ? withinBudget : pool;
 
@@ -110,7 +107,7 @@ export function SwapSheet({ isOpen, onClose, plan, meal, dayDate }: SwapSheetPro
       .sort((a, b) => b.score - a.score)
       .slice(0, ALTERNATIVE_COUNT)
       .map((entry) => entry.recipe);
-  }, [plan, meal, dayDate, account, profiles, recentRecipeIds, allRecipes, recipesById]);
+  }, [plan, meal, dayDate, household, recentRecipeIds, allRecipes, recipesById]);
 
   const handleSelect = (recipe: Recipe) => {
     if (!plan || !meal || !dayDate) return;

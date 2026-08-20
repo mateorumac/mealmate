@@ -3,15 +3,6 @@ import type { NutritionInfo, Recipe } from '../types/recipe';
 import type { PlannedMeal } from '../types/plan';
 import type { Household } from './household';
 
-/** A profile shape minimal enough to reuse for both the real `Profile` type and lightweight
- * targets elsewhere — only what calorie/protein target math actually needs. */
-interface TargetableProfile {
-  weightKg: number;
-  goal: Goal;
-  dailyCalorieTarget: number;
-  activityLevel: ActivityLevel;
-}
-
 /** TDEE = BMR × activity multiplier — from sedentary (little/no exercise) to active (6-7x/week). */
 const ACTIVITY_MULTIPLIERS: Record<ActivityLevel, number> = {
   sedentary: 1.2,
@@ -93,31 +84,10 @@ export function calculateProteinTarget(profile: { weightKg: number; goal: Goal; 
   return Math.round(profile.weightKg * PROTEIN_G_PER_KG[profile.goal] * ACTIVITY_PROTEIN_MULTIPLIERS[profile.activityLevel]);
 }
 
-/** @deprecated Use dailyCalorieTarget(household) — averaging across the household was the bug
- * this model replaces. Removed once every caller has moved to Household (see Task 9). */
-export function averageDailyCalorieTarget(profiles: TargetableProfile[]): number {
-  if (profiles.length === 0) return 0;
-  return profiles.reduce((sum, p) => sum + p.dailyCalorieTarget, 0) / profiles.length;
-}
-
-/** @deprecated Use dailyProteinTarget(household). */
-export function averageDailyProteinTarget(profiles: TargetableProfile[]): number {
-  if (profiles.length === 0) return 0;
-  return profiles.reduce((sum, p) => sum + calculateProteinTarget(p), 0) / profiles.length;
-}
-
 /** A plan's calorie total should never exceed its target — except for a profile actively trying
  * to gain weight/muscle, where a modest surplus is the point, capped at 200 kcal so "gaining"
  * doesn't become "no ceiling at all". */
 const GAIN_WEIGHT_SURPLUS_CAP = 200;
-
-/** @deprecated Use dailyCalorieCeiling(household). */
-export function averageDailyCalorieCeiling(profiles: TargetableProfile[]): number {
-  const target = averageDailyCalorieTarget(profiles);
-  if (target <= 0) return 0;
-  const allowsSurplus = profiles.some((p) => p.goal === 'gain-muscle');
-  return target + (allowsSurplus ? GAIN_WEIGHT_SURPLUS_CAP : 0);
-}
 
 /** The plan's daily calorie target: the owner's target, full stop — members never dilute it. */
 export function dailyCalorieTarget(household: Household): number {
