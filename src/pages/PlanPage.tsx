@@ -222,24 +222,24 @@ export function PlanPage() {
         <div className="flex items-center justify-between px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
           <h1 className="font-cursive text-3xl text-text-primary">{t.plan.weeklyPlan}</h1>
 
-          <div className="relative">
+          <div className="relative -mr-1">
             <button
               type="button"
               onClick={() => setProfileMenuOpen((open) => !open)}
-              className="flex items-center gap-1.5 rounded-full bg-surface py-1 pl-1 pr-3 shadow-sm ring-1 ring-border/70 transition-shadow hover:shadow-md"
+              className="flex items-center gap-1 rounded-full bg-surface py-1 pl-1 pr-2 shadow-sm ring-1 ring-border/70 transition-shadow hover:shadow-md"
               aria-label={t.plan.cookingFor}
             >
-              <div className="flex -space-x-2">
+              <div className="flex -space-x-1.5">
                 {(household?.all ?? []).slice(0, 4).map((profile) => (
                   <span
                     key={profile.id}
-                    className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-primary-light text-base leading-none ring-2 ring-surface"
+                    className="flex h-6 w-6 items-center justify-center rounded-full bg-brand-primary-light text-sm leading-none ring-2 ring-surface"
                   >
                     {profile.avatar}
                   </span>
                 ))}
               </div>
-              <span className="max-w-32 truncate text-sm font-semibold text-text-primary">
+              <span className="max-w-20 truncate text-[13px] font-semibold text-text-primary">
                 {household?.owner.name}
               </span>
             </button>
@@ -251,7 +251,7 @@ export function PlanPage() {
                   animate={{ opacity: 1, scale: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.95, y: -4 }}
                   transition={{ duration: 0.15, ease: [0.32, 0.72, 0, 1] }}
-                  className="absolute right-4 top-full z-20 mt-2 w-max max-w-56 origin-top-right rounded-2xl border border-border bg-surface p-1.5 shadow-xl"
+                  className="absolute right-1 top-full z-20 mt-2 w-max max-w-56 origin-top-right rounded-2xl border border-border bg-surface p-1.5 shadow-xl"
                 >
                   {household.all.map((profile) => (
                     <div key={profile.id} className="flex items-center gap-2 whitespace-nowrap rounded-full py-1 pl-1 pr-3 text-sm font-semibold text-text-primary">
@@ -284,19 +284,18 @@ export function PlanPage() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="mx-4 mt-4 flex items-start gap-3 rounded-2xl border-2 border-brand-secondary/25 bg-brand-secondary-light/80 p-4 shadow-[0_14px_28px_-20px_rgba(217,119,6,0.55)] backdrop-blur-sm"
+              // Same white-card + soft-shadow + hairline-ring language as every other card on
+              // this page (MealCard, NutritionSummary) — a solid tinted box read as an outlier
+              // against an otherwise white-card UI, where color is always an accent (an icon
+              // badge, a chip), never a whole surface fill.
+              className="mx-4 mt-4 flex items-start gap-3 rounded-2xl bg-surface p-4 shadow-[0_10px_20px_-14px_rgba(15,23,42,0.35)] ring-1 ring-border/60"
             >
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-secondary/15 text-brand-secondary">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-secondary-light text-brand-secondary">
                 <AlertTriangle size={18} strokeWidth={2.25} />
               </span>
               <div className="min-w-0 flex-1 pt-0.5">
                 <p className="text-sm font-bold text-text-primary">{t.plan.staleTitle}</p>
-                {/* Tinted from the box's own orange hue rather than gray, matching the wizard's
-                    established convention for secondary text on a colored surface (see
-                    OnboardingSteps.tsx's PICKINESS_LEVELS hintColor) — reused here rather than
-                    inventing a new value, and dark enough to clear body-text contrast on this
-                    light surface, unlike the raw brand-secondary token. */}
-                <p className="mt-0.5 text-[13px] leading-snug text-[#8a5a09]">{t.plan.staleBody}</p>
+                <p className="mt-0.5 text-[13px] leading-snug text-text-secondary">{t.plan.staleBody}</p>
                 <Button size="sm" className="mt-3" onClick={() => setRegenerateOpen(true)}>
                   {t.plan.staleRegenerate}
                 </Button>
