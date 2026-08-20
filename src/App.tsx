@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { ResponsiveLayout } from './components/layout/ResponsiveLayout';
 import { DiscoverPage } from './pages/DiscoverPage';
 import { GroceryPage } from './pages/GroceryPage';
+import { MemberOnboardingPage } from './pages/MemberOnboardingPage';
 import { OnboardingPage } from './pages/OnboardingPage';
 import { PlanPage } from './pages/PlanPage';
 import { ProfilePage } from './pages/ProfilePage';
@@ -59,6 +60,7 @@ function App() {
           }
         />
         <Route path="/onboarding" element={<OnboardingPage />} />
+        <Route path="/onboarding/member" element={<MemberOnboardingPage />} />
         <Route path="/swipe-intro" element={<SwipeOnboardingPage />} />
         {!backgroundLocation && <Route path="/recipe/:id" element={<RecipeDetailPage />} />}
 

@@ -3,7 +3,7 @@ import { nanoid } from 'nanoid';
 import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
-  DEFAULT_ONBOARDING_DATA,
+  DEFAULT_OWNER_ONBOARDING_DATA,
   needsDislikedIngredientsStep,
   StepAllergies,
   StepBiometrics,
@@ -14,7 +14,7 @@ import {
   StepHousehold,
   StepName,
   StepPickiness,
-  type OnboardingData,
+  type OwnerOnboardingData,
 } from '../components/profile/OnboardingSteps';
 import { Button } from '../components/ui/Button';
 import { useTranslation } from '../hooks/useTranslation';
@@ -36,7 +36,7 @@ const STEP_COMPONENTS = [
 const TOTAL_STEPS = STEP_COMPONENTS.length;
 
 /** The disliked-ingredients step only applies once the user says they're picky. */
-function isStepSkipped(index: number, data: OnboardingData): boolean {
+function isStepSkipped(index: number, data: OwnerOnboardingData): boolean {
   return STEP_COMPONENTS[index] === StepDislikedIngredients && !needsDislikedIngredientsStep(data);
 }
 
@@ -47,9 +47,9 @@ export function OnboardingPage() {
   const returnTo = (location.state as { returnTo?: string } | null)?.returnTo;
   const [step, setStep] = useState(0);
   const [direction, setDirection] = useState(1);
-  const [data, setData] = useState<OnboardingData>(DEFAULT_ONBOARDING_DATA);
+  const [data, setData] = useState<OwnerOnboardingData>(DEFAULT_OWNER_ONBOARDING_DATA);
 
-  const update = (patch: Partial<OnboardingData>) => setData((prev) => ({ ...prev, ...patch }));
+  const update = (patch: Partial<OwnerOnboardingData>) => setData((prev) => ({ ...prev, ...patch }));
 
   const isNameStepInvalid = step === 0 && data.name.trim() === '';
 
@@ -91,6 +91,7 @@ export function OnboardingPage() {
       id: newProfileId,
       name: data.name.trim(),
       avatar: data.avatar,
+      role: 'owner',
       dietaryPreference: data.dietaryPreference,
       allergies: data.allergies,
       healthConditions: data.healthConditions,
@@ -98,15 +99,23 @@ export function OnboardingPage() {
       reintroducedFoods: data.reintroducedFoods,
       pickiness: data.pickiness,
       dislikedIngredients: data.dislikedIngredients,
-      goal: data.goal,
-      sex: data.sex,
-      age: data.age,
-      heightCm: data.heightCm,
-      weightKg: data.weightKg,
-      activityLevel: data.activityLevel,
-      dailyCalorieTarget: data.dailyCalorieTarget,
+      nutrition: {
+        goal: data.goal,
+        sex: data.sex,
+        age: data.age,
+        heightCm: data.heightCm,
+        weightKg: data.weightKg,
+        activityLevel: data.activityLevel,
+        dailyCalorieTarget: data.dailyCalorieTarget,
+        macroTargets: previousActiveProfile?.nutrition?.macroTargets ?? { protein: 120, carbs: 220, fat: 70 },
+      },
     });
     setActiveProfile(newProfileId);
+    useAccountStore.setState((state) => ({
+      accounts: state.accounts.map((account) =>
+        account.email === previousAccount?.email ? { ...account, ownerProfileId: newProfileId } : account,
+      ),
+    }));
 
     // Clean up the blank placeholder profile created automatically at login.
     if (

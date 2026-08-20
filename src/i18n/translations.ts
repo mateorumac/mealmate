@@ -76,6 +76,9 @@ export interface Translations {
     next: string;
     back: string;
     finish: string;
+    memberIntroTitle: string;
+    memberIntroHint: string;
+    memberFinish: string;
   };
   dietOptions: {
     omnivore: string;
@@ -403,6 +406,9 @@ export const translations: Record<'hr' | 'en', Translations> = {
       next: 'Dalje',
       back: 'Natrag',
       finish: 'Završi',
+      memberIntroTitle: 'Dodaj člana domaćinstva',
+      memberIntroHint: 'Samo njihova ograničenja — alergije, dijeta, zdravstveno stanje. Ciljevi kalorija ostaju na glavnom profilu.',
+      memberFinish: 'Dodaj člana',
     },
     dietOptions: {
       omnivore: 'Svejed',
@@ -734,6 +740,9 @@ export const translations: Record<'hr' | 'en', Translations> = {
       next: 'Next',
       back: 'Back',
       finish: 'Finish',
+      memberIntroTitle: 'Add a household member',
+      memberIntroHint: "Just their constraints — allergies, diet, health conditions. Calorie goals stay on the main profile.",
+      memberFinish: 'Add member',
     },
     dietOptions: {
       omnivore: 'Omnivore',
