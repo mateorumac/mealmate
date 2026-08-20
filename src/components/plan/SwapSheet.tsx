@@ -31,7 +31,14 @@ export function SwapSheet({ isOpen, onClose, plan, meal, dayDate }: SwapSheetPro
   const { t } = useTranslation();
   const loc = useLocalized();
   const account = useAccountStore((state) => state.getActiveAccount());
-  const household = useMemo(() => (account ? resolveHousehold(account) : null), [account]);
+  const household = useMemo(() => {
+    if (!account) return null;
+    try {
+      return resolveHousehold(account);
+    } catch {
+      return null; // a broken owner is surfaced as "no household" rather than crashing the sheet
+    }
+  }, [account]);
   const swapMeal = usePlanStore((state) => state.swapMeal);
   const { recipes: allRecipes, recipesById } = useMergedRecipes();
   // Subscribe to the raw entries array (stable reference) rather than calling

@@ -9,6 +9,7 @@ import { SwipeProgress } from '../components/swipe/SwipeProgress';
 import { Button } from '../components/ui/Button';
 import { Modal } from '../components/ui/Modal';
 import { allRecipes } from '../data/allRecipes';
+import type { Household } from '../engine/household';
 import { generateWeeklyPlan } from '../engine/planGenerator';
 import { filterRecipes } from '../engine/recipeFilter';
 import { useTranslation } from '../hooks/useTranslation';
@@ -151,7 +152,12 @@ export function SwipeOnboardingPage() {
       swipeOnboardingCount: swipeCount,
     });
 
-    const household = getHousehold();
+    let household: Household | null = null;
+    try {
+      household = getHousehold();
+    } catch {
+      household = null; // a broken owner means "nothing to do" here, not a crash
+    }
     if (!household) return;
     const recentRecipeIds = useHistoryStore.getState().getRecentRecipeIds(14);
     const customRecipes = useCustomRecipeStore.getState().recipes;

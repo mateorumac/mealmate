@@ -133,6 +133,13 @@ function readOwnerIdHintFromRawPlans(): string | null {
 }
 
 function migrateAccount(account: LegacyAccountV1, ownerIdHint: string | null): Account {
+  // Defensive fallback for corrupt persisted data: a pathological account with zero profiles has
+  // no owner to derive, so return it unchanged (cast through) rather than let `profiles[0]` throw
+  // during rehydration. The exact recovery shape doesn't matter — this should never happen in
+  // practice — it just must not crash the store.
+  if (account.profiles.length === 0) {
+    return account as unknown as Account;
+  }
   const ownerSource: LegacyProfileV1 =
     (ownerIdHint ? account.profiles.find((p) => p.id === ownerIdHint) : undefined) ??
     account.profiles[0];
@@ -176,7 +183,6 @@ interface AccountState {
   setActiveProfile: (profileId: string) => void;
   getActiveAccount: () => Account | null;
   getActiveProfile: () => Profile | null;
-  getAllActiveProfiles: () => Profile[];
   /** The account's owner profile — throws nothing; returns null only if no account is active. */
   getOwnerProfile: () => Profile | null;
   /** Convenience wrapper around resolveHousehold(getActiveAccount()) for UI code. Returns null
@@ -275,11 +281,6 @@ export const useAccountStore = create<AccountState>()(
         const account = get().getActiveAccount();
         if (!account) return null;
         return account.profiles.find((profile) => profile.id === account.activeProfileId) ?? null;
-      },
-
-      getAllActiveProfiles: () => {
-        const account = get().getActiveAccount();
-        return account ? account.profiles : [];
       },
 
       getOwnerProfile: () => {

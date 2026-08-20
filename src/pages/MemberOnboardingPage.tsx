@@ -62,7 +62,7 @@ export function MemberOnboardingPage() {
   };
 
   const handleFinish = () => {
-    const { createProfile, setActiveProfile } = useAccountStore.getState();
+    const { createProfile } = useAccountStore.getState();
     const newProfileId = nanoid();
     createProfile({
       id: newProfileId,
@@ -79,7 +79,6 @@ export function MemberOnboardingPage() {
       // No `nutrition` — createDefaultProfile()'s member shape already omits it, and this task
       // must not add one (see types/account.ts#Profile.nutrition).
     });
-    setActiveProfile(newProfileId);
     navigate('/app/profile');
   };
 

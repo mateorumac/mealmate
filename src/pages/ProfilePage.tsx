@@ -149,7 +149,6 @@ interface ProfileCardProps {
   onMakeMain?: () => void;
   onPickFavorites?: () => void;
   t: Translations;
-  loc: ReturnType<typeof useLocalized>;
 }
 
 function ProfileCard({
@@ -429,7 +428,7 @@ export function ProfilePage() {
 
           <button
             type="button"
-            onClick={() => navigate('/onboarding', { state: { returnTo: 'profile' } })}
+            onClick={() => navigate('/onboarding/member')}
             className="group flex shrink-0 items-center gap-1.5 rounded-full bg-gradient-to-b from-brand-primary to-brand-forest py-2 pl-3 pr-3.5 text-sm font-semibold text-white shadow-[0_6px_16px_-4px_rgba(2,90,57,0.55)] ring-1 ring-inset ring-white/15 transition-all hover:shadow-[0_8px_20px_-4px_rgba(2,90,57,0.65)] hover:brightness-105 active:scale-[0.97] active:brightness-95"
           >
             <Plus size={16} strokeWidth={2.5} className="shrink-0 transition-transform group-active:rotate-90" />
@@ -455,7 +454,6 @@ export function ProfilePage() {
               onUpdateEditData={updateEditData}
               onDelete={undefined}
               t={t}
-              loc={loc}
             />
           )}
         </section>
@@ -487,7 +485,6 @@ export function ProfilePage() {
               onMakeMain={() => setTransferTarget(profile)}
               onPickFavorites={() => navigate(`/swipe-intro?member=${profile.id}`)}
               t={t}
-              loc={loc}
             />
           ))}
         </section>

@@ -142,7 +142,6 @@ export interface Translations {
     addRecipe: string;
     noCustomRecipes: string;
     discoverTitle: string;
-    memberModeDone: string;
   };
   plan: {
     weeklyPlan: string;
@@ -173,6 +172,9 @@ export interface Translations {
     staleBody: string;
     staleRegenerate: string;
     conflictBadge: string;
+    conflictDiet: string;
+    conflictHashimoto: string;
+    conflictHealth: string;
     lockDropped: string;
   };
   recipe: {
@@ -271,7 +273,6 @@ export interface Translations {
     edit: string;
     allergiesCount: string;
     noProfileName: string;
-    profilesSection: string;
     preferencesSection: string;
     activitySection: string;
     accountSection: string;
@@ -282,7 +283,6 @@ export interface Translations {
     householdSection: string;
     addMember: string;
     pickFavorites: string;
-    pickFavoritesHint: string;
     makeMainProfile: string;
     makeMainProfileConfirmTitle: string;
     makeMainProfileConfirmBody: string;
@@ -491,7 +491,6 @@ export const translations: Record<'hr' | 'en', Translations> = {
       addRecipe: 'Dodaj recept',
       noCustomRecipes: 'Još nemaš vlastitih recepata. Dodirni + da dodaš svoj prvi.',
       discoverTitle: 'Otkrij recepte',
-      memberModeDone: 'Spremljeno! {name} ima svoje omiljene okuse.',
     },
     plan: {
       weeklyPlan: 'Tjedni plan',
@@ -523,6 +522,9 @@ export const translations: Record<'hr' | 'en', Translations> = {
       staleBody: 'Regeneriraj plan za ovaj tjedan da odgovara trenutnom domaćinstvu?',
       staleRegenerate: 'Regeneriraj',
       conflictBadge: 'sadrži {allergen} — {name}',
+      conflictDiet: 'ne odgovara prehrani kućanstva',
+      conflictHashimoto: 'nije prikladno za Hashimoto',
+      conflictHealth: 'više ne odgovara potrebama kućanstva',
       lockDropped: 'Zaključani obrok "{name}" uklonjen ({reason}) i zamijenjen novim.',
     },
     recipe: {
@@ -626,7 +628,6 @@ export const translations: Record<'hr' | 'en', Translations> = {
       edit: 'Uredi',
       allergiesCount: 'alergija',
       noProfileName: 'Bez imena',
-      profilesSection: 'Profili',
       preferencesSection: 'Postavke',
       activitySection: 'Aktivnost i podaci',
       dangerZone: 'Opasna zona',
@@ -634,7 +635,6 @@ export const translations: Record<'hr' | 'en', Translations> = {
       householdSection: 'Domaćinstvo',
       addMember: 'Dodaj člana',
       pickFavorites: 'Odaberi omiljene okuse',
-      pickFavoritesHint: 'Želiš da {name} odabere svoje omiljene okuse?',
       makeMainProfile: 'Postavi kao glavni profil',
       makeMainProfileConfirmTitle: 'Postavi kao glavni profil',
       makeMainProfileConfirmBody: 'Prije prijenosa trebamo {name} cilj i osnovne podatke za izračun kalorija.',
@@ -838,7 +838,6 @@ export const translations: Record<'hr' | 'en', Translations> = {
       addRecipe: 'Add Recipe',
       noCustomRecipes: "You haven't added any recipes yet. Tap + to add your first.",
       discoverTitle: 'Discover Recipes',
-      memberModeDone: "Saved! {name} now has their own flavor picks.",
     },
     plan: {
       weeklyPlan: 'Weekly Plan',
@@ -870,6 +869,9 @@ export const translations: Record<'hr' | 'en', Translations> = {
       staleBody: "Regenerate this week's plan to match your current household?",
       staleRegenerate: 'Regenerate',
       conflictBadge: 'contains {allergen} — {name}',
+      conflictDiet: "doesn't match the household's diet",
+      conflictHashimoto: "isn't Hashimoto-safe",
+      conflictHealth: "no longer matches the household's needs",
       lockDropped: 'Locked meal "{name}" removed ({reason}) and replaced.',
     },
     recipe: {
@@ -972,7 +974,6 @@ export const translations: Record<'hr' | 'en', Translations> = {
       edit: 'Edit',
       allergiesCount: 'allergies',
       noProfileName: 'Unnamed',
-      profilesSection: 'Profiles',
       preferencesSection: 'Preferences',
       activitySection: 'Activity & Data',
       dangerZone: 'Danger Zone',
@@ -980,7 +981,6 @@ export const translations: Record<'hr' | 'en', Translations> = {
       householdSection: 'Household',
       addMember: 'Add member',
       pickFavorites: 'Pick favorite flavors',
-      pickFavoritesHint: 'Want {name} to pick some favorites?',
       makeMainProfile: 'Make this the main profile',
       makeMainProfileConfirmTitle: 'Make this the main profile',
       makeMainProfileConfirmBody: "Before the transfer, we need {name}'s goal and basic biometrics to calculate calories.",

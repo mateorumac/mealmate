@@ -1,7 +1,7 @@
 import { format } from 'date-fns';
 import { AnimatePresence, motion } from 'framer-motion';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { DaySelector } from '../components/plan/DaySelector';
 import { MealCard } from '../components/plan/MealCard';
@@ -16,6 +16,8 @@ import type { Household } from '../engine/household';
 import { dailyCalorieTarget } from '../engine/nutritionCalculator';
 import { generateWeeklyPlan } from '../engine/planGenerator';
 import { passesHardConstraints } from '../engine/recipeFilter';
+import { healthFilters } from '../data/healthFilters';
+import { useLocalized } from '../hooks/useLocalized';
 import { useMediaQuery } from '../hooks/useMediaQuery';
 import { useMergedRecipes } from '../hooks/useMergedRecipes';
 import { useTranslation } from '../hooks/useTranslation';
@@ -24,9 +26,20 @@ import { useCustomRecipeStore } from '../stores/useCustomRecipeStore';
 import { useHistoryStore } from '../stores/useHistoryStore';
 import { usePlanStore } from '../stores/usePlanStore';
 import type { Translations } from '../i18n/translations';
+import type { DietaryPreference } from '../types/common';
 import type { MealPlan, PlannedMeal } from '../types/plan';
 import type { Recipe } from '../types/recipe';
 import { resolveWeekStart } from '../utils/dates';
+
+/** Same restrictiveness ladder as recipeFilter.ts#DIET_RANK/DIET_SATISFIES — duplicated here
+ * (rather than exported from recipeFilter.ts, which is out of scope for this fix) purely to
+ * diagnose *which* hard-constraint check a recipe failed, for the conflict badge/toast. */
+const DIET_RANK: DietaryPreference[] = ['vegan', 'vegetarian', 'pescatarian', 'omnivore'];
+const DIET_SATISFIES: Partial<Record<DietaryPreference, DietaryPreference[]>> = {
+  vegan: ['vegan'],
+  vegetarian: ['vegan', 'vegetarian'],
+  pescatarian: ['vegan', 'vegetarian', 'pescatarian'],
+};
 
 /**
  * Finds the reason a recipe fails the household's hard constraints, naming both the offending
@@ -44,16 +57,70 @@ function findConflict(
   if (passesHardConstraints(recipe, household.all, hashimotoMode, reintroducedFoods)) {
     return undefined;
   }
+
+  // 1. Allergen — recipe contains an allergen matching some profile's allergies/intolerances.
   const offendingAllergen = recipe.allergens.find((allergen) =>
     household.all.some((p) => p.allergies.includes(allergen) || p.intolerances.includes(allergen)),
   );
-  const offendingProfile = offendingAllergen
-    ? household.all.find((p) => p.allergies.includes(offendingAllergen) || p.intolerances.includes(offendingAllergen))
-    : household.all[0];
-  return {
-    reason: t.plan.conflictBadge.split(' — ')[0].replace('{allergen}', offendingAllergen ?? ''),
-    profileName: offendingProfile?.name ?? '',
-  };
+  if (offendingAllergen) {
+    const offendingProfile = household.all.find(
+      (p) => p.allergies.includes(offendingAllergen) || p.intolerances.includes(offendingAllergen),
+    );
+    return {
+      reason: t.plan.conflictBadge.split(' — ')[0].replace('{allergen}', offendingAllergen),
+      profileName: offendingProfile?.name ?? '',
+    };
+  }
+
+  // 2. Diet — recipe's dietaryTags don't satisfy the household's most-restrictive dietaryPreference
+  // (mirrors recipeFilter.ts#mostRestrictiveDiet/DIET_SATISFIES). This is a household-wide
+  // constraint, not one person's alone, but we still name whichever profile set that requirement
+  // when there's exactly one such profile, cheaply, rather than re-deriving true attribution.
+  const requiredDiet = DIET_RANK.find((diet) => household.all.some((p) => p.dietaryPreference === diet)) ?? null;
+  if (requiredDiet && requiredDiet !== 'omnivore') {
+    const satisfyingTags = DIET_SATISFIES[requiredDiet] ?? [];
+    if (!satisfyingTags.some((tag) => recipe.dietaryTags.includes(tag))) {
+      const dietProfile = household.all.find((p) => p.dietaryPreference === requiredDiet);
+      return {
+        reason: t.plan.conflictDiet,
+        profileName: dietProfile?.name ?? '',
+      };
+    }
+  }
+
+  // 3. Hashimoto/AIP — recipe fails the strict/moderate Hashimoto filter (mirrors
+  // recipeFilter.ts's hashimotoMode branch). Name whichever profile actually has hashimoto.
+  if (hashimotoMode === 'strict') {
+    if (!recipe.aipCompatible) {
+      const hashimotoProfile = household.all.find((p) => p.healthConditions.includes('hashimoto'));
+      return { reason: t.plan.conflictHashimoto, profileName: hashimotoProfile?.name ?? '' };
+    }
+  } else if (hashimotoMode === 'moderate') {
+    const failsModerate =
+      recipe.allergens.includes('gluten') ||
+      (recipe.nightshadeIngredients.length > 0 &&
+        !recipe.nightshadeIngredients.every((ing) => reintroducedFoods.map((f) => f.toLowerCase()).includes(ing.toLowerCase())));
+    if (failsModerate) {
+      const hashimotoProfile = household.all.find((p) => p.healthConditions.includes('hashimoto'));
+      return { reason: t.plan.conflictHashimoto, profileName: hashimotoProfile?.name ?? '' };
+    }
+  }
+
+  // 4. Other health condition — recipe fails some healthFilters[condition] check. Name whichever
+  // profile has that condition, if exactly determinable; otherwise a generic, profile-less reason.
+  const activeHealthConditions = new Set(
+    household.all.flatMap((p) => p.healthConditions).filter((c) => c !== 'hashimoto'),
+  );
+  for (const condition of activeHealthConditions) {
+    if (!healthFilters[condition](recipe)) {
+      const conditionProfile = household.all.find((p) => p.healthConditions.includes(condition));
+      return { reason: t.plan.conflictHealth, profileName: conditionProfile?.name ?? '' };
+    }
+  }
+
+  // Fell through every diagnosable case (shouldn't normally happen since
+  // passesHardConstraints already failed) — report generically rather than guessing a profile.
+  return { reason: t.plan.conflictHealth, profileName: '' };
 }
 
 /** Rebuilds a fresh plan for the same week but keeps every meal the user had locked. */
@@ -77,6 +144,7 @@ function applyLockedMeals(previous: MealPlan, fresh: MealPlan): MealPlan {
 
 export function PlanPage() {
   const { t } = useTranslation();
+  const loc = useLocalized();
   const navigate = useNavigate();
   const isDesktop = useMediaQuery('(min-width: 1024px)');
 
@@ -93,9 +161,23 @@ export function PlanPage() {
   const [regenerateOpen, setRegenerateOpen] = useState(false);
   const pageRef = useRef<HTMLDivElement>(null);
 
-  const household = useMemo(() => (account ? resolveHousehold(account) : null), [account]);
+  const household = useMemo(() => {
+    if (!account) return null;
+    try {
+      return resolveHousehold(account);
+    } catch {
+      return null; // a broken owner is surfaced as "no household" rather than crashing the page
+    }
+  }, [account]);
   const [lockDroppedToastMessage, setLockDroppedToastMessage] = useState('');
   const [lockDroppedToastVisible, setLockDroppedToastVisible] = useState(false);
+  const lockDroppedToastTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (lockDroppedToastTimeoutRef.current) clearTimeout(lockDroppedToastTimeoutRef.current);
+    };
+  }, []);
 
   const today = format(new Date(), 'yyyy-MM-dd');
   const activeDate = selectedDate ?? (plan?.days.some((d) => d.date === today) ? today : plan?.days[0]?.date ?? null);
@@ -131,7 +213,7 @@ export function PlanPage() {
         if (!recipe) continue;
         const conflict = findConflict(recipe, household, hashimotoMode, reintroducedFoods, t);
         if (conflict) {
-          droppedMeals.push({ name: recipe.name.en, reason: conflict.reason, profileName: conflict.profileName });
+          droppedMeals.push({ name: loc(recipe.name), reason: conflict.reason, profileName: conflict.profileName });
         }
       }
     }
@@ -143,7 +225,8 @@ export function PlanPage() {
           .replace('{reason}', dropped.profileName ? `${dropped.reason} — ${dropped.profileName}` : dropped.reason),
       );
       setLockDroppedToastVisible(true);
-      setTimeout(() => setLockDroppedToastVisible(false), 3500);
+      if (lockDroppedToastTimeoutRef.current) clearTimeout(lockDroppedToastTimeoutRef.current);
+      lockDroppedToastTimeoutRef.current = setTimeout(() => setLockDroppedToastVisible(false), 3500);
     }
 
     // Anchored to today, not the old plan.weekStartDate — regenerating mid-week should produce a
