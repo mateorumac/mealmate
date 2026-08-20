@@ -12,6 +12,7 @@ import { Button } from '../components/ui/Button';
 import { Modal } from '../components/ui/Modal';
 import { Toast } from '../components/ui/Toast';
 import { resolveHousehold, householdSignature } from '../engine/household';
+import type { Household } from '../engine/household';
 import { dailyCalorieTarget } from '../engine/nutritionCalculator';
 import { generateWeeklyPlan } from '../engine/planGenerator';
 import { passesHardConstraints } from '../engine/recipeFilter';
@@ -22,8 +23,38 @@ import { useAccountStore } from '../stores/useAccountStore';
 import { useCustomRecipeStore } from '../stores/useCustomRecipeStore';
 import { useHistoryStore } from '../stores/useHistoryStore';
 import { usePlanStore } from '../stores/usePlanStore';
+import type { Translations } from '../i18n/translations';
 import type { MealPlan, PlannedMeal } from '../types/plan';
+import type { Recipe } from '../types/recipe';
 import { resolveWeekStart } from '../utils/dates';
+
+/**
+ * Finds the reason a recipe fails the household's hard constraints, naming both the offending
+ * allergen and the household member it belongs to — shared by the per-render conflict badge
+ * (`conflictFor`) and the locked-meal pre-scan toast in `handleRegenerate` so both surfaces name
+ * the same real allergen/member instead of leaving the `{allergen}` template token unsubstituted.
+ */
+function findConflict(
+  recipe: Recipe,
+  household: Household,
+  hashimotoMode: 'strict' | 'moderate' | undefined,
+  reintroducedFoods: string[],
+  t: Translations,
+): { reason: string; profileName: string } | undefined {
+  if (passesHardConstraints(recipe, household.all, hashimotoMode, reintroducedFoods)) {
+    return undefined;
+  }
+  const offendingAllergen = recipe.allergens.find((allergen) =>
+    household.all.some((p) => p.allergies.includes(allergen) || p.intolerances.includes(allergen)),
+  );
+  const offendingProfile = offendingAllergen
+    ? household.all.find((p) => p.allergies.includes(offendingAllergen) || p.intolerances.includes(offendingAllergen))
+    : household.all[0];
+  return {
+    reason: t.plan.conflictBadge.split(' — ')[0].replace('{allergen}', offendingAllergen ?? ''),
+    profileName: offendingProfile?.name ?? '',
+  };
+}
 
 /** Rebuilds a fresh plan for the same week but keeps every meal the user had locked. */
 function applyLockedMeals(previous: MealPlan, fresh: MealPlan): MealPlan {
@@ -92,19 +123,24 @@ export function PlanPage() {
         ? 'moderate'
         : undefined;
     const reintroducedFoods = [...new Set(household.all.flatMap((p) => p.reintroducedFoods ?? []))];
-    const droppedNames: string[] = [];
+    const droppedMeals: { name: string; reason: string; profileName: string }[] = [];
     for (const day of plan.days) {
       for (const meal of day.meals) {
         if (!meal.locked) continue;
         const recipe = recipesById.get(meal.recipeId);
-        if (recipe && !passesHardConstraints(recipe, household.all, hashimotoMode, reintroducedFoods)) {
-          droppedNames.push(recipe.name.en);
+        if (!recipe) continue;
+        const conflict = findConflict(recipe, household, hashimotoMode, reintroducedFoods, t);
+        if (conflict) {
+          droppedMeals.push({ name: recipe.name.en, reason: conflict.reason, profileName: conflict.profileName });
         }
       }
     }
-    if (droppedNames.length > 0) {
+    if (droppedMeals.length > 0) {
+      const dropped = droppedMeals[0];
       setLockDroppedToastMessage(
-        t.plan.lockDropped.replace('{name}', droppedNames[0]).replace('{reason}', t.plan.conflictBadge.split(' — ')[0]),
+        t.plan.lockDropped
+          .replace('{name}', dropped.name)
+          .replace('{reason}', dropped.profileName ? `${dropped.reason} — ${dropped.profileName}` : dropped.reason),
       );
       setLockDroppedToastVisible(true);
       setTimeout(() => setLockDroppedToastVisible(false), 3500);
@@ -136,19 +172,7 @@ export function PlanPage() {
     if (!household) return undefined;
     const recipe = recipesById.get(meal.recipeId);
     if (!recipe) return undefined;
-    if (passesHardConstraints(recipe, household.all, hashimotoModeForConflicts, reintroducedFoodsForConflicts)) {
-      return undefined;
-    }
-    const offendingAllergen = recipe.allergens.find((allergen) =>
-      household.all.some((p) => p.allergies.includes(allergen) || p.intolerances.includes(allergen)),
-    );
-    const offendingProfile = offendingAllergen
-      ? household.all.find((p) => p.allergies.includes(offendingAllergen) || p.intolerances.includes(offendingAllergen))
-      : household.all[0];
-    return {
-      reason: t.plan.conflictBadge.split(' — ')[0].replace('{allergen}', offendingAllergen ?? ''),
-      profileName: offendingProfile?.name ?? '',
-    };
+    return findConflict(recipe, household, hashimotoModeForConflicts, reintroducedFoodsForConflicts, t);
   }
 
   if (!account || !activeProfile) return null;
