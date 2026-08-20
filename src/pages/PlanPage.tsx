@@ -112,6 +112,21 @@ export function PlanPage() {
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [regenerateOpen, setRegenerateOpen] = useState(false);
   const pageRef = useRef<HTMLDivElement>(null);
+  const profileMenuRef = useRef<HTMLDivElement>(null);
+
+  // Close the household popover on an outside click/tap — it only listens while open, and checks
+  // the trigger + popover's shared wrapper (profileMenuRef) so a click on the trigger button
+  // itself is left to its own onClick (toggle) rather than being double-handled here.
+  useEffect(() => {
+    if (!profileMenuOpen) return;
+    const handlePointerDown = (event: PointerEvent) => {
+      if (profileMenuRef.current && !profileMenuRef.current.contains(event.target as Node)) {
+        setProfileMenuOpen(false);
+      }
+    };
+    document.addEventListener('pointerdown', handlePointerDown);
+    return () => document.removeEventListener('pointerdown', handlePointerDown);
+  }, [profileMenuOpen]);
 
   const household = useMemo(() => {
     if (!account) return null;
@@ -222,7 +237,7 @@ export function PlanPage() {
         <div className="flex items-center justify-between px-4 pb-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
           <h1 className="font-cursive text-3xl text-text-primary">{t.plan.weeklyPlan}</h1>
 
-          <div className="relative -mr-1">
+          <div ref={profileMenuRef} className="relative -mr-1">
             <button
               type="button"
               onClick={() => setProfileMenuOpen((open) => !open)}
@@ -254,12 +269,17 @@ export function PlanPage() {
                   className="absolute right-1 top-full z-20 mt-2 w-max max-w-56 origin-top-right rounded-2xl border border-border bg-surface p-1.5 shadow-xl"
                 >
                   {household.all.map((profile) => (
-                    <div key={profile.id} className="flex items-center gap-1.5 whitespace-nowrap rounded-full py-1.5 pl-1.5 pr-3 text-sm font-semibold text-text-primary">
+                    <button
+                      key={profile.id}
+                      type="button"
+                      onClick={() => setProfileMenuOpen(false)}
+                      className="flex w-full items-center gap-1.5 whitespace-nowrap rounded-full py-1.5 pl-1.5 pr-3 text-left text-sm font-semibold text-text-primary transition-colors hover:bg-surface-secondary"
+                    >
                       <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-surface-secondary text-base leading-none">
                         {profile.avatar}
                       </span>
                       <span className="truncate">{profile.name || '—'}</span>
-                    </div>
+                    </button>
                   ))}
                 </motion.div>
               )}
