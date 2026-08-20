@@ -252,7 +252,6 @@ export interface Translations {
     };
   };
   profile: {
-    addProfile: string;
     editProfile: string;
     deleteProfile: string;
     deleteConfirm: string;
@@ -279,7 +278,6 @@ export interface Translations {
     logout: string;
     logoutConfirm: string;
     dangerZone: string;
-    youSection: string;
     householdSection: string;
     addMember: string;
     pickFavorites: string;
@@ -604,7 +602,6 @@ export const translations: Record<'hr' | 'en', Translations> = {
       },
     },
     profile: {
-      addProfile: 'Dodaj profil',
       editProfile: 'Uredi profil',
       deleteProfile: 'Izbriši profil',
       deleteConfirm: 'Jesi li siguran/na da želiš izbrisati ovaj profil?',
@@ -631,7 +628,6 @@ export const translations: Record<'hr' | 'en', Translations> = {
       preferencesSection: 'Postavke',
       activitySection: 'Aktivnost i podaci',
       dangerZone: 'Opasna zona',
-      youSection: 'Ti',
       householdSection: 'Domaćinstvo',
       addMember: 'Dodaj člana',
       pickFavorites: 'Odaberi omiljene okuse',
@@ -950,7 +946,6 @@ export const translations: Record<'hr' | 'en', Translations> = {
       },
     },
     profile: {
-      addProfile: 'Add Profile',
       editProfile: 'Edit Profile',
       deleteProfile: 'Delete Profile',
       deleteConfirm: 'Are you sure you want to delete this profile?',
@@ -977,7 +972,6 @@ export const translations: Record<'hr' | 'en', Translations> = {
       preferencesSection: 'Preferences',
       activitySection: 'Activity & Data',
       dangerZone: 'Danger Zone',
-      youSection: 'You',
       householdSection: 'Household',
       addMember: 'Add member',
       pickFavorites: 'Pick favorite flavors',

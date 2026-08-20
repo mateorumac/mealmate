@@ -240,8 +240,7 @@ export function PlanPage() {
                 ))}
               </div>
               <span className="max-w-32 truncate text-sm font-semibold text-text-primary">
-                {t.plan.cookingFor} {household?.owner.name}
-                {household && household.members.length > 0 ? ` · ${household.members.length + 1}` : ''}
+                {household?.owner.name}
               </span>
             </button>
 
@@ -277,19 +276,34 @@ export function PlanPage() {
         )}
       </header>
 
-      {household &&
-        (plan.householdSignature === undefined || plan.householdSignature !== householdSignature(household)) && (
-          <div className="mx-4 mt-4 flex items-start gap-3 rounded-2xl border border-amber-300/60 bg-amber-50 p-4 text-sm text-amber-900">
-            <AlertTriangle size={18} strokeWidth={2.25} className="mt-0.5 shrink-0" />
-            <div className="flex-1">
-              <p className="font-semibold">{t.plan.staleTitle}</p>
-              <p className="mt-0.5 text-amber-800">{t.plan.staleBody}</p>
-            </div>
-            <Button size="sm" onClick={() => setRegenerateOpen(true)}>
-              {t.plan.staleRegenerate}
-            </Button>
-          </div>
-        )}
+      <AnimatePresence>
+        {household &&
+          (plan.householdSignature === undefined || plan.householdSignature !== householdSignature(household)) && (
+            <motion.div
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              className="mx-4 mt-4 flex items-start gap-3 rounded-2xl border-2 border-brand-secondary/25 bg-brand-secondary-light/80 p-4 shadow-[0_14px_28px_-20px_rgba(217,119,6,0.55)] backdrop-blur-sm"
+            >
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-secondary/15 text-brand-secondary">
+                <AlertTriangle size={18} strokeWidth={2.25} />
+              </span>
+              <div className="min-w-0 flex-1 pt-0.5">
+                <p className="text-sm font-bold text-text-primary">{t.plan.staleTitle}</p>
+                {/* Tinted from the box's own orange hue rather than gray, matching the wizard's
+                    established convention for secondary text on a colored surface (see
+                    OnboardingSteps.tsx's PICKINESS_LEVELS hintColor) — reused here rather than
+                    inventing a new value, and dark enough to clear body-text contrast on this
+                    light surface, unlike the raw brand-secondary token. */}
+                <p className="mt-0.5 text-[13px] leading-snug text-[#8a5a09]">{t.plan.staleBody}</p>
+                <Button size="sm" className="mt-3" onClick={() => setRegenerateOpen(true)}>
+                  {t.plan.staleRegenerate}
+                </Button>
+              </div>
+            </motion.div>
+          )}
+      </AnimatePresence>
 
       {isDesktop ? (
         <WeeklyPlanDesktop

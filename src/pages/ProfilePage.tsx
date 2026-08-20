@@ -432,15 +432,17 @@ export function ProfilePage() {
             className="group flex shrink-0 items-center gap-1.5 rounded-full bg-gradient-to-b from-brand-primary to-brand-forest py-2 pl-3 pr-3.5 text-sm font-semibold text-white shadow-[0_6px_16px_-4px_rgba(2,90,57,0.55)] ring-1 ring-inset ring-white/15 transition-all hover:shadow-[0_8px_20px_-4px_rgba(2,90,57,0.65)] hover:brightness-105 active:scale-[0.97] active:brightness-95"
           >
             <Plus size={16} strokeWidth={2.5} className="shrink-0 transition-transform group-active:rotate-90" />
-            <span className="whitespace-nowrap">{t.profile.addProfile}</span>
+            <span className="whitespace-nowrap">{t.profile.addMember}</span>
           </button>
         </div>
       </header>
 
       <div className="mx-auto flex w-full max-w-md flex-col gap-8 px-4 pt-6">
-        {/* Profiles */}
+        {/* One Household section for the whole family — the owner's card leads (undeletable,
+            highlighted), followed by members. The single "Add member" action lives in the header
+            above, not duplicated here too. */}
         <section className="flex flex-col gap-3">
-          <SectionLabel>{t.profile.youSection}</SectionLabel>
+          <SectionLabel>{t.profile.householdSection}</SectionLabel>
           {household && (
             <ProfileCard
               key={household.owner.id}
@@ -456,20 +458,6 @@ export function ProfilePage() {
               t={t}
             />
           )}
-        </section>
-
-        <section className="flex flex-col gap-3">
-          <div className="flex items-center justify-between">
-            <SectionLabel>{t.profile.householdSection}</SectionLabel>
-            <button
-              type="button"
-              onClick={() => navigate('/onboarding/member')}
-              className="flex items-center gap-1 text-xs font-semibold text-brand-primary"
-            >
-              <Plus size={14} strokeWidth={2.5} />
-              {t.profile.addMember}
-            </button>
-          </div>
           {(household?.members ?? []).map((profile) => (
             <ProfileCard
               key={profile.id}
