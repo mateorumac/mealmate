@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Check } from 'lucide-react';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import iconBackInTime from '../../assets/icons/back-in-time.png';
 import iconClam from '../../assets/icons/clam.png';
 import iconEggs from '../../assets/icons/eggs.png';
@@ -43,6 +43,7 @@ import type {
   Sex,
 } from '../../types/common';
 import { fadeRiseItem, staggerContainer } from '../../utils/motion';
+import { isNumberFieldComplete } from '../../utils/numberFieldAdvance';
 import { Chip } from '../ui/Chip';
 import { Input } from '../ui/Input';
 import { NumberStepper } from '../ui/NumberStepper';
@@ -999,6 +1000,13 @@ const ACTIVITY_LEVEL_META: {
 export function StepBiometrics({ data, update }: OwnerStepProps) {
   const { t } = useTranslation();
 
+  // Age -> height -> weight are typed in sequence like a card's number/expiry/CVV fields, so
+  // once one is "done" (see isNumberFieldComplete) focus jumps to the next; weight and the
+  // calorie target below are each a sequence's last field, so they blur instead — closing the
+  // on-screen keyboard rather than leaving it hanging open with nowhere useful to go.
+  const heightRef = useRef<HTMLInputElement>(null);
+  const weightRef = useRef<HTMLInputElement>(null);
+
   // The calorie target auto-recomputes as biometrics/goal change, unless the user has
   // manually typed their own number into the estimate field — then their value sticks.
   const [overridden, setOverridden] = useState(false);
@@ -1044,23 +1052,37 @@ export function StepBiometrics({ data, update }: OwnerStepProps) {
           type="number"
           label={t.onboarding.ageLabel}
           value={data.age}
-          onChange={(event) => update({ age: Number(event.target.value) || 0 })}
+          onChange={(event) => {
+            const age = Number(event.target.value) || 0;
+            update({ age });
+            if (isNumberFieldComplete(age, 100)) heightRef.current?.focus();
+          }}
           min={13}
           max={100}
         />
         <Input
+          ref={heightRef}
           type="number"
           label={t.onboarding.heightLabel}
           value={data.heightCm}
-          onChange={(event) => update({ heightCm: Number(event.target.value) || 0 })}
+          onChange={(event) => {
+            const heightCm = Number(event.target.value) || 0;
+            update({ heightCm });
+            if (isNumberFieldComplete(heightCm, 250)) weightRef.current?.focus();
+          }}
           min={100}
           max={250}
         />
         <Input
+          ref={weightRef}
           type="number"
           label={t.onboarding.weightLabel}
           value={data.weightKg}
-          onChange={(event) => update({ weightKg: Number(event.target.value) || 0 })}
+          onChange={(event) => {
+            const weightKg = Number(event.target.value) || 0;
+            update({ weightKg });
+            if (isNumberFieldComplete(weightKg, 300)) event.target.blur();
+          }}
           min={30}
           max={300}
         />
@@ -1124,7 +1146,9 @@ export function StepBiometrics({ data, update }: OwnerStepProps) {
           value={data.dailyCalorieTarget}
           onChange={(event) => {
             setOverridden(true);
-            update({ dailyCalorieTarget: Number(event.target.value) || 0 });
+            const dailyCalorieTarget = Number(event.target.value) || 0;
+            update({ dailyCalorieTarget });
+            if (isNumberFieldComplete(dailyCalorieTarget, 5000)) event.target.blur();
           }}
           min={1000}
           max={5000}
