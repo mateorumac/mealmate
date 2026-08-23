@@ -9,7 +9,7 @@ import App from './App.tsx'
 // module reloads never fight a stale worker.
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => {
+    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => {
       // Installability is a progressive enhancement; a failed registration just means the
       // "Install app" button falls back to manual instructions instead of a native prompt.
     });
@@ -18,7 +18,7 @@ if ('serviceWorker' in navigator) {
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename="/apps/mealmate">
       <App />
     </BrowserRouter>
   </StrictMode>,

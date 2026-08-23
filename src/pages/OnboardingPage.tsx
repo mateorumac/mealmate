@@ -128,7 +128,7 @@ export function OnboardingPage() {
 
     updateSettings({ numberOfPeople: data.numberOfPeople, mealsPerDay: data.mealsPerDay });
 
-    navigate(returnTo === 'profile' ? '/app/profile' : '/swipe-intro');
+    navigate(returnTo === 'profile' ? '/profile' : '/swipe-intro');
   };
 
   const StepComponent = STEP_COMPONENTS[step];

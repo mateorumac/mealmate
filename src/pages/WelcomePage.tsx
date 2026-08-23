@@ -28,7 +28,7 @@ export function WelcomePage() {
 
     const account = useAccountStore.getState().getActiveAccount();
     const hasOnboardedProfile = account?.profiles.some((profile) => profile.name.trim() !== '');
-    navigate(hasOnboardedProfile ? '/app/plan' : '/onboarding');
+    navigate(hasOnboardedProfile ? '/plan' : '/onboarding');
   };
 
   return (

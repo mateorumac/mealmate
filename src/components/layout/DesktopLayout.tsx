@@ -13,10 +13,10 @@ export function DesktopLayout() {
   }, [location.pathname]);
 
   const tabs = [
-    { to: '/app/plan', label: t.nav.plan, Icon: CalendarDays },
-    { to: '/app/discover', label: t.nav.discover, Icon: Compass },
-    { to: '/app/grocery', label: t.nav.grocery, Icon: ShoppingCart },
-    { to: '/app/profile', label: t.nav.profile, Icon: User },
+    { to: '/plan', label: t.nav.plan, Icon: CalendarDays },
+    { to: '/discover', label: t.nav.discover, Icon: Compass },
+    { to: '/grocery', label: t.nav.grocery, Icon: ShoppingCart },
+    { to: '/profile', label: t.nav.profile, Icon: User },
   ];
 
   return (

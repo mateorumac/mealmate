@@ -175,7 +175,7 @@ export function SwipeOnboardingPage() {
     );
     useHistoryStore.getState().addEntries(entries);
 
-    navigate('/app/plan');
+    navigate('/plan');
   };
 
   /** Member mode's finish: mark this member's swipe deck complete and go straight back to
@@ -188,7 +188,7 @@ export function SwipeOnboardingPage() {
       hasCompletedSwipeOnboarding: true,
       swipeOnboardingCount: swipeCount,
     });
-    navigate('/app/profile');
+    navigate('/profile');
   };
 
   /**

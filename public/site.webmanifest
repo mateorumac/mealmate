@@ -2,18 +2,18 @@
   "name": "MealMate",
   "short_name": "MealMate",
   "description": "Prestani razmišljati što jesti. MealMate ti sastavlja tjedni plan obroka i popis za kupovinu.",
-  "start_url": "/",
-  "scope": "/",
-  "id": "/",
+  "start_url": "/apps/mealmate/",
+  "scope": "/apps/mealmate/",
+  "id": "/apps/mealmate/",
   "display": "standalone",
   "orientation": "portrait",
   "lang": "hr",
   "theme_color": "#025a39",
   "background_color": "#f8f6ee",
   "icons": [
-    { "src": "/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/maskable-icon-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
-    { "src": "/maskable-icon-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "/apps/mealmate/android-chrome-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/apps/mealmate/android-chrome-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/apps/mealmate/maskable-icon-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/apps/mealmate/maskable-icon-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }

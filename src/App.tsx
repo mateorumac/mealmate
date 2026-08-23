@@ -12,7 +12,8 @@ import { SwipeOnboardingPage } from './pages/SwipeOnboardingPage';
 import { WelcomePage } from './pages/WelcomePage';
 import { useAccountStore } from './stores/useAccountStore';
 
-/** Guards `/app/*`: sends signed-out visitors to the welcome page and un-onboarded accounts to onboarding. */
+/** Guards the app routes below: sends signed-out visitors to the welcome page and un-onboarded
+ * accounts to onboarding. */
 function RequireAccount({ children }: { children: ReactNode }) {
   const activeEmail = useAccountStore((state) => state.activeEmail);
   const account = useAccountStore((state) => state.getActiveAccount());
@@ -33,7 +34,7 @@ function RedirectIfLoggedIn({ children }: { children: ReactNode }) {
 
   if (activeEmail) {
     const hasOnboardedProfile = account?.profiles.some((profile) => profile.name.trim() !== '');
-    return <Navigate to={hasOnboardedProfile ? '/app/plan' : '/onboarding'} replace />;
+    return <Navigate to={hasOnboardedProfile ? '/plan' : '/onboarding'} replace />;
   }
 
   return <>{children}</>;
@@ -65,18 +66,16 @@ function App() {
         {!backgroundLocation && <Route path="/recipe/:id" element={<RecipeDetailPage />} />}
 
         <Route
-          path="/app"
           element={
             <RequireAccount>
               <ResponsiveLayout />
             </RequireAccount>
           }
         >
-          <Route index element={<Navigate to="plan" replace />} />
-          <Route path="plan" element={<PlanPage />} />
-          <Route path="discover" element={<DiscoverPage />} />
-          <Route path="grocery" element={<GroceryPage />} />
-          <Route path="profile" element={<ProfilePage />} />
+          <Route path="/plan" element={<PlanPage />} />
+          <Route path="/discover" element={<DiscoverPage />} />
+          <Route path="/grocery" element={<GroceryPage />} />
+          <Route path="/profile" element={<ProfilePage />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />

@@ -88,7 +88,7 @@ export function MemberOnboardingPage() {
       updateSettings({ numberOfPeople: Math.max(account.settings.numberOfPeople, account.profiles.length) });
     }
 
-    navigate('/app/profile');
+    navigate('/profile');
   };
 
   const StepComponent = STEP_COMPONENTS[step];
