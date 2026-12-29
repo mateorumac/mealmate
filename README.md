@@ -6,14 +6,6 @@ Plans a week of meals for the whole household. It respects allergies and writes 
 
 A local-first web app, built with React, TypeScript, Vite, Tailwind CSS and Zustand.
 
-## Run it
-
-```sh
-npm install
-npm run dev
-npm test
-```
-
 ## Credits
 
 Recipes and their photos come from [Spoonacular](https://spoonacular.com/food-api).
